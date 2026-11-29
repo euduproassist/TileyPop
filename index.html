@@ -188,7 +188,7 @@
             filter: brightness(0.95);
         }
 
-        /* Center Play Pill Button */
+        /* Center Play Pill Button (matches Photo 1 exactly) */
         .play-hitbox {
             position: absolute;
             top: 49.5%;
@@ -229,7 +229,7 @@
             flex-shrink: 0;
         }
 
-        /* Bottom Row: Progress, Store, Settings Cards */
+        /* Bottom Row: Progress, Store, Settings Cards (matches Photo 1 exactly) */
         .nav-icons-row {
             position: absolute;
             top: 63.5%;
@@ -300,6 +300,7 @@
             pointer-events: auto;
         }
 
+        /* Top Bar: Home & Settings Hardcoded Buttons */
         .gameplay-top-bar {
             width: 100%;
             display: flex;
@@ -331,6 +332,7 @@
             fill: #0d2b6b;
         }
 
+        /* Gameplay Banner Header (Uses gameplay.webp) */
         .gameplay-header-banner {
             margin-top: 6vh;
             margin-bottom: 4.5vh;
@@ -349,6 +351,7 @@
             filter: drop-shadow(0 6px 12px rgba(16, 78, 173, 0.18));
         }
 
+        /* Mode Cards Stack */
         .modes-list {
             width: 100%;
             max-width: 410px;
@@ -416,6 +419,7 @@
             line-height: 1.3;
         }
 
+        /* Hardcoded Blue Circular Play Button */
         .mode-play-btn {
             width: 54px;
             height: 54px;
@@ -665,6 +669,7 @@
             line-height: 1;
         }
 
+        /* Linear Blue Scroll Indicator Track (matches reference image) */
         .grid-scroll-indicator-track {
             width: 196px;
             height: 8px;
@@ -772,6 +777,7 @@
             fill: none;
         }
 
+        /* Compact Arrange & Rebuild Colorless Pills Row */
         .submode-pills-row {
             width: 100%;
             display: flex;
@@ -834,6 +840,7 @@
             fill: none;
         }
 
+        /* Combined 2x2 Grid with Unarranged Numbers (No dog.webp) */
         .arrange-num-grid {
             width: 28px;
             height: 28px;
@@ -870,6 +877,7 @@
             border-right: 1px solid #9aa8bd;
         }
 
+        /* Combined 2x2 Outlined Grid */
         .rebuild-combined-grid {
             width: 28px;
             height: 28px;
@@ -940,473 +948,6 @@
         }
 
         .continue-btn svg {
-            width: 24px;
-            height: 24px;
-            fill: #ffffff;
-            flex-shrink: 0;
-        }
-
-        /* --- Active 20x20 Puzzle Gameplay Screen UI --- */
-        .puzzle-board-ui-layer {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 50% 14%, #eef6ff 0%, #d3e7ff 58%, #bcd9ff 100%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            padding: max(12px, calc(env(safe-area-inset-top) + 8px)) 14px max(16px, calc(env(safe-area-inset-bottom) + 10px));
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.35s ease-in-out;
-            z-index: 14;
-        }
-
-        .puzzle-board-ui-layer.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .puzzle-top-bar {
-            width: 100%;
-            max-width: 440px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
-
-        .puzzle-coin-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 4px 8px 4px 5px;
-            border-radius: 999px;
-            background: linear-gradient(180deg, #e7f1ff 0%, #cde0fb 100%);
-            border: 2px solid #ffffff;
-            box-shadow: 0 5px 12px rgba(24, 86, 178, 0.18), inset 0 1px 2px rgba(255, 255, 255, 0.9);
-        }
-
-        .puzzle-coin-value {
-            color: #0e337a;
-            font-size: 1.05rem;
-            font-weight: 900;
-            line-height: 1;
-            padding: 0 2px;
-        }
-
-        .puzzle-home-btn {
-            width: 46px;
-            height: 46px;
-            border-radius: 50%;
-            border: 2.5px solid #ffffff;
-            background: radial-gradient(circle at 35% 25%, #6cb8ff 0%, #247af0 65%, #1359c7 100%);
-            box-shadow: 0 6px 14px rgba(18, 84, 188, 0.28), inset 0 2px 3px rgba(255, 255, 255, 0.55);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: transform 0.12s ease;
-        }
-
-        .puzzle-home-btn:active {
-            transform: scale(0.92);
-        }
-
-        .puzzle-home-btn svg {
-            width: 22px;
-            height: 22px;
-            fill: #ffffff;
-        }
-
-        /* Milestone Coin Track */
-        .puzzle-milestone-wrap {
-            width: 100%;
-            max-width: 430px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            padding: 2px 4px;
-        }
-
-        .puzzle-track-line-box {
-            flex: 1;
-            position: relative;
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-        }
-
-        .puzzle-track-rail {
-            position: absolute;
-            top: 9px;
-            left: 12px;
-            right: 12px;
-            height: 5px;
-            border-radius: 999px;
-            background: rgba(142, 184, 238, 0.45);
-            overflow: hidden;
-        }
-
-        .puzzle-track-rail-fill {
-            height: 100%;
-            width: 0%;
-            border-radius: 999px;
-            background: linear-gradient(90deg, #43d93b 0%, #249df5 100%);
-            transition: width 0.25s ease;
-        }
-
-        .puzzle-milestone-step {
-            position: relative;
-            z-index: 2;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 3px;
-            min-width: 24px;
-        }
-
-        .puzzle-milestone-node {
-            width: 22px;
-            height: 22px;
-            border-radius: 50%;
-            border: 2px solid #8eb8eb;
-            background: #e9f2ff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 2px 5px rgba(24, 86, 178, 0.14);
-        }
-
-        .puzzle-milestone-step.completed .puzzle-milestone-node {
-            border-color: #ffffff;
-            background: linear-gradient(180deg, #6ee957 0%, #2ab816 100%);
-        }
-
-        .puzzle-milestone-node svg {
-            width: 12px;
-            height: 12px;
-            stroke: #ffffff;
-            stroke-width: 3.4;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            fill: none;
-            display: none;
-        }
-
-        .puzzle-milestone-step.completed .puzzle-milestone-node svg {
-            display: block;
-        }
-
-        .puzzle-milestone-label-row {
-            display: inline-flex;
-            align-items: center;
-            gap: 2px;
-            font-size: 0.72rem;
-            font-weight: 800;
-            color: #0f3680;
-            line-height: 1;
-        }
-
-        .puzzle-mini-coin {
-            width: 11px;
-            height: 11px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 35% 30%, #ffe675 0%, #f5a614 70%, #cf7900 100%);
-            border: 1px solid #fff3b8;
-            display: inline-block;
-            flex-shrink: 0;
-        }
-
-        .puzzle-wallet-box {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 2px;
-            flex-shrink: 0;
-        }
-
-        .puzzle-wallet-icon {
-            width: 28px;
-            height: 22px;
-            border-radius: 6px;
-            background: linear-gradient(180deg, #e88b35 0%, #b85b14 100%);
-            border: 1.5px solid #ffd599;
-            box-shadow: 0 3px 6px rgba(130, 62, 8, 0.25);
-            position: relative;
-        }
-
-        .puzzle-wallet-icon::after {
-            content: '';
-            position: absolute;
-            right: 2px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 8px;
-            height: 8px;
-            border-radius: 2px;
-            background: #ffd25a;
-            border: 1px solid #a8530c;
-        }
-
-        .puzzle-wallet-count {
-            font-size: 0.72rem;
-            font-weight: 900;
-            color: #0f3680;
-            line-height: 1;
-        }
-
-        /* 20x20 Board Container */
-        .puzzle-board-frame {
-            width: min(92vw, 48vh, 420px);
-            height: min(92vw, 48vh, 420px);
-            background: #f5f9ff;
-            border: 2px solid #9bc2f2;
-            border-radius: 8px;
-            box-shadow: 0 10px 24px rgba(20, 76, 166, 0.16), inset 0 0 0 1px #ffffff;
-            overflow: hidden;
-            position: relative;
-            flex-shrink: 0;
-        }
-
-        .puzzle-grid-20 {
-            width: 100%;
-            height: 100%;
-            display: grid;
-            grid-template-columns: repeat(20, 1fr);
-            grid-template-rows: repeat(20, 1fr);
-        }
-
-        .puzzle-tile-slot {
-            border-right: 1px solid #b5d2f5;
-            border-bottom: 1px solid #b5d2f5;
-            background-color: #f7faff;
-            background-repeat: no-repeat;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: box-shadow 0.12s ease, transform 0.12s ease;
-        }
-
-        .puzzle-tile-slot:nth-child(20n) {
-            border-right: none;
-        }
-
-        .puzzle-tile-slot:nth-last-child(-n+20) {
-            border-bottom: none;
-        }
-
-        .puzzle-tile-slot.has-piece {
-            background-color: transparent;
-        }
-
-        .puzzle-tile-slot.is-selected {
-            box-shadow: inset 0 0 0 2px #1a73e8;
-            z-index: 2;
-        }
-
-        .puzzle-tile-slot.is-correct {
-            box-shadow: inset 0 0 0 1.5px rgba(48, 204, 62, 0.75);
-        }
-
-        /* Bottom Tray Dock */
-        .puzzle-tray-dock {
-            width: 100%;
-            max-width: 430px;
-            background: linear-gradient(180deg, rgba(242, 248, 255, 0.96) 0%, rgba(214, 232, 255, 0.96) 100%);
-            border: 2px solid #ffffff;
-            border-radius: 24px;
-            padding: 8px 10px 7px;
-            box-shadow: 0 8px 18px rgba(22, 82, 174, 0.16), 0 0 0 1.5px rgba(138, 188, 252, 0.6);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .puzzle-tray-row {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .puzzle-tray-arrow {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            border: 2px solid #7ec0ff;
-            background: linear-gradient(180deg, #57adff 0%, #1d75ec 65%, #1155bf 100%);
-            box-shadow: 0 4px 10px rgba(18, 84, 188, 0.28), inset 0 1.5px 2px rgba(255, 255, 255, 0.5);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            cursor: pointer;
-            transition: transform 0.12s ease;
-        }
-
-        .puzzle-tray-arrow:active {
-            transform: scale(0.9);
-        }
-
-        .puzzle-tray-arrow svg {
-            width: 16px;
-            height: 16px;
-            stroke: #ffffff;
-            stroke-width: 3.4;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            fill: none;
-        }
-
-        .puzzle-tray-viewport {
-            flex: 1;
-            min-width: 0;
-            overflow: hidden;
-            padding: 2px 0;
-        }
-
-        .puzzle-tray-track {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            will-change: transform;
-            transition: transform 0.25s ease-out;
-        }
-
-        .puzzle-tray-piece {
-            width: 52px;
-            height: 52px;
-            border-radius: 7px;
-            border: 2px solid #ffffff;
-            box-shadow: 0 3px 8px rgba(16, 68, 152, 0.22);
-            background-repeat: no-repeat;
-            flex-shrink: 0;
-            cursor: pointer;
-            transition: transform 0.12s ease, box-shadow 0.12s ease;
-        }
-
-        .puzzle-tray-piece:active {
-            transform: scale(0.93);
-        }
-
-        .puzzle-tray-piece.is-selected {
-            border-color: #1872eb;
-            box-shadow: 0 0 0 2.5px #8ac4ff, 0 5px 12px rgba(18, 84, 188, 0.35);
-            transform: translateY(-2px);
-        }
-
-        .puzzle-shuffle-btn {
-            width: 32px;
-            height: 32px;
-            border: none;
-            background: transparent;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            cursor: pointer;
-            transition: transform 0.15s ease;
-        }
-
-        .puzzle-shuffle-btn:active {
-            transform: rotate(-25deg) scale(0.9);
-        }
-
-        .puzzle-shuffle-btn svg {
-            width: 22px;
-            height: 22px;
-            stroke: #1872eb;
-            stroke-width: 2.6;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            fill: none;
-        }
-
-        .puzzle-tray-scrollbar {
-            width: 72%;
-            height: 6px;
-            border-radius: 999px;
-            background: rgba(146, 186, 236, 0.45);
-            overflow: hidden;
-        }
-
-        .puzzle-tray-scrollbar-thumb {
-            height: 100%;
-            width: 32%;
-            border-radius: 999px;
-            background: linear-gradient(90deg, #4da2ff 0%, #1872eb 100%);
-            transition: transform 0.2s ease-out;
-        }
-
-        /* Bottom Action Buttons: Hint & Reveal */
-        .puzzle-actions-row {
-            width: 100%;
-            max-width: 430px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-        }
-
-        .puzzle-hint-btn {
-            flex: 1;
-            height: 52px;
-            border-radius: 999px;
-            border: 2.5px solid #8ac6ff;
-            background: linear-gradient(180deg, #56adff 0%, #1e76ed 58%, #1055bf 100%);
-            box-shadow: 0 6px 14px rgba(18, 84, 188, 0.3), inset 0 2px 3px rgba(255, 255, 255, 0.5);
-            color: #ffffff;
-            font-size: 1.05rem;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            cursor: pointer;
-            transition: transform 0.12s ease;
-        }
-
-        .puzzle-hint-btn:active {
-            transform: scale(0.96);
-        }
-
-        .puzzle-hint-divider {
-            width: 1.5px;
-            height: 22px;
-            background: rgba(255, 255, 255, 0.45);
-        }
-
-        .puzzle-reveal-btn {
-            flex: 1;
-            height: 52px;
-            border-radius: 999px;
-            border: 2.5px solid #8ac6ff;
-            background: linear-gradient(180deg, #56adff 0%, #1e76ed 58%, #1055bf 100%);
-            box-shadow: 0 6px 14px rgba(18, 84, 188, 0.3), inset 0 2px 3px rgba(255, 255, 255, 0.5);
-            color: #ffffff;
-            font-size: 0.92rem;
-            font-weight: 800;
-            line-height: 1.1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            cursor: pointer;
-            transition: transform 0.12s ease;
-        }
-
-        .puzzle-reveal-btn:active {
-            transform: scale(0.96);
-        }
-
-        .puzzle-reveal-btn svg {
             width: 24px;
             height: 24px;
             fill: #ffffff;
@@ -1725,10 +1266,6 @@
                 width: 46px;
                 height: 46px;
             }
-            .puzzle-board-frame {
-                width: min(86vw, 42vh, 360px);
-                height: min(86vw, 42vh, 360px);
-            }
             .settings-heading {
                 font-size: 1.65rem;
                 margin-bottom: 18px;
@@ -1771,10 +1308,11 @@
             </div>
         </div>
 
-        <!-- 3rd Screen: Home / Play Screen Background -->
+        <!-- 3rd Screen: Home / Play Screen Background (Uses loading.webp) & Hardcoded Buttons -->
         <img src="./assets/loading.webp" alt="Home Background" class="game-canvas" id="screenMenuBg">
 
         <div class="menu-ui-layer" id="menuUi">
+            <!-- Top-Left Coins Pill -->
             <div class="currency-bar" aria-label="Currencies">
                 <div class="currency-pill">
                     <img src="./assets/coin.webp" alt="Coins" class="currency-icon">
@@ -1783,6 +1321,7 @@
                 </div>
             </div>
 
+            <!-- Hardcoded Play Button -->
             <button type="button" class="play-hitbox" id="homePlayBtn" aria-label="Play">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M7.5 4.3a1.3 1.3 0 0 1 2-.98l11.2 7.7a1.3 1.3 0 0 1 0 2.16l-11.2 7.7a1.3 1.3 0 0 1-2-.98V4.3Z"/>
@@ -1790,6 +1329,7 @@
                 <span>Play</span>
             </button>
 
+            <!-- Hardcoded Progress, Store & Settings Row -->
             <div class="nav-icons-row">
                 <button type="button" class="nav-hitbox" id="homeProgressBtn" aria-label="Progress">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1823,6 +1363,7 @@
         <img src="./assets/background.webp" alt="Gameplay Background" class="game-canvas" id="screenGameplayBg">
 
         <div class="gameplay-ui-layer" id="gameplayUi">
+            <!-- Top Bar: Home & Settings Icons -->
             <div class="gameplay-top-bar">
                 <button type="button" class="circle-icon-btn" id="gameplayHomeBtn" aria-label="Back to Home">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1837,11 +1378,14 @@
                 </button>
             </div>
 
+            <!-- Gameplay Title Image -->
             <div class="gameplay-header-banner">
                 <img src="./assets/gameplay.webp" alt="Gameplay" class="gameplay-banner-img">
             </div>
 
+            <!-- Game Mode Cards -->
             <div class="modes-list">
+                <!-- Card 1: My Photo -->
                 <div class="mode-card" data-mode="my-photo">
                     <img src="./assets/pappy.webp" alt="My Photo" class="mode-art">
                     <div class="mode-divider"></div>
@@ -1856,6 +1400,7 @@
                     </button>
                 </div>
 
+                <!-- Card 2: Levels -->
                 <div class="mode-card" data-mode="levels">
                     <img src="./assets/journey.webp" alt="Levels" class="mode-art">
                     <div class="mode-divider"></div>
@@ -1870,6 +1415,7 @@
                     </button>
                 </div>
 
+                <!-- Card 3: Daily Challenge -->
                 <div class="mode-card" data-mode="daily-challenge">
                     <img src="./assets/calendar.webp" alt="Daily Challenge" class="mode-art">
                     <div class="mode-divider"></div>
@@ -1886,8 +1432,9 @@
             </div>
         </div>
 
-        <!-- My Photo Grid Mode Screen UI -->
+        <!-- My Photo Grid Mode Screen UI (Uses background.webp) -->
         <div class="my-photo-ui-layer" id="myPhotoUi">
+            <!-- Top Bar: Top-Left Coins Pill & Top-Right Home Button -->
             <div class="my-photo-top-bar">
                 <div class="currency-bar" style="position: static;" aria-label="Currencies">
                     <div class="currency-pill">
@@ -1904,6 +1451,7 @@
                 </button>
             </div>
 
+            <!-- Center Panel: Select Grid Mode, Upload a Photo, Arrange & Rebuild, Continue -->
             <div class="my-photo-panel">
                 <div class="grid-mode-heading-wrap">
                     <span class="grid-mode-heading-line"></span>
@@ -1996,92 +1544,9 @@
             </div>
         </div>
 
-        <!-- Active 20x20 Puzzle Gameplay Screen UI -->
-        <div class="puzzle-board-ui-layer" id="puzzleBoardUi">
-            <div class="puzzle-top-bar">
-                <div class="puzzle-coin-badge" aria-label="Coins">
-                    <img src="./assets/coin.webp" alt="Coins" class="currency-icon">
-                    <span class="puzzle-coin-value" id="puzzleCoinCount">250</span>
-                    <button type="button" class="currency-plus-btn" id="puzzleCoinPlusBtn" aria-label="Add Coins">+</button>
-                </div>
-
-                <button type="button" class="puzzle-home-btn" id="puzzleHomeBtn" aria-label="Back to My Photo">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M11.3 2.3a1 1 0 0 1 1.4 0l8.6 7.8a1 1 0 0 1-.67 1.74H19v8.16a1.5 1.5 0 0 1-1.5 1.5h-3.25a.75.75 0 0 1-.75-.75v-4.5a1.5 1.5 0 0 0-3 0v4.5a.75.75 0 0 1-.75.75H6.5A1.5 1.5 0 0 1 5 20v-8.16H3.37a1 1 0 0 1-.67-1.74l8.6-7.8Z"/>
-                    </svg>
-                </button>
-            </div>
-
-            <div class="puzzle-milestone-wrap" aria-label="Reward Milestones">
-                <div class="puzzle-track-line-box" id="puzzleMilestoneTrack">
-                    <div class="puzzle-track-rail">
-                        <div class="puzzle-track-rail-fill" id="puzzleMilestoneFill"></div>
-                    </div>
-                </div>
-                <div class="puzzle-wallet-box" aria-label="Collected Milestone Coins">
-                    <div class="puzzle-wallet-icon"></div>
-                    <span class="puzzle-wallet-count" id="puzzleWalletCount">0</span>
-                </div>
-            </div>
-
-            <div class="puzzle-board-frame" id="puzzleBoardFrame">
-                <div class="puzzle-grid-20" id="puzzleGrid20"></div>
-            </div>
-
-            <div class="puzzle-tray-dock">
-                <div class="puzzle-tray-row">
-                    <button type="button" class="puzzle-tray-arrow" id="puzzleTrayPrevBtn" aria-label="Scroll Pieces Left">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <polyline points="15 6 9 12 15 18"/>
-                        </svg>
-                    </button>
-
-                    <div class="puzzle-tray-viewport" id="puzzleTrayViewport">
-                        <div class="puzzle-tray-track" id="puzzleTrayTrack"></div>
-                    </div>
-
-                    <button type="button" class="puzzle-tray-arrow" id="puzzleTrayNextBtn" aria-label="Scroll Pieces Right">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <polyline points="9 6 15 12 9 18"/>
-                        </svg>
-                    </button>
-
-                    <button type="button" class="puzzle-shuffle-btn" id="puzzleShuffleBtn" aria-label="Shuffle Pieces">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <polyline points="16 3 21 3 21 8"/>
-                            <line x1="4" y1="20" x2="21" y2="3"/>
-                            <polyline points="21 16 21 21 16 21"/>
-                            <line x1="15" y1="15" x2="21" y2="21"/>
-                            <line x1="4" y1="4" x2="9" y2="9"/>
-                        </svg>
-                    </button>
-                </div>
-
-                <div class="puzzle-tray-scrollbar" aria-hidden="true">
-                    <div class="puzzle-tray-scrollbar-thumb" id="puzzleTrayThumb"></div>
-                </div>
-            </div>
-
-            <div class="puzzle-actions-row">
-                <button type="button" class="puzzle-hint-btn" id="puzzleHintBtn" aria-label="Use Hint for 100 Coins">
-                    <span>💡</span>
-                    <span>Hint</span>
-                    <span class="puzzle-hint-divider"></span>
-                    <span class="puzzle-mini-coin"></span>
-                    <span>100</span>
-                </button>
-
-                <button type="button" class="puzzle-reveal-btn" id="puzzleRevealBtn" aria-label="Reveal Free">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 5c-5.5 0-9.6 3.5-11 7 1.4 3.5 5.5 7 11 7s9.6-3.5 11-7c-1.4-3.5-5.5-7-11-7Zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9Zm0-2.2a2.3 2.3 0 1 0 0-4.6 2.3 2.3 0 0 0 0 4.6Z"/>
-                    </svg>
-                    <span>Reveal<br>FREE</span>
-                </button>
-            </div>
-        </div>
-
-        <!-- Settings Screen UI -->
+        <!-- Settings Screen UI (Uses background.webp) -->
         <div class="settings-ui-layer" id="settingsUi">
+            <!-- Top Row: Close (X) Button -->
             <div class="settings-top-row">
                 <button type="button" class="settings-close-btn" id="settingsCloseBtn" aria-label="Close Settings">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -2091,6 +1556,7 @@
                 </button>
             </div>
 
+            <!-- Center Group: Heading, Music & Sound Orbs, Language & Help Cards -->
             <div class="settings-center-group">
                 <div class="settings-heading">SETTINGS</div>
 
@@ -2117,6 +1583,7 @@
                 </div>
 
                 <div class="settings-cards-stack">
+                    <!-- Language Card -->
                     <div class="settings-row-card" id="settingsLanguageCard" data-option="language">
                         <svg class="settings-card-icon" viewBox="0 0 24 24" aria-hidden="true">
                             <circle cx="12" cy="12" r="9.2" fill="none" stroke="#1549b8" stroke-width="2.1"/>
@@ -2134,6 +1601,7 @@
                         </svg>
                     </div>
 
+                    <!-- Help Card -->
                     <div class="settings-row-card" id="settingsHelpCard" data-option="help">
                         <svg class="settings-card-icon" viewBox="0 0 24 24" aria-hidden="true">
                             <circle cx="12" cy="12" r="9.5"/>
@@ -2151,6 +1619,7 @@
                 </div>
             </div>
 
+            <!-- Footer Links & Version -->
             <div class="settings-footer">
                 <div class="settings-footer-links">
                     <button type="button" class="settings-footer-btn" data-footer="delete-account">Delete Account</button>
@@ -2165,4 +1634,3 @@
     <script type="module" src="./game-menu.js"></script>
 </body>
 </html>
-
