@@ -7,6 +7,9 @@ const defaultState = {
     language: 'English'
 };
 
+const GRID_SIZES = [3, 6, 9, 13, 16, 20];
+const VISIBLE_GRID_CARDS = 3;
+
 function loadPlayerState() {
     try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -38,9 +41,147 @@ function savePlayerState() {
 
 let { coins, musicEnabled, soundEnabled, language } = loadPlayerState();
 let selectedGridSize = 3;
+let gridWindowStartIndex = 0;
 let selectedPhotoSubmode = 'arrange';
 let uploadedPhotoDataUrl = null;
 let previousScreenBeforeSettings = 'menu';
+
+function renderGridCards() {
+    const track = document.getElementById('gridCardsTrack');
+    if (!track) return;
+
+    track.innerHTML = '';
+    GRID_SIZES.forEach((size) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'grid-option-card' + (size === selectedGridSize ? ' active' : '');
+        btn.dataset.grid = String(size);
+
+        const badge = document.createElement('span');
+        badge.className = 'grid-check-badge';
+        badge.setAttribute('aria-hidden', 'true');
+        badge.innerHTML = `
+            <svg viewBox="0 0 24 24">
+                <polyline points="5 13 10 18 19 6"/>
+            </svg>
+        `;
+
+        const matrix = document.createElement('div');
+        matrix.className = 'grid-matrix';
+        matrix.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
+        matrix.style.gridTemplateRows = `repeat(${size}, 1fr)`;
+        const gapPx = size <= 6 ? 2 : size <= 13 ? 1.5 : 1;
+        matrix.style.gap = `${gapPx}px`;
+
+        const totalCells = size * size;
+        const fragment = document.createDocumentFragment();
+        for (let i = 0; i < totalCells; i++) {
+            const cell = document.createElement('span');
+            cell.className = 'grid-cell';
+            fragment.appendChild(cell);
+        }
+        matrix.appendChild(fragment);
+
+        const label = document.createElement('span');
+        label.className = 'grid-option-label';
+        label.textContent = `${size}\u00d7${size}`;
+
+        btn.appendChild(badge);
+        btn.appendChild(matrix);
+        btn.appendChild(label);
+
+        btn.addEventListener('click', () => {
+            selectGridMode(size);
+        });
+
+        track.appendChild(btn);
+    });
+
+    updateGridTrackPosition();
+}
+
+function getGridStepPx() {
+    const viewport = document.getElementById('gridCardsViewport');
+    if (!viewport) return 0;
+    const innerWidth = viewport.clientWidth - 6;
+    const gap = 10;
+    const cardWidth = (innerWidth - gap * (VISIBLE_GRID_CARDS - 1)) / VISIBLE_GRID_CARDS;
+    return cardWidth + gap;
+}
+
+function getMaxGridStartIndex() {
+    return Math.max(0, GRID_SIZES.length - VISIBLE_GRID_CARDS);
+}
+
+function updateGridTrackPosition() {
+    const track = document.getElementById('gridCardsTrack');
+    const thumb = document.getElementById('gridScrollIndicatorThumb');
+    if (!track) return;
+
+    const stepPx = getGridStepPx();
+    const maxStart = getMaxGridStartIndex();
+    const totalOffset = -(gridWindowStartIndex * stepPx);
+
+    track.style.transform = `translateX(${totalOffset}px)`;
+
+    if (thumb && maxStart > 0) {
+        const progress = gridWindowStartIndex / maxStart;
+        const thumbWidthPercent = 34;
+        const thumbMaxTranslatePercent = (100 - thumbWidthPercent) / thumbWidthPercent * 100;
+        thumb.style.transform = `translateX(${progress * thumbMaxTranslatePercent}%)`;
+    }
+}
+
+function triggerGridStepAnimation(delta) {
+    const prevBtn = document.getElementById('gridPrevBtn');
+    const nextBtn = document.getElementById('gridNextBtn');
+    const activeArrow = delta < 0 ? prevBtn : nextBtn;
+    const stepClass = delta < 0 ? 'is-stepping-prev' : 'is-stepping-next';
+
+    if (activeArrow) {
+        activeArrow.classList.remove('is-stepping-prev', 'is-stepping-next');
+        void activeArrow.offsetWidth;
+        activeArrow.classList.add(stepClass);
+        setTimeout(() => {
+            activeArrow.classList.remove(stepClass);
+        }, 220);
+    }
+
+    const track = document.getElementById('gridCardsTrack');
+    if (!track) return;
+
+    const cards = Array.from(track.children);
+    cards.forEach((card, idx) => {
+        card.classList.remove('is-animating');
+        card.style.animationDelay = '';
+        if (idx >= gridWindowStartIndex && idx < gridWindowStartIndex + VISIBLE_GRID_CARDS) {
+            const visibleIdx = idx - gridWindowStartIndex;
+            card.style.animationDelay = `${visibleIdx * 45}ms`;
+            void card.offsetWidth;
+            card.classList.add('is-animating');
+            setTimeout(() => {
+                card.classList.remove('is-animating');
+                card.style.animationDelay = '';
+            }, 500);
+        }
+    });
+}
+
+function setGridWindowStart(index, delta = 0) {
+    const maxStart = getMaxGridStartIndex();
+    const prevIndex = gridWindowStartIndex;
+    gridWindowStartIndex = Math.max(0, Math.min(maxStart, index));
+    updateGridTrackPosition();
+    if (gridWindowStartIndex !== prevIndex) {
+        triggerGridStepAnimation(delta || (gridWindowStartIndex - prevIndex));
+    }
+}
+
+function bindGridArrows() {
+    window.addEventListener('resize', () => {
+        updateGridTrackPosition();
+    });
+}
 
 function lockPortraitOrientation() {
     if (screen.orientation && screen.orientation.lock) {
@@ -137,6 +278,9 @@ function transitionGameplayToMyPhoto() {
     gameplayUi.classList.remove('active');
     gameplayBg.classList.add('active');
     myPhotoUi.classList.add('active');
+    requestAnimationFrame(() => {
+        updateGridTrackPosition();
+    });
 }
 
 function transitionMyPhotoToGameplay() {
@@ -206,10 +350,9 @@ function selectGridMode(size) {
 }
 
 function stepGridMode(delta) {
-    const sizes = [3, 4, 5];
-    const currentIndex = sizes.indexOf(selectedGridSize);
-    const nextIndex = (currentIndex + delta + sizes.length) % sizes.length;
-    selectGridMode(sizes[nextIndex]);
+    const maxStart = getMaxGridStartIndex();
+    const nextStart = Math.max(0, Math.min(maxStart, gridWindowStartIndex + delta));
+    setGridWindowStart(nextStart, delta);
 }
 
 function triggerMyPhotoUpload() {
@@ -368,9 +511,8 @@ function bindMenuEvents() {
     document.getElementById('gridPrevBtn').addEventListener('click', () => stepGridMode(-1));
     document.getElementById('gridNextBtn').addEventListener('click', () => stepGridMode(1));
 
-    document.querySelectorAll('.grid-option-card').forEach((card) => {
-        card.addEventListener('click', () => selectGridMode(Number(card.dataset.grid)));
-    });
+    renderGridCards();
+    bindGridArrows();
 
     document.getElementById('myPhotoFileInput').addEventListener('change', handleMyPhotoFileSelected);
     document.getElementById('uploadPhotoCard').addEventListener('click', triggerMyPhotoUpload);
