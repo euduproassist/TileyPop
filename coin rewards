@@ -1,0 +1,72 @@
+# **Final Puzzle Game Coin Reward System**
+
+## **1. Puzzle milestone rewards**
+
+Players start at 0 coins, with a green tick at the starting point. They earn coins at 20%, 40%, 60%, 80% and 100% completion.
+
+| Grid  | 20% | 40% | 60% | 80% | 100% | **Total** |
+| ----- | --- | --- | --- | --- | ---- | --------- |
+| 3×3   | 5   | 8   | 10  | 12  | 15   | **50**    |
+| 6×6   | 10  | 20  | 25  | 30  | 35   | **120**   |
+| 9×9   | 20  | 30  | 40  | 60  | 100  | **250**   |
+| 13×13 | 30  | 50  | 75  | 100 | 145  | **400**   |
+| 16×16 | 40  | 60  | 100 | 120 | 180  | **500**   |
+
+## **2. Puzzle completion bonus**
+
+- **75 coins** for completing a puzzle.
+- Awarded only once per puzzle, on first completion.
+
+## **3. Double completion bonus**
+
+Players can watch a rewarded advertisement to double their completion bonus.
+
+- Normal bonus: 75 coins.
+- Doubled bonus: 150 coins.
+- Optional advertisement.
+
+## **4. Rewarded advertisements**
+
+- **50 coins** per completed 15-second ad.
+- Unlimited voluntary watches.
+- No daily viewing limit.
+- Coins awarded after successful ad completion.
+
+## **5. Hint and Reveal**
+
+| Feature | Cost      |
+| ------- | --------- |
+| Hint    | 100 coins |
+| Reveal  | FREE      |
+
+- Reveal displays the original picture for 5 seconds.
+- Unlimited Reveal uses.
+- Hint costs 100 coins per use.
+
+## **6. Final earnings per completed puzzle**
+
+| Grid  | Milestone rewards | Completion bonus | **Total** |
+| ----- | ----------------- | ---------------- | --------- |
+| 3×3   | 50                | 75               | **125**   |
+| 6×6   | 120               | 75               | **195**   |
+| 9×9   | 250               | 75               | **325**   |
+| 13×13 | 400               | 75               | **475**   |
+| 16×16 | 500               | 75               | **575**   |
+
+### **With doubled completion bonus**
+
+| Grid  | Total earnings |
+| ----- | -------------- |
+| 3×3   | 200 coins      |
+| 6×6   | 270 coins      |
+| 9×9   | 400 coins      |
+| 13×13 | 550 coins      |
+| 16×16 | 650 coins      |
+
+**Final rules:**
+
+- Milestone rewards increase at every percentage.
+- Larger puzzles offer greater total rewards.
+- Completion bonus is paid once per puzzle.
+- Doubling the bonus is optional.
+- Rewarded ads offer unlimited voluntary earning opportunities.
