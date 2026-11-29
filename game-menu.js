@@ -42,10 +42,6 @@ function savePlayerState() {
 let { coins, musicEnabled, soundEnabled, language } = loadPlayerState();
 let selectedGridSize = 3;
 let gridWindowStartIndex = 0;
-let gridDragOffsetPx = 0;
-let isGridDragging = false;
-let gridDragStartX = 0;
-let gridDragMoved = false;
 let selectedPhotoSubmode = 'arrange';
 let uploadedPhotoDataUrl = null;
 let previousScreenBeforeSettings = 'menu';
@@ -95,7 +91,6 @@ function renderGridCards() {
         btn.appendChild(label);
 
         btn.addEventListener('click', () => {
-            if (gridDragMoved) return;
             selectGridMode(size);
         });
 
@@ -125,91 +120,64 @@ function updateGridTrackPosition() {
 
     const stepPx = getGridStepPx();
     const maxStart = getMaxGridStartIndex();
-    const baseOffset = -(gridWindowStartIndex * stepPx);
-    const totalOffset = baseOffset + gridDragOffsetPx;
+    const totalOffset = -(gridWindowStartIndex * stepPx);
 
     track.style.transform = `translateX(${totalOffset}px)`;
 
-    if (thumb && maxStart > 0 && stepPx > 0) {
-        const maxScrollPx = maxStart * stepPx;
-        const clampedScrollPx = Math.max(0, Math.min(maxScrollPx, -totalOffset));
-        const progress = clampedScrollPx / maxScrollPx;
+    if (thumb && maxStart > 0) {
+        const progress = gridWindowStartIndex / maxStart;
         const thumbWidthPercent = 34;
         const thumbMaxTranslatePercent = (100 - thumbWidthPercent) / thumbWidthPercent * 100;
         thumb.style.transform = `translateX(${progress * thumbMaxTranslatePercent}%)`;
     }
 }
 
-function setGridWindowStart(index) {
-    const maxStart = getMaxGridStartIndex();
-    gridWindowStartIndex = Math.max(0, Math.min(maxStart, index));
-    gridDragOffsetPx = 0;
-    updateGridTrackPosition();
+function triggerGridStepAnimation(delta) {
+    const prevBtn = document.getElementById('gridPrevBtn');
+    const nextBtn = document.getElementById('gridNextBtn');
+    const activeArrow = delta < 0 ? prevBtn : nextBtn;
+    const stepClass = delta < 0 ? 'is-stepping-prev' : 'is-stepping-next';
+
+    if (activeArrow) {
+        activeArrow.classList.remove('is-stepping-prev', 'is-stepping-next');
+        void activeArrow.offsetWidth;
+        activeArrow.classList.add(stepClass);
+        setTimeout(() => {
+            activeArrow.classList.remove(stepClass);
+        }, 220);
+    }
+
+    const track = document.getElementById('gridCardsTrack');
+    if (!track) return;
+
+    const cards = Array.from(track.children);
+    cards.forEach((card, idx) => {
+        card.classList.remove('is-animating');
+        card.style.animationDelay = '';
+        if (idx >= gridWindowStartIndex && idx < gridWindowStartIndex + VISIBLE_GRID_CARDS) {
+            const visibleIdx = idx - gridWindowStartIndex;
+            card.style.animationDelay = `${visibleIdx * 45}ms`;
+            void card.offsetWidth;
+            card.classList.add('is-animating');
+            setTimeout(() => {
+                card.classList.remove('is-animating');
+                card.style.animationDelay = '';
+            }, 500);
+        }
+    });
 }
 
-function bindGridSwipeAndArrows() {
-    const viewport = document.getElementById('gridCardsViewport');
-    const track = document.getElementById('gridCardsTrack');
-    const thumb = document.getElementById('gridScrollIndicatorThumb');
-    if (!viewport || !track) return;
+function setGridWindowStart(index, delta = 0) {
+    const maxStart = getMaxGridStartIndex();
+    const prevIndex = gridWindowStartIndex;
+    gridWindowStartIndex = Math.max(0, Math.min(maxStart, index));
+    updateGridTrackPosition();
+    if (gridWindowStartIndex !== prevIndex) {
+        triggerGridStepAnimation(delta || (gridWindowStartIndex - prevIndex));
+    }
+}
 
-    const onPointerDown = (e) => {
-        if (e.pointerType === 'mouse' && e.button !== 0) return;
-        isGridDragging = true;
-        gridDragMoved = false;
-        gridDragStartX = e.clientX;
-        gridDragOffsetPx = 0;
-        track.classList.add('is-dragging');
-        if (thumb) thumb.classList.add('is-dragging');
-        viewport.setPointerCapture(e.pointerId);
-    };
-
-    const onPointerMove = (e) => {
-        if (!isGridDragging) return;
-        const dx = e.clientX - gridDragStartX;
-        if (Math.abs(dx) > 6) {
-            gridDragMoved = true;
-        }
-        const stepPx = getGridStepPx();
-        const maxStart = getMaxGridStartIndex();
-        const minOffset = -(maxStart - gridWindowStartIndex) * stepPx - stepPx * 0.35;
-        const maxOffset = -gridWindowStartIndex * stepPx + stepPx * 0.35;
-        gridDragOffsetPx = Math.max(minOffset, Math.min(maxOffset, dx));
-        updateGridTrackPosition();
-    };
-
-    const onPointerUp = (e) => {
-        if (!isGridDragging) return;
-        isGridDragging = false;
-        track.classList.remove('is-dragging');
-        if (thumb) thumb.classList.remove('is-dragging');
-        if (viewport.hasPointerCapture(e.pointerId)) {
-            viewport.releasePointerCapture(e.pointerId);
-        }
-
-        const stepPx = getGridStepPx() || 80;
-        const threshold = stepPx * 0.28;
-        let nextIndex = gridWindowStartIndex;
-
-        if (gridDragOffsetPx <= -threshold) {
-            nextIndex = gridWindowStartIndex + 1;
-        } else if (gridDragOffsetPx >= threshold) {
-            nextIndex = gridWindowStartIndex - 1;
-        }
-
-        gridDragOffsetPx = 0;
-        setGridWindowStart(nextIndex);
-
-        setTimeout(() => {
-            gridDragMoved = false;
-        }, 0);
-    };
-
-    viewport.addEventListener('pointerdown', onPointerDown);
-    viewport.addEventListener('pointermove', onPointerMove);
-    viewport.addEventListener('pointerup', onPointerUp);
-    viewport.addEventListener('pointercancel', onPointerUp);
-
+function bindGridArrows() {
     window.addEventListener('resize', () => {
         updateGridTrackPosition();
     });
@@ -384,7 +352,7 @@ function selectGridMode(size) {
 function stepGridMode(delta) {
     const maxStart = getMaxGridStartIndex();
     const nextStart = Math.max(0, Math.min(maxStart, gridWindowStartIndex + delta));
-    setGridWindowStart(nextStart);
+    setGridWindowStart(nextStart, delta);
 }
 
 function triggerMyPhotoUpload() {
@@ -544,7 +512,7 @@ function bindMenuEvents() {
     document.getElementById('gridNextBtn').addEventListener('click', () => stepGridMode(1));
 
     renderGridCards();
-    bindGridSwipeAndArrows();
+    bindGridArrows();
 
     document.getElementById('myPhotoFileInput').addEventListener('change', handleMyPhotoFileSelected);
     document.getElementById('uploadPhotoCard').addEventListener('click', triggerMyPhotoUpload);
