@@ -1,9 +1,3 @@
-import {
-    openTwentyByTwentyGameplay,
-    closeTwentyByTwentyGameplay,
-    updateGameplayCoins
-} from './gameplay.js';
-
 const STORAGE_KEY = 'tileypop_player_state_v1';
 
 const defaultState = {
@@ -52,43 +46,6 @@ let selectedPhotoSubmode = 'arrange';
 let uploadedPhotoDataUrl = null;
 let previousScreenBeforeSettings = 'menu';
 
-function launchTwentyByTwentyMode() {
-    const myPhotoUi = document.getElementById('myPhotoUi');
-    if (myPhotoUi) {
-        myPhotoUi.classList.remove('active');
-    }
-
-    openTwentyByTwentyGameplay(
-        {
-            gridSize: 20,
-            submode: selectedPhotoSubmode,
-            photoUrl: uploadedPhotoDataUrl,
-            coins,
-            soundEnabled
-        },
-        {
-            onCoinsChange: (updatedCoins) => {
-                coins = updatedCoins;
-                updateCurrencyDisplay();
-                savePlayerState();
-            },
-            onExitToMyPhoto: (updatedCoins) => {
-                if (typeof updatedCoins === 'number') {
-                    coins = updatedCoins;
-                    updateCurrencyDisplay();
-                    savePlayerState();
-                }
-                if (myPhotoUi) {
-                    myPhotoUi.classList.add('active');
-                    requestAnimationFrame(() => {
-                        updateGridTrackPosition();
-                    });
-                }
-            }
-        }
-    );
-}
-
 function renderGridCards() {
     const track = document.getElementById('gridCardsTrack');
     if (!track) return;
@@ -135,9 +92,6 @@ function renderGridCards() {
 
         btn.addEventListener('click', () => {
             selectGridMode(size);
-            if (size === 20) {
-                launchTwentyByTwentyMode();
-            }
         });
 
         track.appendChild(btn);
@@ -330,7 +284,6 @@ function transitionGameplayToMyPhoto() {
 }
 
 function transitionMyPhotoToGameplay() {
-    closeTwentyByTwentyGameplay();
     const myPhotoUi = document.getElementById('myPhotoUi');
     const gameplayBg = document.getElementById('screenGameplayBg');
     const gameplayUi = document.getElementById('gameplayUi');
@@ -419,10 +372,6 @@ function handleMyPhotoFileSelected(event) {
 }
 
 function handleMyPhotoContinue() {
-    if (selectedGridSize === 20) {
-        launchTwentyByTwentyMode();
-        return;
-    }
     console.log('My Photo continue clicked:', {
         grid: selectedGridSize,
         submode: selectedPhotoSubmode,
@@ -506,7 +455,6 @@ function updateCurrencyDisplay() {
     if (myPhotoCoinEl) {
         myPhotoCoinEl.textContent = formatted;
     }
-    updateGameplayCoins(coins);
 }
 
 function handleCurrencyPlus(type) {
@@ -538,10 +486,6 @@ function selectGameMode(mode) {
 function bindMenuEvents() {
     document.getElementById('homeCoinPlusBtn').addEventListener('click', () => handleCurrencyPlus('coins'));
     document.getElementById('myPhotoCoinPlusBtn').addEventListener('click', () => handleCurrencyPlus('coins'));
-    const puzzlePlusBtn = document.getElementById('puzzleCoinPlusBtn');
-    if (puzzlePlusBtn) {
-        puzzlePlusBtn.addEventListener('click', () => handleCurrencyPlus('coins'));
-    }
 
     document.getElementById('homePlayBtn').addEventListener('click', () => handleMenuAction('play'));
     document.getElementById('homeProgressBtn').addEventListener('click', () => handleMenuAction('progress'));
