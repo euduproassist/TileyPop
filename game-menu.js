@@ -1,3 +1,5 @@
+import { setupPhotoPuzzle } from './gameplay.js';
+
 const STORAGE_KEY = 'tileypop_player_state_v1';
 
 const defaultState = {
@@ -149,6 +151,26 @@ function transitionMyPhotoToGameplay() {
     gameplayUi.classList.add('active');
 }
 
+function transitionMyPhotoToGamePlayScreen() {
+    const myPhotoUi = document.getElementById('myPhotoUi');
+    const gameplayBg = document.getElementById('screenGameplayBg');
+    const gamePlayUi = document.getElementById('gamePlayUi');
+
+    myPhotoUi.classList.remove('active');
+    gameplayBg.classList.remove('active');
+    gamePlayUi.classList.add('active');
+}
+
+function transitionGamePlayScreenToMyPhoto() {
+    const gamePlayUi = document.getElementById('gamePlayUi');
+    const gameplayBg = document.getElementById('screenGameplayBg');
+    const myPhotoUi = document.getElementById('myPhotoUi');
+
+    gamePlayUi.classList.remove('active');
+    gameplayBg.classList.add('active');
+    myPhotoUi.classList.add('active');
+}
+
 function selectPhotoSubmode(submode) {
     selectedPhotoSubmode = submode;
     document.getElementById('arrangeModeBtn').classList.toggle('active', submode === 'arrange');
@@ -229,10 +251,17 @@ function handleMyPhotoFileSelected(event) {
 }
 
 function handleMyPhotoContinue() {
-    console.log('My Photo continue clicked:', {
-        grid: selectedGridSize,
+    const validGrids = [3, 6, 9];
+    const validSubmodes = ['arrange', 'rebuild'];
+    if (!validGrids.includes(selectedGridSize)) return;
+    if (!validSubmodes.includes(selectedPhotoSubmode)) return;
+    if (!uploadedPhotoDataUrl) return;
+
+    transitionMyPhotoToGamePlayScreen();
+    setupPhotoPuzzle({
+        gridSize: selectedGridSize,
         submode: selectedPhotoSubmode,
-        hasPhoto: Boolean(uploadedPhotoDataUrl)
+        photoDataUrl: uploadedPhotoDataUrl
     });
 }
 
@@ -244,12 +273,14 @@ function openSettingsScreen(sourceScreen) {
     const gameplayBg = document.getElementById('screenGameplayBg');
     const gameplayUi = document.getElementById('gameplayUi');
     const myPhotoUi = document.getElementById('myPhotoUi');
+    const gamePlayUi = document.getElementById('gamePlayUi');
     const settingsUi = document.getElementById('settingsUi');
 
     menuBg.classList.remove('active');
     menuUi.classList.remove('active');
     gameplayUi.classList.remove('active');
     myPhotoUi.classList.remove('active');
+    gamePlayUi.classList.remove('active');
 
     gameplayBg.classList.add('active');
     settingsUi.classList.add('active');
@@ -379,6 +410,8 @@ function bindMenuEvents() {
     document.getElementById('arrangeModeBtn').addEventListener('click', () => selectPhotoSubmode('arrange'));
     document.getElementById('rebuildModeBtn').addEventListener('click', () => selectPhotoSubmode('rebuild'));
     document.getElementById('myPhotoContinueBtn').addEventListener('click', handleMyPhotoContinue);
+
+    document.getElementById('gamePlayBackBtn').addEventListener('click', transitionGamePlayScreenToMyPhoto);
 
     document.getElementById('settingsCloseBtn').addEventListener('click', closeSettingsScreen);
     document.getElementById('musicToggleBtn').addEventListener('click', () => toggleSettingAudio('music'));
