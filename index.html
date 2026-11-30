@@ -133,6 +133,10 @@
             z-index: 6;
         }
 
+        .currency-bar--inline {
+            position: static;
+        }
+
         .currency-pill {
             display: inline-flex;
             align-items: center;
@@ -922,7 +926,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
-            padding: max(12px, calc(env(safe-area-inset-top) + 8px)) 14px max(16px, calc(env(safe-area-inset-bottom) + 12px));
+            padding: max(18px, calc(env(safe-area-inset-top) + 12px)) 18px max(16px, calc(env(safe-area-inset-bottom) + 12px));
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.4s ease-in-out;
@@ -932,84 +936,6 @@
         .active-gameplay-ui-layer.active {
             opacity: 1;
             pointer-events: auto;
-        }
-
-        .gp-top-bar {
-            width: 100%;
-            max-width: 440px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .gp-coin-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 4px 8px 4px 6px;
-            background: rgba(255, 255, 255, 0.94);
-            border: 2px solid #ffffff;
-            border-radius: 999px;
-            box-shadow: 0 5px 14px rgba(15, 68, 152, 0.18), 0 0 0 1.5px rgba(132, 187, 255, 0.55);
-        }
-
-        .gp-coin-icon {
-            width: 28px;
-            height: 28px;
-            object-fit: contain;
-            display: block;
-            flex-shrink: 0;
-        }
-
-        .gp-coin-val {
-            color: #0e47a1;
-            font-size: 1.05rem;
-            font-weight: 900;
-            line-height: 1;
-            min-width: 28px;
-            text-align: center;
-        }
-
-        .gp-coin-plus {
-            width: 26px;
-            height: 26px;
-            border-radius: 50%;
-            border: 1.5px solid #8ac7ff;
-            background: linear-gradient(180deg, #56aeff 0%, #1972e8 100%);
-            color: #ffffff;
-            font-size: 1.1rem;
-            font-weight: 800;
-            line-height: 1;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            cursor: default;
-            box-shadow: 0 2px 6px rgba(20, 92, 204, 0.35);
-            flex-shrink: 0;
-        }
-
-        .gp-home-btn {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            border: 2px solid #ffffff;
-            background: linear-gradient(180deg, #ffffff 0%, #eaf3ff 100%);
-            box-shadow: 0 5px 14px rgba(16, 68, 152, 0.18), 0 0 0 1.5px rgba(132, 187, 255, 0.55);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: transform 0.12s ease;
-        }
-
-        .gp-home-btn:active {
-            transform: scale(0.92);
-        }
-
-        .gp-home-btn svg {
-            width: 24px;
-            height: 24px;
-            fill: #1565d8;
         }
 
         /* Milestone Reward Track + Wallet */
@@ -1856,7 +1782,7 @@
         <div class="my-photo-ui-layer" id="myPhotoUi">
             <!-- Top Bar: Top-Left Coins Pill & Top-Right Home Button -->
             <div class="my-photo-top-bar">
-                <div class="currency-bar" style="position: static;" aria-label="Currencies">
+                <div class="currency-bar currency-bar--inline" aria-label="Currencies">
                     <div class="currency-pill">
                         <img src="./assets/coin.webp" alt="Coins" class="currency-icon">
                         <span class="currency-value" id="myPhotoCoinCount">250</span>
@@ -2009,8 +1935,139 @@
             </div>
         </div>
 
-        <!-- Active Gameplay Screen UI (Populated by gameplay.js, uses background.webp) -->
-        <div class="active-gameplay-ui-layer" id="activeGameplayUi"></div>
+        <!-- Active Gameplay Screen UI (Uses background.webp) -->
+        <div class="active-gameplay-ui-layer" id="activeGameplayUi">
+            <!-- Top Bar: Top-Left Coins Pill & Top-Right Home Button (Matches My Photo Top Bar) -->
+            <div class="my-photo-top-bar">
+                <div class="currency-bar currency-bar--inline" aria-label="Currencies">
+                    <div class="currency-pill">
+                        <img src="./assets/coin.webp" alt="Coins" class="currency-icon">
+                        <span class="currency-value" id="gpCoinValue">250</span>
+                        <button type="button" class="currency-plus-btn" id="gpCoinPlusBtn" aria-label="Add Coins">+</button>
+                    </div>
+                </div>
+
+                <button type="button" class="circle-icon-btn" id="gpHomeBtn" aria-label="Back to My Photo">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M11.3 2.3a1 1 0 0 1 1.4 0l8.6 7.8a1 1 0 0 1-.67 1.74H19v8.16a1.5 1.5 0 0 1-1.5 1.5h-3.25a.75.75 0 0 1-.75-.75v-4.5a1.5 1.5 0 0 0-3 0v4.5a.75.75 0 0 1-.75.75H6.5A1.5 1.5 0 0 1 5 20v-8.16H3.37a1 1 0 0 1-.67-1.74l8.6-7.8Z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="gp-milestone-strip">
+                <div class="gp-track-box">
+                    <div class="gp-track-nodes-row">
+                        <div class="gp-track-line-bg"></div>
+                        <div class="gp-track-line-active"></div>
+                        <span class="gp-node completed">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <polyline points="5 13 10 18 19 6"/>
+                            </svg>
+                        </span>
+                        <span class="gp-node"></span>
+                        <span class="gp-node"></span>
+                        <span class="gp-node"></span>
+                        <span class="gp-node"></span>
+                        <span class="gp-node"></span>
+                    </div>
+                    <div class="gp-track-labels-row">
+                        <span class="gp-milestone-label">
+                            <img src="./assets/coin.webp" alt="">
+                            <span>0</span>
+                        </span>
+                        <span class="gp-milestone-label">
+                            <img src="./assets/coin.webp" alt="">
+                            <span>20</span>
+                        </span>
+                        <span class="gp-milestone-label">
+                            <img src="./assets/coin.webp" alt="">
+                            <span>30</span>
+                        </span>
+                        <span class="gp-milestone-label">
+                            <img src="./assets/coin.webp" alt="">
+                            <span>50</span>
+                        </span>
+                        <span class="gp-milestone-label">
+                            <img src="./assets/coin.webp" alt="">
+                            <span>75</span>
+                        </span>
+                        <span class="gp-milestone-label">
+                            <img src="./assets/coin.webp" alt="">
+                            <span>150</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="gp-wallet-box" aria-label="Wallet">
+                    <img src="./assets/wallet.webp" alt="Wallet" class="gp-wallet-img">
+                    <span class="gp-wallet-val" id="gpWalletValue">0</span>
+                </div>
+            </div>
+
+            <div class="gp-board-frame" id="gpBoardFrame" aria-label="9x9 Puzzle Board">
+                <div class="gp-board-cell" data-cell="0"></div><div class="gp-board-cell" data-cell="1"></div><div class="gp-board-cell" data-cell="2"></div><div class="gp-board-cell" data-cell="3"></div><div class="gp-board-cell" data-cell="4"></div><div class="gp-board-cell" data-cell="5"></div><div class="gp-board-cell" data-cell="6"></div><div class="gp-board-cell" data-cell="7"></div><div class="gp-board-cell" data-cell="8"></div>
+                <div class="gp-board-cell" data-cell="9"></div><div class="gp-board-cell" data-cell="10"></div><div class="gp-board-cell" data-cell="11"></div><div class="gp-board-cell" data-cell="12"></div><div class="gp-board-cell" data-cell="13"></div><div class="gp-board-cell" data-cell="14"></div><div class="gp-board-cell" data-cell="15"></div><div class="gp-board-cell" data-cell="16"></div><div class="gp-board-cell" data-cell="17"></div>
+                <div class="gp-board-cell" data-cell="18"></div><div class="gp-board-cell" data-cell="19"></div><div class="gp-board-cell" data-cell="20"></div><div class="gp-board-cell" data-cell="21"></div><div class="gp-board-cell" data-cell="22"></div><div class="gp-board-cell" data-cell="23"></div><div class="gp-board-cell" data-cell="24"></div><div class="gp-board-cell" data-cell="25"></div><div class="gp-board-cell" data-cell="26"></div>
+                <div class="gp-board-cell" data-cell="27"></div><div class="gp-board-cell" data-cell="28"></div><div class="gp-board-cell" data-cell="29"></div><div class="gp-board-cell" data-cell="30"></div><div class="gp-board-cell" data-cell="31"></div><div class="gp-board-cell" data-cell="32"></div><div class="gp-board-cell" data-cell="33"></div><div class="gp-board-cell" data-cell="34"></div><div class="gp-board-cell" data-cell="35"></div>
+                <div class="gp-board-cell" data-cell="36"></div><div class="gp-board-cell" data-cell="37"></div><div class="gp-board-cell" data-cell="38"></div><div class="gp-board-cell" data-cell="39"></div><div class="gp-board-cell" data-cell="40"></div><div class="gp-board-cell" data-cell="41"></div><div class="gp-board-cell" data-cell="42"></div><div class="gp-board-cell" data-cell="43"></div><div class="gp-board-cell" data-cell="44"></div>
+                <div class="gp-board-cell" data-cell="45"></div><div class="gp-board-cell" data-cell="46"></div><div class="gp-board-cell" data-cell="47"></div><div class="gp-board-cell" data-cell="48"></div><div class="gp-board-cell" data-cell="49"></div><div class="gp-board-cell" data-cell="50"></div><div class="gp-board-cell" data-cell="51"></div><div class="gp-board-cell" data-cell="52"></div><div class="gp-board-cell" data-cell="53"></div>
+                <div class="gp-board-cell" data-cell="54"></div><div class="gp-board-cell" data-cell="55"></div><div class="gp-board-cell" data-cell="56"></div><div class="gp-board-cell" data-cell="57"></div><div class="gp-board-cell" data-cell="58"></div><div class="gp-board-cell" data-cell="59"></div><div class="gp-board-cell" data-cell="60"></div><div class="gp-board-cell" data-cell="61"></div><div class="gp-board-cell" data-cell="62"></div>
+                <div class="gp-board-cell" data-cell="63"></div><div class="gp-board-cell" data-cell="64"></div><div class="gp-board-cell" data-cell="65"></div><div class="gp-board-cell" data-cell="66"></div><div class="gp-board-cell" data-cell="67"></div><div class="gp-board-cell" data-cell="68"></div><div class="gp-board-cell" data-cell="69"></div><div class="gp-board-cell" data-cell="70"></div><div class="gp-board-cell" data-cell="71"></div>
+                <div class="gp-board-cell" data-cell="72"></div><div class="gp-board-cell" data-cell="73"></div><div class="gp-board-cell" data-cell="74"></div><div class="gp-board-cell" data-cell="75"></div><div class="gp-board-cell" data-cell="76"></div><div class="gp-board-cell" data-cell="77"></div><div class="gp-board-cell" data-cell="78"></div><div class="gp-board-cell" data-cell="79"></div><div class="gp-board-cell" data-cell="80"></div>
+            </div>
+
+            <div class="gp-tray-card" id="gpTrayCard">
+                <div class="gp-tray-main-row">
+                    <button type="button" class="gp-tray-arrow-btn" id="gpTrayPrevBtn" aria-label="Previous Pieces">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <polyline points="15 6 9 12 15 18"/>
+                        </svg>
+                    </button>
+
+                    <div class="gp-tray-pieces-scroll" id="gpTrayPiecesContainer"></div>
+
+                    <button type="button" class="gp-tray-shuffle-icon" id="gpTrayShuffleBtn" aria-label="Shuffle Pieces">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <polyline points="16 3 21 3 21 8"/>
+                            <line x1="4" y1="20" x2="21" y2="3"/>
+                            <polyline points="21 16 21 21 16 21"/>
+                            <line x1="15" y1="15" x2="21" y2="21"/>
+                            <line x1="4" y1="4" x2="9" y2="9"/>
+                        </svg>
+                    </button>
+
+                    <button type="button" class="gp-tray-arrow-btn" id="gpTrayNextBtn" aria-label="Next Pieces">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <polyline points="9 6 15 12 9 18"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="gp-tray-scrollbar-track" aria-hidden="true">
+                    <div class="gp-tray-scrollbar-thumb" id="gpTrayScrollThumb"></div>
+                </div>
+            </div>
+
+            <div class="gp-bottom-actions">
+                <button type="button" class="gp-action-pill" id="gpHintBtn" aria-label="Hint 100 Coins">
+                    <span class="gp-hint-bulb" aria-hidden="true">💡</span>
+                    <span class="gp-hint-label">Hint</span>
+                    <span class="gp-hint-divider" aria-hidden="true"></span>
+                    <img src="./assets/coin.webp" alt="" class="gp-hint-coin">
+                    <span class="gp-hint-cost">100</span>
+                </button>
+
+                <button type="button" class="gp-action-pill" id="gpRevealBtn" aria-label="Reveal Free">
+                    <svg class="gp-reveal-eye" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 5c-5.2 0-9.2 3.3-10.8 7 1.6 3.7 5.6 7 10.8 7s9.2-3.3 10.8-7c-1.6-3.7-5.6-7-10.8-7Zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9Zm0-2.1a2.4 2.4 0 1 0 0-4.8 2.4 2.4 0 0 0 0 4.8Z"/>
+                    </svg>
+                    <span class="gp-reveal-text-group">
+                        <span class="gp-reveal-title">Reveal</span>
+                        <span class="gp-reveal-free">FREE</span>
+                    </span>
+                </button>
+            </div>
+        </div>
 
         <!-- Settings Screen UI (Uses background.webp) -->
         <div class="settings-ui-layer" id="settingsUi">
