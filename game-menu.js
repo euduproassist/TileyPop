@@ -1,4 +1,4 @@
-import { setupPhotoPuzzle } from './gameplay.js';
+import { syncAndOpenGameplay, setGameplayReturnHandler } from './gameplay.js';
 
 const STORAGE_KEY = 'tileypop_player_state_v1';
 
@@ -39,8 +39,8 @@ function savePlayerState() {
 }
 
 let { coins, musicEnabled, soundEnabled, language } = loadPlayerState();
-let selectedGridSize = 3;
-let selectedPhotoSubmode = 'arrange';
+let selectedGridSize = null;
+let selectedPhotoSubmode = null;
 let uploadedPhotoDataUrl = null;
 let previousScreenBeforeSettings = 'menu';
 
@@ -131,10 +131,20 @@ function transitionGameplayToHome() {
     menuUi.classList.add('active');
 }
 
+function syncMyPhotoSelectionUi() {
+    document.querySelectorAll('.grid-option-card').forEach((card) => {
+        card.classList.toggle('active', selectedGridSize !== null && Number(card.dataset.grid) === selectedGridSize);
+    });
+    document.getElementById('arrangeModeBtn').classList.toggle('active', selectedPhotoSubmode === 'arrange');
+    document.getElementById('rebuildModeBtn').classList.toggle('active', selectedPhotoSubmode === 'rebuild');
+}
+
 function transitionGameplayToMyPhoto() {
     const gameplayUi = document.getElementById('gameplayUi');
     const gameplayBg = document.getElementById('screenGameplayBg');
     const myPhotoUi = document.getElementById('myPhotoUi');
+
+    syncMyPhotoSelectionUi();
 
     gameplayUi.classList.remove('active');
     gameplayBg.classList.add('active');
@@ -151,30 +161,9 @@ function transitionMyPhotoToGameplay() {
     gameplayUi.classList.add('active');
 }
 
-function transitionMyPhotoToGamePlayScreen() {
-    const myPhotoUi = document.getElementById('myPhotoUi');
-    const gameplayBg = document.getElementById('screenGameplayBg');
-    const gamePlayUi = document.getElementById('gamePlayUi');
-
-    myPhotoUi.classList.remove('active');
-    gameplayBg.classList.remove('active');
-    gamePlayUi.classList.add('active');
-}
-
-function transitionGamePlayScreenToMyPhoto() {
-    const gamePlayUi = document.getElementById('gamePlayUi');
-    const gameplayBg = document.getElementById('screenGameplayBg');
-    const myPhotoUi = document.getElementById('myPhotoUi');
-
-    gamePlayUi.classList.remove('active');
-    gameplayBg.classList.add('active');
-    myPhotoUi.classList.add('active');
-}
-
 function selectPhotoSubmode(submode) {
     selectedPhotoSubmode = submode;
-    document.getElementById('arrangeModeBtn').classList.toggle('active', submode === 'arrange');
-    document.getElementById('rebuildModeBtn').classList.toggle('active', submode === 'rebuild');
+    syncMyPhotoSelectionUi();
 }
 
 function setUploadActionIcon(hasPhoto) {
@@ -222,15 +211,15 @@ function handleUploadActionBtnClick(event) {
 
 function selectGridMode(size) {
     selectedGridSize = size;
-    document.querySelectorAll('.grid-option-card').forEach((card) => {
-        card.classList.toggle('active', Number(card.dataset.grid) === size);
-    });
+    syncMyPhotoSelectionUi();
 }
 
 function stepGridMode(delta) {
     const sizes = [3, 6, 9];
-    const currentIndex = sizes.indexOf(selectedGridSize);
-    const nextIndex = (currentIndex + delta + sizes.length) % sizes.length;
+    const currentIndex = selectedGridSize !== null ? sizes.indexOf(selectedGridSize) : -1;
+    const nextIndex = currentIndex === -1
+        ? (delta >= 0 ? 0 : sizes.length - 1)
+        : (currentIndex + delta + sizes.length) % sizes.length;
     selectGridMode(sizes[nextIndex]);
 }
 
@@ -250,19 +239,28 @@ function handleMyPhotoFileSelected(event) {
     reader.readAsDataURL(file);
 }
 
-function handleMyPhotoContinue() {
-    const validGrids = [3, 6, 9];
-    const validSubmodes = ['arrange', 'rebuild'];
-    if (!validGrids.includes(selectedGridSize)) return;
-    if (!validSubmodes.includes(selectedPhotoSubmode)) return;
-    if (!uploadedPhotoDataUrl) return;
+function hasAllThreeMyPhotoSelections() {
+    return (
+        selectedGridSize !== null &&
+        Boolean(uploadedPhotoDataUrl) &&
+        selectedPhotoSubmode !== null
+    );
+}
 
-    transitionMyPhotoToGamePlayScreen();
-    setupPhotoPuzzle({
-        gridSize: selectedGridSize,
-        submode: selectedPhotoSubmode,
-        photoDataUrl: uploadedPhotoDataUrl
-    });
+function handleMyPhotoContinue() {
+    if (!hasAllThreeMyPhotoSelections()) {
+        return;
+    }
+
+    // Stage 1 gate: only open gameplay screen for 9x9 + uploaded photo + rebuild
+    if (selectedGridSize === 9 && uploadedPhotoDataUrl && selectedPhotoSubmode === 'rebuild') {
+        syncAndOpenGameplay({
+            gridSize: selectedGridSize,
+            submode: selectedPhotoSubmode,
+            photoDataUrl: uploadedPhotoDataUrl,
+            coins
+        });
+    }
 }
 
 function openSettingsScreen(sourceScreen) {
@@ -273,14 +271,12 @@ function openSettingsScreen(sourceScreen) {
     const gameplayBg = document.getElementById('screenGameplayBg');
     const gameplayUi = document.getElementById('gameplayUi');
     const myPhotoUi = document.getElementById('myPhotoUi');
-    const gamePlayUi = document.getElementById('gamePlayUi');
     const settingsUi = document.getElementById('settingsUi');
 
     menuBg.classList.remove('active');
     menuUi.classList.remove('active');
     gameplayUi.classList.remove('active');
     myPhotoUi.classList.remove('active');
-    gamePlayUi.classList.remove('active');
 
     gameplayBg.classList.add('active');
     settingsUi.classList.add('active');
@@ -343,6 +339,10 @@ function updateCurrencyDisplay() {
     if (myPhotoCoinEl) {
         myPhotoCoinEl.textContent = formatted;
     }
+    const gpCoinEl = document.getElementById('gpCoinValue');
+    if (gpCoinEl) {
+        gpCoinEl.textContent = formatted;
+    }
 }
 
 function handleCurrencyPlus(type) {
@@ -372,6 +372,10 @@ function selectGameMode(mode) {
 }
 
 function bindMenuEvents() {
+    setGameplayReturnHandler(() => {
+        updateCurrencyDisplay();
+    });
+
     document.getElementById('homeCoinPlusBtn').addEventListener('click', () => handleCurrencyPlus('coins'));
     document.getElementById('myPhotoCoinPlusBtn').addEventListener('click', () => handleCurrencyPlus('coins'));
 
@@ -410,8 +414,6 @@ function bindMenuEvents() {
     document.getElementById('arrangeModeBtn').addEventListener('click', () => selectPhotoSubmode('arrange'));
     document.getElementById('rebuildModeBtn').addEventListener('click', () => selectPhotoSubmode('rebuild'));
     document.getElementById('myPhotoContinueBtn').addEventListener('click', handleMyPhotoContinue);
-
-    document.getElementById('gamePlayBackBtn').addEventListener('click', transitionGamePlayScreenToMyPhoto);
 
     document.getElementById('settingsCloseBtn').addEventListener('click', closeSettingsScreen);
     document.getElementById('musicToggleBtn').addEventListener('click', () => toggleSettingAudio('music'));
