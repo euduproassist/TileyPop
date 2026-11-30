@@ -206,7 +206,7 @@ function selectGridMode(size) {
 }
 
 function stepGridMode(delta) {
-    const sizes = [3, 4, 5];
+    const sizes = [3, 6, 9];
     const currentIndex = sizes.indexOf(selectedGridSize);
     const nextIndex = (currentIndex + delta + sizes.length) % sizes.length;
     selectGridMode(sizes[nextIndex]);
