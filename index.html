@@ -903,7 +903,7 @@
             flex-shrink: 0;
         }
 
-        /* --- Gameplay Board Screen UI (3x3 / 6x6 / 9x9 + Bottom Tray) --- */
+        /* --- Gameplay Board Screen UI (Matched to Reference Screenshots) --- */
         .game-play-ui-layer {
             position: absolute;
             inset: 0;
@@ -913,8 +913,9 @@
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
-            padding: max(16px, calc(env(safe-area-inset-top) + 10px)) 16px max(20px, calc(env(safe-area-inset-bottom) + 14px));
-            background: linear-gradient(180deg, #d7ecff 0%, #eef7ff 55%, #d9eeff 100%);
+            padding: max(12px, calc(env(safe-area-inset-top) + 8px)) 14px max(14px, calc(env(safe-area-inset-bottom) + 10px));
+            background:
+                radial-gradient(circle at 50% 6%, rgba(255, 255, 255, 0.92) 0%, rgba(215, 236, 255, 0.65) 45%, rgba(180, 217, 255, 0.92) 100%);
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.45s ease-in-out;
@@ -926,25 +927,230 @@
             pointer-events: auto;
         }
 
-        .gameplay-board-top-bar {
+        .board-top-header {
             width: 100%;
-            max-width: 440px;
+            max-width: 450px;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
+        .board-coin-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 4px 8px 4px 5px;
+            background: linear-gradient(180deg, #dff0ff 0%, #c6e2ff 100%);
+            border: 2px solid #ffffff;
+            border-radius: 999px;
+            box-shadow: 0 4px 10px rgba(24, 88, 184, 0.16);
+        }
+
+        .board-coin-badge {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #ffe875 0%, #f5a600 68%, #c97900 100%);
+            border: 1.5px solid #fff6b8;
+            color: #7c4200;
+            font-size: 0.95rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 -2px 3px rgba(145, 76, 0, 0.35);
+        }
+
+        .board-coin-text {
+            color: #0e47a1;
+            font-size: 1.05rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .board-coin-plus {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 1.5px solid #8ac6ff;
+            background: linear-gradient(180deg, #52adff 0%, #1672ec 100%);
+            color: #ffffff;
+            font-size: 1.05rem;
+            font-weight: 900;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(18, 92, 204, 0.3);
+        }
+
+        .board-home-btn {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 2px solid #96cbff;
+            background: linear-gradient(180deg, #57afff 0%, #1b74ec 62%, #1057c4 100%);
+            box-shadow: 0 5px 12px rgba(17, 84, 188, 0.28), inset 0 2px 3px rgba(255, 255, 255, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .board-home-btn svg {
+            width: 23px;
+            height: 23px;
+            fill: #ffffff;
+        }
+
+        /* Milestone Progress Row */
+        .board-milestone-bar {
+            width: 100%;
+            max-width: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-top: 2px;
+            margin-bottom: 4px;
+        }
+
+        .milestone-track-wrap {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            position: relative;
+        }
+
+        .milestone-nodes-line {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6px;
+        }
+
+        .milestone-nodes-line::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            right: 10px;
+            top: 50%;
+            height: 5px;
+            transform: translateY(-50%);
+            background: linear-gradient(90deg, #52b7ff 0%, #82c8ff 45%, #c7e2ff 100%);
+            border-radius: 999px;
+            z-index: 0;
+        }
+
+        .milestone-check-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: linear-gradient(180deg, #74e84c 0%, #38b814 100%);
+            border: 2px solid #ffffff;
+            color: #ffffff;
+            font-size: 0.7rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+            box-shadow: 0 2px 5px rgba(34, 138, 12, 0.25);
+        }
+
+        .milestone-empty-dot {
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: #e9f3ff;
+            border: 2px solid #87beff;
+            z-index: 1;
+        }
+
+        .milestone-labels-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2px;
+        }
+
+        .milestone-val {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            color: #0c47a1;
+            font-size: 0.78rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .milestone-mini-coin {
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #ffe875 0%, #f5a600 75%);
+            border: 1px solid #fff3a1;
+            color: #7c4200;
+            font-size: 0.55rem;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .milestone-wallet-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1px;
+            flex-shrink: 0;
+        }
+
+        .milestone-wallet-icon {
+            width: 28px;
+            height: 20px;
+            border-radius: 6px;
+            background: linear-gradient(180deg, #ffae2b 0%, #e07a00 100%);
+            border: 1.5px solid #fff2b2;
+            position: relative;
+            box-shadow: 0 2px 5px rgba(168, 88, 0, 0.25);
+        }
+
+        .milestone-wallet-icon::after {
+            content: '';
+            position: absolute;
+            right: 4px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 7px;
+            height: 7px;
+            border-radius: 2px;
+            background: #ffd966;
+            border: 1px solid #9c5200;
+        }
+
+        .milestone-wallet-count {
+            color: #0c47a1;
+            font-size: 0.75rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        /* Main Tall Grid Board */
         .gameplay-board-frame {
             width: 100%;
-            max-width: 430px;
-            aspect-ratio: 1 / 1;
-            background: rgba(255, 255, 255, 0.85);
-            border: 2.5px solid #8bc3ff;
-            border-radius: 14px;
-            box-shadow: 0 8px 20px rgba(24, 92, 196, 0.14);
+            max-width: 448px;
+            flex: 1;
+            max-height: 58vh;
+            background: #ffffff;
+            border: 2px solid #8ac2ff;
+            border-radius: 4px;
+            box-shadow: 0 6px 16px rgba(24, 92, 196, 0.14);
             display: grid;
             overflow: hidden;
-            margin: auto 0;
+            margin: 4px 0;
         }
 
         .gameplay-board-frame.grid-3 {
@@ -965,7 +1171,7 @@
         .gameplay-grid-cell {
             position: relative;
             background: #ffffff;
-            border: 1px solid #8bc3ff;
+            border: 0.75px solid #8ec4ff;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -980,29 +1186,144 @@
             pointer-events: none;
         }
 
-        .gameplay-bottom-tray {
+        /* Bottom Dock Tray */
+        .board-dock-wrapper {
             width: 100%;
-            max-width: 440px;
-            min-height: 78px;
-            background: rgba(255, 255, 255, 0.9);
-            border: 2px solid #96c9ff;
-            border-radius: 22px;
-            box-shadow: 0 6px 16px rgba(20, 84, 179, 0.14);
-            padding: 8px 10px;
+            max-width: 454px;
+            background: linear-gradient(180deg, #e7f3ff 0%, #cfe7ff 100%);
+            border: 2px solid #ffffff;
+            border-radius: 24px;
+            padding: 8px 8px 6px;
+            box-shadow: 0 6px 14px rgba(20, 84, 179, 0.16);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .board-dock-row {
+            width: 100%;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
+        }
+
+        .dock-nav-circle {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1.5px solid #8ac5ff;
+            background: linear-gradient(180deg, #55aeff 0%, #1973ec 100%);
+            color: #ffffff;
+            font-size: 1.1rem;
+            font-weight: 900;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 3px 7px rgba(18, 92, 204, 0.25);
+        }
+
+        .gameplay-bottom-tray {
+            flex: 1;
+            min-height: 54px;
+            max-height: 60px;
+            background: rgba(255, 255, 255, 0.58);
+            border-radius: 14px;
+            padding: 4px 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
             overflow-x: auto;
         }
 
         .gameplay-tray-piece {
-            width: 56px;
-            height: 56px;
-            border-radius: 8px;
-            border: 1.5px solid #8cc4ff;
+            width: 46px;
+            height: 46px;
+            border-radius: 7px;
+            border: 1.5px solid #7fc0ff;
             background: #ffffff;
             overflow: hidden;
             flex-shrink: 0;
+            box-shadow: 0 2px 5px rgba(24, 92, 196, 0.14);
+        }
+
+        .dock-shuffle-icon {
+            width: 24px;
+            height: 24px;
+            color: #1a73e8;
+            font-size: 1.05rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .dock-scroll-bar {
+            width: 68%;
+            height: 6px;
+            margin: 0 auto;
+            border-radius: 999px;
+            background: rgba(130, 185, 245, 0.45);
+            overflow: hidden;
+        }
+
+        .dock-scroll-thumb {
+            width: 34%;
+            height: 100%;
+            border-radius: 999px;
+            background: #2380f5;
+        }
+
+        /* Bottom Hint & Reveal Buttons */
+        .board-actions-row {
+            width: 100%;
+            max-width: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 2px;
+        }
+
+        .board-hint-btn {
+            flex: 1;
+            height: 52px;
+            border-radius: 999px;
+            border: 2px solid #96cbff;
+            background: linear-gradient(180deg, #5cb2ff 0%, #1c75ec 60%, #1158c6 100%);
+            box-shadow: 0 6px 14px rgba(17, 84, 188, 0.28), inset 0 2px 3px rgba(255, 255, 255, 0.55);
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .board-hint-divider {
+            width: 1.5px;
+            height: 22px;
+            background: rgba(255, 255, 255, 0.55);
+        }
+
+        .board-reveal-btn {
+            flex: 1;
+            height: 52px;
+            border-radius: 999px;
+            border: 2px solid #96cbff;
+            background: linear-gradient(180deg, #5cb2ff 0%, #1c75ec 60%, #1158c6 100%);
+            box-shadow: 0 6px 14px rgba(17, 84, 188, 0.28), inset 0 2px 3px rgba(255, 255, 255, 0.55);
+            color: #ffffff;
+            font-size: 0.92rem;
+            font-weight: 900;
+            line-height: 1.1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
         }
 
         /* --- Settings Screen UI --- */
@@ -1629,19 +1950,72 @@
             </div>
         </div>
 
-        <!-- Gameplay Board Screen UI -->
+        <!-- Gameplay Board Screen UI (Matched to Reference Screenshots) -->
         <div class="game-play-ui-layer" id="gamePlayUi">
-            <div class="gameplay-board-top-bar">
-                <button type="button" class="circle-icon-btn" id="gamePlayBackBtn" aria-label="Back to My Photo">
+            <div class="board-top-header">
+                <div class="board-coin-pill">
+                    <span class="board-coin-badge">$</span>
+                    <span class="board-coin-text" id="boardCoinCount">750</span>
+                    <span class="board-coin-plus">+</span>
+                </div>
+
+                <button type="button" class="board-home-btn" id="gamePlayBackBtn" aria-label="Back to My Photo">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M11.3 2.3a1 1 0 0 1 1.4 0l8.6 7.8a1 1 0 0 1-.67 1.74H19v8.16a1.5 1.5 0 0 1-1.5 1.5h-3.25a.75.75 0 0 1-.75-.75v-4.5a1.5 1.5 0 0 0-3 0v4.5a.75.75 0 0 1-.75.75H6.5A1.5 1.5 0 0 1 5 20v-8.16H3.37a1 1 0 0 1-.67-1.74l8.6-7.8Z"/>
                     </svg>
                 </button>
             </div>
 
+            <div class="board-milestone-bar">
+                <div class="milestone-track-wrap">
+                    <div class="milestone-nodes-line">
+                        <span class="milestone-check-dot">&#10003;</span>
+                        <span class="milestone-empty-dot"></span>
+                        <span class="milestone-empty-dot"></span>
+                        <span class="milestone-empty-dot"></span>
+                        <span class="milestone-empty-dot"></span>
+                        <span class="milestone-empty-dot"></span>
+                    </div>
+                    <div class="milestone-labels-row">
+                        <span class="milestone-val"><span class="milestone-mini-coin">$</span>0</span>
+                        <span class="milestone-val"><span class="milestone-mini-coin">$</span>20</span>
+                        <span class="milestone-val"><span class="milestone-mini-coin">$</span>30</span>
+                        <span class="milestone-val"><span class="milestone-mini-coin">$</span>50</span>
+                        <span class="milestone-val"><span class="milestone-mini-coin">$</span>75</span>
+                        <span class="milestone-val"><span class="milestone-mini-coin">$</span>150</span>
+                    </div>
+                </div>
+                <div class="milestone-wallet-box">
+                    <div class="milestone-wallet-icon"></div>
+                    <span class="milestone-wallet-count">0</span>
+                </div>
+            </div>
+
             <div class="gameplay-board-frame grid-3" id="gameplayBoardGrid"></div>
 
-            <div class="gameplay-bottom-tray" id="gameplayBottomTray"></div>
+            <div class="board-dock-wrapper">
+                <div class="board-dock-row">
+                    <div class="dock-nav-circle" aria-hidden="true">&#8249;</div>
+                    <div class="gameplay-bottom-tray" id="gameplayBottomTray"></div>
+                    <div class="dock-shuffle-icon" aria-hidden="true">&#8644;</div>
+                    <div class="dock-nav-circle" aria-hidden="true">&#8250;</div>
+                </div>
+                <div class="dock-scroll-bar" aria-hidden="true">
+                    <div class="dock-scroll-thumb"></div>
+                </div>
+            </div>
+
+            <div class="board-actions-row">
+                <div class="board-hint-btn">
+                    <span>&#128161; Hint</span>
+                    <span class="board-hint-divider"></span>
+                    <span><span class="milestone-mini-coin">$</span> 100</span>
+                </div>
+                <div class="board-reveal-btn">
+                    <span>&#128065;</span>
+                    <span>Reveal<br>FREE</span>
+                </div>
+            </div>
         </div>
 
         <!-- Settings Screen UI (Uses background.webp) -->
