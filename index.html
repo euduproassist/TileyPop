@@ -188,7 +188,6 @@
             filter: brightness(0.95);
         }
 
-        /* Center Play Pill Button (matches Photo 1 exactly) */
         .play-hitbox {
             position: absolute;
             top: 49.5%;
@@ -229,7 +228,6 @@
             flex-shrink: 0;
         }
 
-        /* Bottom Row: Progress, Store, Settings Cards (matches Photo 1 exactly) */
         .nav-icons-row {
             position: absolute;
             top: 63.5%;
@@ -300,7 +298,6 @@
             pointer-events: auto;
         }
 
-        /* Top Bar: Home & Settings Hardcoded Buttons */
         .gameplay-top-bar {
             width: 100%;
             display: flex;
@@ -332,7 +329,6 @@
             fill: #0d2b6b;
         }
 
-        /* Gameplay Banner Header (Uses gameplay.webp) */
         .gameplay-header-banner {
             margin-top: 6vh;
             margin-bottom: 4.5vh;
@@ -351,7 +347,6 @@
             filter: drop-shadow(0 6px 12px rgba(16, 78, 173, 0.18));
         }
 
-        /* Mode Cards Stack */
         .modes-list {
             width: 100%;
             max-width: 410px;
@@ -419,7 +414,6 @@
             line-height: 1.3;
         }
 
-        /* Hardcoded Blue Circular Play Button */
         .mode-play-btn {
             width: 54px;
             height: 54px;
@@ -735,7 +729,6 @@
             fill: none;
         }
 
-        /* Compact Arrange & Rebuild Colorless Pills Row */
         .submode-pills-row {
             width: 100%;
             display: flex;
@@ -798,7 +791,6 @@
             fill: none;
         }
 
-        /* Combined 2x2 Grid with Unarranged Numbers (No dog.webp) */
         .arrange-num-grid {
             width: 28px;
             height: 28px;
@@ -835,7 +827,6 @@
             border-right: 1px solid #9aa8bd;
         }
 
-        /* Combined 2x2 Outlined Grid */
         .rebuild-combined-grid {
             width: 28px;
             height: 28px;
@@ -909,6 +900,108 @@
             width: 24px;
             height: 24px;
             fill: #ffffff;
+            flex-shrink: 0;
+        }
+
+        /* --- Gameplay Board Screen UI (3x3 / 6x6 / 9x9 + Bottom Tray) --- */
+        .game-play-ui-layer {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: max(16px, calc(env(safe-area-inset-top) + 10px)) 16px max(20px, calc(env(safe-area-inset-bottom) + 14px));
+            background: linear-gradient(180deg, #d7ecff 0%, #eef7ff 55%, #d9eeff 100%);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.45s ease-in-out;
+            z-index: 14;
+        }
+
+        .game-play-ui-layer.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .gameplay-board-top-bar {
+            width: 100%;
+            max-width: 440px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .gameplay-board-frame {
+            width: 100%;
+            max-width: 430px;
+            aspect-ratio: 1 / 1;
+            background: rgba(255, 255, 255, 0.85);
+            border: 2.5px solid #8bc3ff;
+            border-radius: 14px;
+            box-shadow: 0 8px 20px rgba(24, 92, 196, 0.14);
+            display: grid;
+            overflow: hidden;
+            margin: auto 0;
+        }
+
+        .gameplay-board-frame.grid-3 {
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+        }
+
+        .gameplay-board-frame.grid-6 {
+            grid-template-columns: repeat(6, 1fr);
+            grid-template-rows: repeat(6, 1fr);
+        }
+
+        .gameplay-board-frame.grid-9 {
+            grid-template-columns: repeat(9, 1fr);
+            grid-template-rows: repeat(9, 1fr);
+        }
+
+        .gameplay-grid-cell {
+            position: relative;
+            background: #ffffff;
+            border: 1px solid #8bc3ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .gameplay-piece-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            pointer-events: none;
+        }
+
+        .gameplay-bottom-tray {
+            width: 100%;
+            max-width: 440px;
+            min-height: 78px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid #96c9ff;
+            border-radius: 22px;
+            box-shadow: 0 6px 16px rgba(20, 84, 179, 0.14);
+            padding: 8px 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-x: auto;
+        }
+
+        .gameplay-tray-piece {
+            width: 56px;
+            height: 56px;
+            border-radius: 8px;
+            border: 1.5px solid #8cc4ff;
+            background: #ffffff;
+            overflow: hidden;
             flex-shrink: 0;
         }
 
@@ -1270,7 +1363,6 @@
         <img src="./assets/loading.webp" alt="Home Background" class="game-canvas" id="screenMenuBg">
 
         <div class="menu-ui-layer" id="menuUi">
-            <!-- Top-Left Coins Pill -->
             <div class="currency-bar" aria-label="Currencies">
                 <div class="currency-pill">
                     <img src="./assets/coin.webp" alt="Coins" class="currency-icon">
@@ -1279,7 +1371,6 @@
                 </div>
             </div>
 
-            <!-- Hardcoded Play Button -->
             <button type="button" class="play-hitbox" id="homePlayBtn" aria-label="Play">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M7.5 4.3a1.3 1.3 0 0 1 2-.98l11.2 7.7a1.3 1.3 0 0 1 0 2.16l-11.2 7.7a1.3 1.3 0 0 1-2-.98V4.3Z"/>
@@ -1287,7 +1378,6 @@
                 <span>Play</span>
             </button>
 
-            <!-- Hardcoded Progress, Store & Settings Row -->
             <div class="nav-icons-row">
                 <button type="button" class="nav-hitbox" id="homeProgressBtn" aria-label="Progress">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1321,7 +1411,6 @@
         <img src="./assets/background.webp" alt="Gameplay Background" class="game-canvas" id="screenGameplayBg">
 
         <div class="gameplay-ui-layer" id="gameplayUi">
-            <!-- Top Bar: Home & Settings Icons -->
             <div class="gameplay-top-bar">
                 <button type="button" class="circle-icon-btn" id="gameplayHomeBtn" aria-label="Back to Home">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1336,14 +1425,11 @@
                 </button>
             </div>
 
-            <!-- Gameplay Title Image -->
             <div class="gameplay-header-banner">
                 <img src="./assets/gameplay.webp" alt="Gameplay" class="gameplay-banner-img">
             </div>
 
-            <!-- Game Mode Cards -->
             <div class="modes-list">
-                <!-- Card 1: My Photo -->
                 <div class="mode-card" data-mode="my-photo">
                     <img src="./assets/pappy.webp" alt="My Photo" class="mode-art">
                     <div class="mode-divider"></div>
@@ -1358,7 +1444,6 @@
                     </button>
                 </div>
 
-                <!-- Card 2: Levels -->
                 <div class="mode-card" data-mode="levels">
                     <img src="./assets/journey.webp" alt="Levels" class="mode-art">
                     <div class="mode-divider"></div>
@@ -1373,7 +1458,6 @@
                     </button>
                 </div>
 
-                <!-- Card 3: Daily Challenge -->
                 <div class="mode-card" data-mode="daily-challenge">
                     <img src="./assets/calendar.webp" alt="Daily Challenge" class="mode-art">
                     <div class="mode-divider"></div>
@@ -1392,7 +1476,6 @@
 
         <!-- My Photo Grid Mode Screen UI (Uses background.webp) -->
         <div class="my-photo-ui-layer" id="myPhotoUi">
-            <!-- Top Bar: Top-Left Coins Pill & Top-Right Home Button -->
             <div class="my-photo-top-bar">
                 <div class="currency-bar" style="position: static;" aria-label="Currencies">
                     <div class="currency-pill">
@@ -1409,7 +1492,6 @@
                 </button>
             </div>
 
-            <!-- Center Panel: Select Grid Mode, Upload a Photo, Arrange & Rebuild, Continue -->
             <div class="my-photo-panel">
                 <div class="grid-mode-heading-wrap">
                     <span class="grid-mode-heading-line"></span>
@@ -1547,9 +1629,23 @@
             </div>
         </div>
 
+        <!-- Gameplay Board Screen UI -->
+        <div class="game-play-ui-layer" id="gamePlayUi">
+            <div class="gameplay-board-top-bar">
+                <button type="button" class="circle-icon-btn" id="gamePlayBackBtn" aria-label="Back to My Photo">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M11.3 2.3a1 1 0 0 1 1.4 0l8.6 7.8a1 1 0 0 1-.67 1.74H19v8.16a1.5 1.5 0 0 1-1.5 1.5h-3.25a.75.75 0 0 1-.75-.75v-4.5a1.5 1.5 0 0 0-3 0v4.5a.75.75 0 0 1-.75.75H6.5A1.5 1.5 0 0 1 5 20v-8.16H3.37a1 1 0 0 1-.67-1.74l8.6-7.8Z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="gameplay-board-frame grid-3" id="gameplayBoardGrid"></div>
+
+            <div class="gameplay-bottom-tray" id="gameplayBottomTray"></div>
+        </div>
+
         <!-- Settings Screen UI (Uses background.webp) -->
         <div class="settings-ui-layer" id="settingsUi">
-            <!-- Top Row: Close (X) Button -->
             <div class="settings-top-row">
                 <button type="button" class="settings-close-btn" id="settingsCloseBtn" aria-label="Close Settings">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1559,7 +1655,6 @@
                 </button>
             </div>
 
-            <!-- Center Group: Heading, Music & Sound Orbs, Language & Help Cards -->
             <div class="settings-center-group">
                 <div class="settings-heading">SETTINGS</div>
 
@@ -1586,7 +1681,6 @@
                 </div>
 
                 <div class="settings-cards-stack">
-                    <!-- Language Card -->
                     <div class="settings-row-card" id="settingsLanguageCard" data-option="language">
                         <svg class="settings-card-icon" viewBox="0 0 24 24" aria-hidden="true">
                             <circle cx="12" cy="12" r="9.2" fill="none" stroke="#1549b8" stroke-width="2.1"/>
@@ -1604,7 +1698,6 @@
                         </svg>
                     </div>
 
-                    <!-- Help Card -->
                     <div class="settings-row-card" id="settingsHelpCard" data-option="help">
                         <svg class="settings-card-icon" viewBox="0 0 24 24" aria-hidden="true">
                             <circle cx="12" cy="12" r="9.5"/>
@@ -1622,7 +1715,6 @@
                 </div>
             </div>
 
-            <!-- Footer Links & Version -->
             <div class="settings-footer">
                 <div class="settings-footer-links">
                     <button type="button" class="settings-footer-btn" data-footer="delete-account">Delete Account</button>
@@ -1635,5 +1727,6 @@
     </div>
 
     <script type="module" src="./game-menu.js"></script>
+    <script type="module" src="./gameplay.js"></script>
 </body>
 </html>
