@@ -938,21 +938,22 @@
             pointer-events: auto;
         }
 
-        /* Milestone Reward Track (Full Width to Right Edge) */
+        /* Milestone Reward Track + Wallet */
         .gp-milestone-strip {
             width: 100%;
             max-width: 440px;
             display: flex;
             align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
             margin-top: 2px;
         }
 
         .gp-track-box {
             flex: 1;
-            width: 100%;
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 4px;
             padding-top: 4px;
         }
 
@@ -963,12 +964,13 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            padding: 0 4px;
         }
 
         .gp-track-line-bg {
             position: absolute;
-            left: 10px;
-            right: 10px;
+            left: 12px;
+            right: 12px;
             top: 50%;
             transform: translateY(-50%);
             height: 5px;
@@ -979,8 +981,8 @@
 
         .gp-track-line-active {
             position: absolute;
-            left: 10px;
-            width: 16%;
+            left: 12px;
+            width: 18%;
             top: 50%;
             transform: translateY(-50%);
             height: 5px;
@@ -1001,7 +1003,6 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            flex-shrink: 0;
         }
 
         .gp-node.completed {
@@ -1020,15 +1021,15 @@
 
         .gp-track-labels-row {
             width: 100%;
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
+            display: flex;
             align-items: center;
+            justify-content: space-between;
+            padding: 0 1px;
         }
 
         .gp-milestone-label {
             display: inline-flex;
             align-items: center;
-            justify-content: center;
             gap: 2px;
             color: #0f47a1;
             font-size: 0.78rem;
@@ -1036,19 +1037,34 @@
             line-height: 1;
         }
 
-        .gp-milestone-label:first-child {
-            justify-content: flex-start;
-        }
-
-        .gp-milestone-label:last-child {
-            justify-content: flex-end;
-        }
-
         .gp-milestone-label img {
             width: 13px;
             height: 13px;
             object-fit: contain;
             display: block;
+        }
+
+        .gp-wallet-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            flex-shrink: 0;
+        }
+
+        .gp-wallet-img {
+            width: 40px;
+            height: 34px;
+            object-fit: contain;
+            display: block;
+            filter: drop-shadow(0 3px 6px rgba(16, 68, 152, 0.2));
+        }
+
+        .gp-wallet-val {
+            color: #0f47a1;
+            font-size: 0.8rem;
+            font-weight: 900;
+            line-height: 1;
         }
 
         /* 9x9 Puzzle Board */
@@ -1078,41 +1094,6 @@
 
         .gp-board-cell:nth-last-child(-n + 9) {
             border-bottom: none;
-        }
-
-        /* Wallet Row Below Board & Above Tray with Comfortable Breathing Room */
-        .gp-wallet-row {
-            width: 100%;
-            max-width: 440px;
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            padding: 8px 6px;
-            flex-shrink: 0;
-        }
-
-        .gp-wallet-box {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-            padding: 4px 8px;
-            flex-shrink: 0;
-        }
-
-        .gp-wallet-img {
-            width: 40px;
-            height: 34px;
-            object-fit: contain;
-            display: block;
-            filter: drop-shadow(0 3px 6px rgba(16, 68, 152, 0.2));
-        }
-
-        .gp-wallet-val {
-            color: #0f47a1;
-            font-size: 0.8rem;
-            font-weight: 900;
-            line-height: 1;
         }
 
         /* Bottom Piece Tray Card */
@@ -2016,6 +1997,11 @@
                         </span>
                     </div>
                 </div>
+
+                <div class="gp-wallet-box" aria-label="Wallet">
+                    <img src="./assets/wallet.webp" alt="Wallet" class="gp-wallet-img">
+                    <span class="gp-wallet-val" id="gpWalletValue">0</span>
+                </div>
             </div>
 
             <div class="gp-board-frame" id="gpBoardFrame" aria-label="9x9 Puzzle Board">
@@ -2028,13 +2014,6 @@
                 <div class="gp-board-cell" data-cell="54"></div><div class="gp-board-cell" data-cell="55"></div><div class="gp-board-cell" data-cell="56"></div><div class="gp-board-cell" data-cell="57"></div><div class="gp-board-cell" data-cell="58"></div><div class="gp-board-cell" data-cell="59"></div><div class="gp-board-cell" data-cell="60"></div><div class="gp-board-cell" data-cell="61"></div><div class="gp-board-cell" data-cell="62"></div>
                 <div class="gp-board-cell" data-cell="63"></div><div class="gp-board-cell" data-cell="64"></div><div class="gp-board-cell" data-cell="65"></div><div class="gp-board-cell" data-cell="66"></div><div class="gp-board-cell" data-cell="67"></div><div class="gp-board-cell" data-cell="68"></div><div class="gp-board-cell" data-cell="69"></div><div class="gp-board-cell" data-cell="70"></div><div class="gp-board-cell" data-cell="71"></div>
                 <div class="gp-board-cell" data-cell="72"></div><div class="gp-board-cell" data-cell="73"></div><div class="gp-board-cell" data-cell="74"></div><div class="gp-board-cell" data-cell="75"></div><div class="gp-board-cell" data-cell="76"></div><div class="gp-board-cell" data-cell="77"></div><div class="gp-board-cell" data-cell="78"></div><div class="gp-board-cell" data-cell="79"></div><div class="gp-board-cell" data-cell="80"></div>
-            </div>
-
-            <div class="gp-wallet-row">
-                <div class="gp-wallet-box" aria-label="Wallet">
-                    <img src="./assets/wallet.webp" alt="Wallet" class="gp-wallet-img">
-                    <span class="gp-wallet-val" id="gpWalletValue">0</span>
-                </div>
             </div>
 
             <div class="gp-tray-card" id="gpTrayCard">
