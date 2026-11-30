@@ -245,8 +245,12 @@ function handleMyPhotoContinue() {
         return;
     }
 
-    // Stage 1 gate: only open gameplay screen for 9x9 + uploaded photo + rebuild
-    if (selectedGridSize === 9 && uploadedPhotoDataUrl && selectedPhotoSubmode === 'rebuild') {
+    // Open gameplay screen for 9x9 + uploaded photo on either rebuild or arrange
+    if (
+        selectedGridSize === 9 &&
+        uploadedPhotoDataUrl &&
+        (selectedPhotoSubmode === 'rebuild' || selectedPhotoSubmode === 'arrange')
+    ) {
         syncAndOpenGameplay({
             gridSize: selectedGridSize,
             submode: selectedPhotoSubmode,
