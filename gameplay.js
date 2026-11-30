@@ -53,14 +53,16 @@ function buildBoardCellsHtml() {
 
 function renderGameplayLayout(container) {
     container.innerHTML = `
-        <div class="gp-top-bar">
-            <div class="gp-coin-pill">
-                <img src="./assets/coin.webp" alt="Coins" class="gp-coin-icon">
-                <span class="gp-coin-val" id="gpCoinValue">${activeSession.coins.toLocaleString()}</span>
-                <button type="button" class="gp-coin-plus" id="gpCoinPlusBtn" aria-label="Add Coins">+</button>
+        <div class="my-photo-top-bar">
+            <div class="currency-bar" style="position: static;" aria-label="Currencies">
+                <div class="currency-pill">
+                    <img src="./assets/coin.webp" alt="Coins" class="currency-icon">
+                    <span class="currency-value" id="gpCoinValue">${activeSession.coins.toLocaleString()}</span>
+                    <button type="button" class="currency-plus-btn" id="gpCoinPlusBtn" aria-label="Add Coins">+</button>
+                </div>
             </div>
 
-            <button type="button" class="gp-home-btn" id="gpHomeBtn" aria-label="Back to My Photo">
+            <button type="button" class="circle-icon-btn" id="gpHomeBtn" aria-label="Back to My Photo">
                 ${createHomeIconSvg()}
             </button>
         </div>
