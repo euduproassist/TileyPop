@@ -1,72 +1,31 @@
-# **Final Puzzle Game Coin Reward System**
+## Puzzle Grid Rewards
 
-## **1. Puzzle milestone rewards**
+The game has three puzzle grid sizes: **3×3, 6×6 and 9×9**.
 
-Players start at 0 coins, with a green tick at the starting point. They earn coins at 20%, 40%, 60%, 80% and 100% completion.
+### Milestone rewards
 
-| Grid  | 20% | 40% | 60% | 80% | 100% | **Total** |
-| ----- | --- | --- | --- | --- | ---- | --------- |
-| 3×3   | 5   | 8   | 10  | 12  | 15   | **50**    |
-| 6×6   | 10  | 20  | 25  | 30  | 35   | **120**   |
-| 9×9   | 20  | 30  | 40  | 60  | 100  | **250**   |
-| 13×13 | 30  | 50  | 75  | 100 | 145  | **400**   |
-| 16×16 | 40  | 60  | 100 | 120 | 180  | **500**   |
+Players earn coins at every 20% completion milestone.
 
-## **2. Puzzle completion bonus**
+| Completion | 3×3 | 6×6 | 9×9 |
+|---|---:|---:|---:|
+| 20% | 5 | 20 | 20 |
+| 40% | 8 | 30 | 30 |
+| 60% | 10 | 40 | 40 |
+| 80% | 12 | 60 | 60 |
+| 100% | 15 | 100 | 100 |
+| **Total** | **50** | **250** | **250** |
 
-- **75 coins** for completing a puzzle.
-- Awarded only once per puzzle, on first completion.
+### Additional rewards
 
-## **3. Double completion bonus**
+- **First-time puzzle completion bonus:** 75 coins.
+- **Optional rewarded ad:** Doubles the completion bonus from 75 to 150 coins.
 
-Players can watch a rewarded advertisement to double their completion bonus.
+### Total coins earned without watching an ad
 
-- Normal bonus: 75 coins.
-- Doubled bonus: 150 coins.
-- Optional advertisement.
+| Grid | Milestone rewards + completion bonus |
+|---|---:|
+| 3×3 | 125 coins |
+| 6×6 | 325 coins |
+| 9×9 | 325 coins |
 
-## **4. Rewarded advertisements**
-
-- **50 coins** per completed 15-second ad.
-- Unlimited voluntary watches.
-- No daily viewing limit.
-- Coins awarded after successful ad completion.
-
-## **5. Hint and Reveal**
-
-| Feature | Cost      |
-| ------- | --------- |
-| Hint    | 100 coins |
-| Reveal  | FREE      |
-
-- Reveal displays the original picture for 5 seconds.
-- Unlimited Reveal uses.
-- Hint costs 100 coins per use.
-
-## **6. Final earnings per completed puzzle**
-
-| Grid  | Milestone rewards | Completion bonus | **Total** |
-| ----- | ----------------- | ---------------- | --------- |
-| 3×3   | 50                | 75               | **125**   |
-| 6×6   | 120               | 75               | **195**   |
-| 9×9   | 250               | 75               | **325**   |
-| 13×13 | 400               | 75               | **475**   |
-| 16×16 | 500               | 75               | **575**   |
-
-### **With doubled completion bonus**
-
-| Grid  | Total earnings |
-| ----- | -------------- |
-| 3×3   | 200 coins      |
-| 6×6   | 270 coins      |
-| 9×9   | 400 coins      |
-| 13×13 | 550 coins      |
-| 16×16 | 650 coins      |
-
-**Final rules:**
-
-- Milestone rewards increase at every percentage.
-- Larger puzzles offer greater total rewards.
-- Completion bonus is paid once per puzzle.
-- Doubling the bonus is optional.
-- Rewarded ads offer unlimited voluntary earning opportunities.
+Players earn increasing rewards as they progress through puzzle completion milestones, with an additional bonus for completing each puzzle for the first time.
