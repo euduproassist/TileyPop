@@ -499,7 +499,7 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            margin-bottom: 18px;
+            margin-bottom: 20px;
         }
 
         .grid-mode-heading-line {
@@ -523,7 +523,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            margin-bottom: 12px;
+            margin-bottom: 22px;
         }
 
         .grid-arrow-btn {
@@ -538,21 +538,11 @@
             justify-content: center;
             flex-shrink: 0;
             cursor: pointer;
-            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+            transition: transform 0.12s ease;
         }
 
         .grid-arrow-btn:active {
-            transform: scale(0.86);
-        }
-
-        .grid-arrow-btn.is-stepping-prev {
-            transform: translateX(-3px) scale(0.9);
-            box-shadow: 0 8px 16px rgba(22, 107, 230, 0.28), inset 0 -2px 4px rgba(173, 211, 255, 0.45);
-        }
-
-        .grid-arrow-btn.is-stepping-next {
-            transform: translateX(3px) scale(0.9);
-            box-shadow: 0 8px 16px rgba(22, 107, 230, 0.28), inset 0 -2px 4px rgba(173, 211, 255, 0.45);
+            transform: scale(0.92);
         }
 
         .grid-arrow-btn svg {
@@ -565,41 +555,17 @@
             fill: none;
         }
 
-        .grid-cards-viewport {
-            flex: 1;
-            min-width: 0;
-            overflow: hidden;
-            padding: 8px 3px 6px;
-        }
-
-        .grid-cards-track {
+        .grid-cards-group {
             display: flex;
+            align-items: center;
+            justify-content: center;
             gap: 10px;
-            will-change: transform;
-            transition: transform 0.46s cubic-bezier(0.34, 1.32, 0.64, 1);
-        }
-
-        @keyframes gridCardPopIn {
-            0% {
-                transform: scale(0.92);
-                opacity: 0.72;
-            }
-            65% {
-                transform: scale(1.035);
-                opacity: 1;
-            }
-            100% {
-                transform: scale(1);
-                opacity: 1;
-            }
-        }
-
-        .grid-option-card.is-animating {
-            animation: gridCardPopIn 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+            flex: 1;
         }
 
         .grid-option-card {
-            flex: 0 0 calc((100% - 20px) / 3);
+            flex: 1;
+            max-width: 92px;
             height: 96px;
             border-radius: 22px;
             border: 2.5px solid #ffffff;
@@ -652,14 +618,28 @@
 
         .grid-matrix {
             display: grid;
-            gap: 2px;
+            gap: 3px;
             width: 42px;
             height: 42px;
         }
 
+        .grid-matrix.cols-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .grid-matrix.cols-4 {
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2.5px;
+        }
+
+        .grid-matrix.cols-5 {
+            grid-template-columns: repeat(5, 1fr);
+            gap: 2px;
+        }
+
         .grid-cell {
             background: #2780f5;
-            border-radius: 1.5px;
+            border-radius: 2.5px;
         }
 
         .grid-option-label {
@@ -667,28 +647,6 @@
             font-size: 1.05rem;
             font-weight: 900;
             line-height: 1;
-        }
-
-        /* Linear Blue Scroll Indicator Track (matches reference image) */
-        .grid-scroll-indicator-track {
-            width: 196px;
-            height: 8px;
-            border-radius: 999px;
-            background: linear-gradient(180deg, rgba(220, 234, 252, 0.9) 0%, rgba(236, 244, 255, 0.95) 100%);
-            box-shadow: inset 0 1.5px 3px rgba(32, 88, 175, 0.2), 0 1px 0 rgba(255, 255, 255, 0.85);
-            overflow: hidden;
-            margin-bottom: 18px;
-            position: relative;
-        }
-
-        .grid-scroll-indicator-thumb {
-            height: 100%;
-            width: 34%;
-            border-radius: 999px;
-            background: linear-gradient(180deg, #3c95ff 0%, #166be6 60%, #0d54c4 100%);
-            box-shadow: 0 1px 3px rgba(13, 84, 196, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.45);
-            transform: translateX(0%);
-            transition: transform 0.46s cubic-bezier(0.34, 1.32, 0.64, 1);
         }
 
         .panel-divider-line {
@@ -1466,8 +1424,51 @@
                         </svg>
                     </button>
 
-                    <div class="grid-cards-viewport" id="gridCardsViewport">
-                        <div class="grid-cards-track" id="gridCardsTrack"></div>
+                    <div class="grid-cards-group">
+                        <button type="button" class="grid-option-card active" data-grid="3">
+                            <span class="grid-check-badge" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <polyline points="5 13 10 18 19 6"/>
+                                </svg>
+                            </span>
+                            <div class="grid-matrix cols-3">
+                                <span class="grid-cell"></span><span class="grid-cell"></span><span class="grid-cell"></span>
+                                <span class="grid-cell"></span><span class="grid-cell"></span><span class="grid-cell"></span>
+                                <span class="grid-cell"></span><span class="grid-cell"></span><span class="grid-cell"></span>
+                            </div>
+                            <span class="grid-option-label">3&times;3</span>
+                        </button>
+
+                        <button type="button" class="grid-option-card" data-grid="4">
+                            <span class="grid-check-badge" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <polyline points="5 13 10 18 19 6"/>
+                                </svg>
+                            </span>
+                            <div class="grid-matrix cols-4">
+                                <span class="grid-cell"></span><span class="grid-cell"></span><span class="grid-cell"></span><span class="grid-cell"></span>
+                                <span class="grid-cell"></span><span class="grid-cell"></span><span class="grid-cell"></span><span class="grid-cell"></span>
+                                <span class="grid-cell"></span><span class="grid-cell"></span><span class="grid-cell"></span><span class="grid-cell"></span>
+                                <span class="grid-cell"></span><span class="grid-cell"></span><span class="grid-cell"></span><span class="grid-cell"></span>
+                            </div>
+                            <span class="grid-option-label">4&times;4</span>
+                        </button>
+
+                        <button type="button" class="grid-option-card" data-grid="5">
+                            <span class="grid-check-badge" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <polyline points="5 13 10 18 19 6"/>
+                                </svg>
+                            </span>
+                            <div class="grid-matrix cols-5">
+                                <span class="grid-cell"></span><span class="grid-cell"></span><span class="grid-cell"></span><span class="grid-cell"></span><span class="grid-cell"></span>
+                                <span class="grid-cell"></span><span class="grid-cell"></span><span class="grid-cell"></span><span class="grid-cell"></span><span class="grid-cell"></span>
+                                <span class="grid-cell"></span><span class="grid-cell"></span><span class="grid-cell"></span><span class="grid-cell"></span><span class="grid-cell"></span>
+                                <span class="grid-cell"></span><span class="grid-cell"></span><span class="grid-cell"></span><span class="grid-cell"></span><span class="grid-cell"></span>
+                                <span class="grid-cell"></span><span class="grid-cell"></span><span class="grid-cell"></span><span class="grid-cell"></span><span class="grid-cell"></span>
+                            </div>
+                            <span class="grid-option-label">5&times;5</span>
+                        </button>
                     </div>
 
                     <button type="button" class="grid-arrow-btn" id="gridNextBtn" aria-label="Next Grid Mode">
@@ -1475,10 +1476,6 @@
                             <polyline points="9 6 15 12 9 18"/>
                         </svg>
                     </button>
-                </div>
-
-                <div class="grid-scroll-indicator-track" aria-hidden="true">
-                    <div class="grid-scroll-indicator-thumb" id="gridScrollIndicatorThumb"></div>
                 </div>
 
                 <div class="panel-divider-line"></div>
