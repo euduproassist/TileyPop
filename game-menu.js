@@ -166,27 +166,20 @@ function selectPhotoSubmode(submode) {
     syncMyPhotoSelectionUi();
 }
 
-function setUploadActionIcon(hasPhoto) {
+function syncUploadActionState(hasPhoto) {
     const btn = document.getElementById('uploadActionBtn');
-    const icon = document.getElementById('uploadActionIcon');
-    if (!btn || !icon) return;
+    const uploadIcon = document.getElementById('uploadIconUpload');
+    const deleteIcon = document.getElementById('uploadIconDelete');
+    if (!btn) return;
 
     if (hasPhoto) {
         btn.setAttribute('aria-label', 'Delete Uploaded Photo');
-        icon.innerHTML = `
-            <path d="M3 6h18"/>
-            <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/>
-            <path d="M19 6l-1 14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1L5 6"/>
-            <line x1="10" y1="11" x2="10" y2="17"/>
-            <line x1="14" y1="11" x2="14" y2="17"/>
-        `;
+        if (uploadIcon) uploadIcon.style.display = 'none';
+        if (deleteIcon) deleteIcon.style.display = '';
     } else {
         btn.setAttribute('aria-label', 'Upload Photo');
-        icon.innerHTML = `
-            <path d="M12 15V4"/>
-            <polyline points="7 9 12 4 17 9"/>
-            <path d="M5 17v2a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2"/>
-        `;
+        if (uploadIcon) uploadIcon.style.display = '';
+        if (deleteIcon) deleteIcon.style.display = 'none';
     }
 }
 
@@ -197,7 +190,7 @@ function clearUploadedPhoto() {
         fileInput.value = '';
     }
     document.getElementById('uploadPhotoLabel').textContent = 'Upload a Photo';
-    setUploadActionIcon(false);
+    syncUploadActionState(false);
 }
 
 function handleUploadActionBtnClick(event) {
@@ -234,7 +227,7 @@ function handleMyPhotoFileSelected(event) {
     const reader = new FileReader();
     reader.onload = function (e) {
         uploadedPhotoDataUrl = e.target.result;
-        setUploadActionIcon(true);
+        syncUploadActionState(true);
     };
     reader.readAsDataURL(file);
 }
