@@ -188,6 +188,7 @@
             filter: brightness(0.95);
         }
 
+        /* Center Play Pill Button (matches Photo 1 exactly) */
         .play-hitbox {
             position: absolute;
             top: 49.5%;
@@ -228,6 +229,7 @@
             flex-shrink: 0;
         }
 
+        /* Bottom Row: Progress, Store, Settings Cards (matches Photo 1 exactly) */
         .nav-icons-row {
             position: absolute;
             top: 63.5%;
@@ -298,6 +300,7 @@
             pointer-events: auto;
         }
 
+        /* Top Bar: Home & Settings Hardcoded Buttons */
         .gameplay-top-bar {
             width: 100%;
             display: flex;
@@ -329,6 +332,7 @@
             fill: #0d2b6b;
         }
 
+        /* Gameplay Banner Header (Uses gameplay.webp) */
         .gameplay-header-banner {
             margin-top: 6vh;
             margin-bottom: 4.5vh;
@@ -347,6 +351,7 @@
             filter: drop-shadow(0 6px 12px rgba(16, 78, 173, 0.18));
         }
 
+        /* Mode Cards Stack */
         .modes-list {
             width: 100%;
             max-width: 410px;
@@ -414,6 +419,7 @@
             line-height: 1.3;
         }
 
+        /* Hardcoded Blue Circular Play Button */
         .mode-play-btn {
             width: 54px;
             height: 54px;
@@ -729,6 +735,7 @@
             fill: none;
         }
 
+        /* Compact Arrange & Rebuild Colorless Pills Row */
         .submode-pills-row {
             width: 100%;
             display: flex;
@@ -791,6 +798,7 @@
             fill: none;
         }
 
+        /* Combined 2x2 Grid with Unarranged Numbers (No dog.webp) */
         .arrange-num-grid {
             width: 28px;
             height: 28px;
@@ -827,6 +835,7 @@
             border-right: 1px solid #9aa8bd;
         }
 
+        /* Combined 2x2 Outlined Grid */
         .rebuild-combined-grid {
             width: 28px;
             height: 28px;
@@ -903,8 +912,8 @@
             flex-shrink: 0;
         }
 
-        /* --- Gameplay Board Screen UI (Matched to Reference Screenshots) --- */
-        .game-play-ui-layer {
+        /* --- Active Gameplay Screen UI (9x9 Rebuild Layout) --- */
+        .active-gameplay-ui-layer {
             position: absolute;
             inset: 0;
             width: 100%;
@@ -913,417 +922,456 @@
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
-            padding: max(12px, calc(env(safe-area-inset-top) + 8px)) 14px max(14px, calc(env(safe-area-inset-bottom) + 10px));
-            background:
-                radial-gradient(circle at 50% 6%, rgba(255, 255, 255, 0.92) 0%, rgba(215, 236, 255, 0.65) 45%, rgba(180, 217, 255, 0.92) 100%);
+            padding: max(12px, calc(env(safe-area-inset-top) + 8px)) 14px max(16px, calc(env(safe-area-inset-bottom) + 12px));
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.45s ease-in-out;
+            transition: opacity 0.4s ease-in-out;
             z-index: 14;
         }
 
-        .game-play-ui-layer.active {
+        .active-gameplay-ui-layer.active {
             opacity: 1;
             pointer-events: auto;
         }
 
-        .board-top-header {
+        .gp-top-bar {
             width: 100%;
-            max-width: 450px;
+            max-width: 440px;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        .board-coin-pill {
+        .gp-coin-pill {
             display: inline-flex;
             align-items: center;
-            gap: 7px;
-            padding: 4px 8px 4px 5px;
-            background: linear-gradient(180deg, #dff0ff 0%, #c6e2ff 100%);
+            gap: 8px;
+            padding: 4px 8px 4px 6px;
+            background: rgba(255, 255, 255, 0.94);
             border: 2px solid #ffffff;
             border-radius: 999px;
-            box-shadow: 0 4px 10px rgba(24, 88, 184, 0.16);
+            box-shadow: 0 5px 14px rgba(15, 68, 152, 0.18), 0 0 0 1.5px rgba(132, 187, 255, 0.55);
         }
 
-        .board-coin-badge {
+        .gp-coin-icon {
             width: 28px;
             height: 28px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 35% 30%, #ffe875 0%, #f5a600 68%, #c97900 100%);
-            border: 1.5px solid #fff6b8;
-            color: #7c4200;
-            font-size: 0.95rem;
-            font-weight: 900;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: inset 0 -2px 3px rgba(145, 76, 0, 0.35);
+            object-fit: contain;
+            display: block;
+            flex-shrink: 0;
         }
 
-        .board-coin-text {
+        .gp-coin-val {
             color: #0e47a1;
             font-size: 1.05rem;
             font-weight: 900;
             line-height: 1;
+            min-width: 28px;
+            text-align: center;
         }
 
-        .board-coin-plus {
-            width: 24px;
-            height: 24px;
+        .gp-coin-plus {
+            width: 26px;
+            height: 26px;
             border-radius: 50%;
-            border: 1.5px solid #8ac6ff;
-            background: linear-gradient(180deg, #52adff 0%, #1672ec 100%);
+            border: 1.5px solid #8ac7ff;
+            background: linear-gradient(180deg, #56aeff 0%, #1972e8 100%);
             color: #ffffff;
-            font-size: 1.05rem;
-            font-weight: 900;
+            font-size: 1.1rem;
+            font-weight: 800;
             line-height: 1;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 2px 5px rgba(18, 92, 204, 0.3);
+            cursor: default;
+            box-shadow: 0 2px 6px rgba(20, 92, 204, 0.35);
+            flex-shrink: 0;
         }
 
-        .board-home-btn {
-            width: 46px;
-            height: 46px;
+        .gp-home-btn {
+            width: 48px;
+            height: 48px;
             border-radius: 50%;
-            border: 2px solid #96cbff;
-            background: linear-gradient(180deg, #57afff 0%, #1b74ec 62%, #1057c4 100%);
-            box-shadow: 0 5px 12px rgba(17, 84, 188, 0.28), inset 0 2px 3px rgba(255, 255, 255, 0.55);
+            border: 2px solid #ffffff;
+            background: linear-gradient(180deg, #ffffff 0%, #eaf3ff 100%);
+            box-shadow: 0 5px 14px rgba(16, 68, 152, 0.18), 0 0 0 1.5px rgba(132, 187, 255, 0.55);
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
+            transition: transform 0.12s ease;
         }
 
-        .board-home-btn svg {
-            width: 23px;
-            height: 23px;
-            fill: #ffffff;
+        .gp-home-btn:active {
+            transform: scale(0.92);
         }
 
-        /* Milestone Progress Row */
-        .board-milestone-bar {
+        .gp-home-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: #1565d8;
+        }
+
+        /* Milestone Reward Track + Wallet */
+        .gp-milestone-strip {
             width: 100%;
-            max-width: 450px;
+            max-width: 440px;
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             justify-content: space-between;
-            gap: 6px;
+            gap: 8px;
             margin-top: 2px;
-            margin-bottom: 4px;
         }
 
-        .milestone-track-wrap {
+        .gp-track-box {
             flex: 1;
             display: flex;
             flex-direction: column;
-            gap: 3px;
-            position: relative;
+            gap: 4px;
+            padding-top: 4px;
         }
 
-        .milestone-nodes-line {
+        .gp-track-nodes-row {
             position: relative;
+            width: 100%;
+            height: 22px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 6px;
+            padding: 0 4px;
         }
 
-        .milestone-nodes-line::before {
-            content: '';
+        .gp-track-line-bg {
             position: absolute;
-            left: 10px;
-            right: 10px;
+            left: 12px;
+            right: 12px;
             top: 50%;
-            height: 5px;
             transform: translateY(-50%);
-            background: linear-gradient(90deg, #52b7ff 0%, #82c8ff 45%, #c7e2ff 100%);
+            height: 5px;
             border-radius: 999px;
+            background: rgba(154, 198, 252, 0.55);
             z-index: 0;
         }
 
-        .milestone-check-dot {
-            width: 18px;
-            height: 18px;
+        .gp-track-line-active {
+            position: absolute;
+            left: 12px;
+            width: 18%;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 5px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #52d83a 0%, #37b824 100%);
+            z-index: 1;
+        }
+
+        .gp-node {
+            position: relative;
+            z-index: 2;
+            width: 20px;
+            height: 20px;
             border-radius: 50%;
-            background: linear-gradient(180deg, #74e84c 0%, #38b814 100%);
-            border: 2px solid #ffffff;
-            color: #ffffff;
-            font-size: 0.7rem;
-            font-weight: 900;
+            background: #d8e9ff;
+            border: 2.5px solid #ffffff;
+            box-shadow: 0 2px 5px rgba(18, 76, 168, 0.2);
             display: flex;
             align-items: center;
             justify-content: center;
-            z-index: 1;
-            box-shadow: 0 2px 5px rgba(34, 138, 12, 0.25);
         }
 
-        .milestone-empty-dot {
-            width: 13px;
-            height: 13px;
-            border-radius: 50%;
-            background: #e9f3ff;
-            border: 2px solid #87beff;
-            z-index: 1;
+        .gp-node.completed {
+            background: linear-gradient(180deg, #68eb4b 0%, #2eb019 100%);
         }
 
-        .milestone-labels-row {
+        .gp-node.completed svg {
+            width: 12px;
+            height: 12px;
+            stroke: #ffffff;
+            stroke-width: 3.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+        }
+
+        .gp-track-labels-row {
+            width: 100%;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 2px;
+            padding: 0 1px;
         }
 
-        .milestone-val {
+        .gp-milestone-label {
             display: inline-flex;
             align-items: center;
             gap: 2px;
-            color: #0c47a1;
+            color: #0f47a1;
             font-size: 0.78rem;
-            font-weight: 900;
+            font-weight: 800;
             line-height: 1;
         }
 
-        .milestone-mini-coin {
+        .gp-milestone-label img {
             width: 13px;
             height: 13px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 35% 30%, #ffe875 0%, #f5a600 75%);
-            border: 1px solid #fff3a1;
-            color: #7c4200;
-            font-size: 0.55rem;
-            font-weight: 900;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
+            object-fit: contain;
+            display: block;
         }
 
-        .milestone-wallet-box {
+        .gp-wallet-box {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 1px;
+            gap: 2px;
             flex-shrink: 0;
         }
 
-        .milestone-wallet-icon {
-            width: 28px;
-            height: 20px;
-            border-radius: 6px;
-            background: linear-gradient(180deg, #ffae2b 0%, #e07a00 100%);
-            border: 1.5px solid #fff2b2;
-            position: relative;
-            box-shadow: 0 2px 5px rgba(168, 88, 0, 0.25);
+        .gp-wallet-img {
+            width: 40px;
+            height: 34px;
+            object-fit: contain;
+            display: block;
+            filter: drop-shadow(0 3px 6px rgba(16, 68, 152, 0.2));
         }
 
-        .milestone-wallet-icon::after {
-            content: '';
-            position: absolute;
-            right: 4px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 7px;
-            height: 7px;
-            border-radius: 2px;
-            background: #ffd966;
-            border: 1px solid #9c5200;
-        }
-
-        .milestone-wallet-count {
-            color: #0c47a1;
-            font-size: 0.75rem;
+        .gp-wallet-val {
+            color: #0f47a1;
+            font-size: 0.8rem;
             font-weight: 900;
             line-height: 1;
         }
 
-        /* Main Tall Grid Board */
-        .gameplay-board-frame {
-            width: 100%;
-            max-width: 448px;
-            flex: 1;
-            max-height: 58vh;
+        /* 9x9 Puzzle Board */
+        .gp-board-frame {
+            width: min(88vw, 372px);
+            aspect-ratio: 1 / 1;
             background: #ffffff;
-            border: 2px solid #8ac2ff;
-            border-radius: 4px;
-            box-shadow: 0 6px 16px rgba(24, 92, 196, 0.14);
+            border: 2.5px solid #59a2f5;
+            border-radius: 6px;
+            box-shadow: 0 8px 20px rgba(16, 76, 168, 0.16);
             display: grid;
-            overflow: hidden;
-            margin: 4px 0;
-        }
-
-        .gameplay-board-frame.grid-3 {
-            grid-template-columns: repeat(3, 1fr);
-            grid-template-rows: repeat(3, 1fr);
-        }
-
-        .gameplay-board-frame.grid-6 {
-            grid-template-columns: repeat(6, 1fr);
-            grid-template-rows: repeat(6, 1fr);
-        }
-
-        .gameplay-board-frame.grid-9 {
             grid-template-columns: repeat(9, 1fr);
             grid-template-rows: repeat(9, 1fr);
-        }
-
-        .gameplay-grid-cell {
-            position: relative;
-            background: #ffffff;
-            border: 0.75px solid #8ec4ff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
             overflow: hidden;
+            flex-shrink: 0;
         }
 
-        .gameplay-piece-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            pointer-events: none;
+        .gp-board-cell {
+            border-right: 1px solid #8fc2fa;
+            border-bottom: 1px solid #8fc2fa;
+            background: rgba(255, 255, 255, 0.94);
         }
 
-        /* Bottom Dock Tray */
-        .board-dock-wrapper {
+        .gp-board-cell:nth-child(9n) {
+            border-right: none;
+        }
+
+        .gp-board-cell:nth-last-child(-n + 9) {
+            border-bottom: none;
+        }
+
+        /* Bottom Piece Tray Card */
+        .gp-tray-card {
             width: 100%;
-            max-width: 454px;
-            background: linear-gradient(180deg, #e7f3ff 0%, #cfe7ff 100%);
-            border: 2px solid #ffffff;
-            border-radius: 24px;
-            padding: 8px 8px 6px;
-            box-shadow: 0 6px 14px rgba(20, 84, 179, 0.16);
+            max-width: 440px;
+            height: 76px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(235, 245, 255, 0.92) 100%);
+            border: 2.5px solid #ffffff;
+            border-radius: 22px;
+            box-shadow:
+                0 7px 16px rgba(18, 76, 168, 0.16),
+                0 0 0 1.5px rgba(132, 187, 255, 0.55);
+            padding: 6px 8px 5px;
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            justify-content: space-between;
+            flex-shrink: 0;
         }
 
-        .board-dock-row {
+        .gp-tray-main-row {
             width: 100%;
+            height: 52px;
             display: flex;
             align-items: center;
             gap: 6px;
         }
 
-        .dock-nav-circle {
-            width: 34px;
+        .gp-tray-arrow-btn {
+            width: 30px;
             height: 34px;
             border-radius: 50%;
-            border: 1.5px solid #8ac5ff;
-            background: linear-gradient(180deg, #55aeff 0%, #1973ec 100%);
-            color: #ffffff;
-            font-size: 1.1rem;
-            font-weight: 900;
-            line-height: 1;
+            border: 1.5px solid #8bc8ff;
+            background: linear-gradient(180deg, #57aeff 0%, #1972e8 100%);
+            box-shadow: 0 3px 7px rgba(20, 92, 204, 0.3);
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            box-shadow: 0 3px 7px rgba(18, 92, 204, 0.25);
+            cursor: default;
         }
 
-        .gameplay-bottom-tray {
+        .gp-tray-arrow-btn svg {
+            width: 15px;
+            height: 15px;
+            stroke: #ffffff;
+            stroke-width: 3.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+        }
+
+        .gp-tray-pieces-scroll {
             flex: 1;
-            min-height: 54px;
-            max-height: 60px;
-            background: rgba(255, 255, 255, 0.58);
-            border-radius: 14px;
-            padding: 4px 6px;
+            min-width: 0;
+            height: 100%;
+            overflow-x: auto;
+            overflow-y: hidden;
             display: flex;
             align-items: center;
             gap: 6px;
-            overflow-x: auto;
+            padding: 2px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            touch-action: pan-x;
         }
 
-        .gameplay-tray-piece {
+        .gp-tray-pieces-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .gp-piece-fragment {
             width: 46px;
             height: 46px;
-            border-radius: 7px;
-            border: 1.5px solid #7fc0ff;
-            background: #ffffff;
-            overflow: hidden;
+            aspect-ratio: 1 / 1;
             flex-shrink: 0;
-            box-shadow: 0 2px 5px rgba(24, 92, 196, 0.14);
+            border-radius: 6px;
+            border: 1.5px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 6px rgba(15, 62, 140, 0.2);
+            background-repeat: no-repeat;
+            background-color: #dcebff;
         }
 
-        .dock-shuffle-icon {
+        .gp-tray-shuffle-icon {
             width: 24px;
             height: 24px;
-            color: #1a73e8;
-            font-size: 1.05rem;
-            font-weight: 900;
+            flex-shrink: 0;
             display: flex;
             align-items: center;
             justify-content: center;
-            flex-shrink: 0;
+            color: #1565d8;
+            cursor: default;
         }
 
-        .dock-scroll-bar {
-            width: 68%;
+        .gp-tray-shuffle-icon svg {
+            width: 19px;
+            height: 19px;
+            stroke: currentColor;
+            stroke-width: 2.3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+        }
+
+        .gp-tray-scrollbar-track {
+            width: 78%;
             height: 6px;
             margin: 0 auto;
             border-radius: 999px;
-            background: rgba(130, 185, 245, 0.45);
+            background: rgba(168, 206, 252, 0.45);
             overflow: hidden;
+            display: flex;
+            align-items: center;
         }
 
-        .dock-scroll-thumb {
-            width: 34%;
+        .gp-tray-scrollbar-thumb {
+            width: 36%;
             height: 100%;
             border-radius: 999px;
-            background: #2380f5;
+            background: #2b7de9;
         }
 
-        /* Bottom Hint & Reveal Buttons */
-        .board-actions-row {
+        /* Bottom Action Buttons: Hint & Reveal FREE */
+        .gp-bottom-actions {
             width: 100%;
-            max-width: 450px;
+            max-width: 440px;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            margin-top: 2px;
+            justify-content: center;
+            gap: 14px;
+            flex-shrink: 0;
         }
 
-        .board-hint-btn {
+        .gp-action-pill {
             flex: 1;
-            height: 52px;
+            max-width: 196px;
+            height: 54px;
             border-radius: 999px;
-            border: 2px solid #96cbff;
-            background: linear-gradient(180deg, #5cb2ff 0%, #1c75ec 60%, #1158c6 100%);
-            box-shadow: 0 6px 14px rgba(17, 84, 188, 0.28), inset 0 2px 3px rgba(255, 255, 255, 0.55);
+            border: 2.5px solid #8ac7ff;
+            background: linear-gradient(180deg, #56aeff 0%, #1b74ea 58%, #0f56c2 100%);
+            box-shadow:
+                0 7px 16px rgba(18, 84, 188, 0.32),
+                0 2px 0 #0a429c,
+                inset 0 2px 3px rgba(255, 255, 255, 0.55);
             color: #ffffff;
-            font-size: 1rem;
-            font-weight: 900;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
+            cursor: default;
         }
 
-        .board-hint-divider {
+        .gp-hint-bulb {
+            font-size: 1.25rem;
+            line-height: 1;
+        }
+
+        .gp-hint-label {
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: -0.2px;
+        }
+
+        .gp-hint-divider {
             width: 1.5px;
-            height: 22px;
-            background: rgba(255, 255, 255, 0.55);
+            height: 24px;
+            background: rgba(255, 255, 255, 0.45);
         }
 
-        .board-reveal-btn {
-            flex: 1;
-            height: 52px;
-            border-radius: 999px;
-            border: 2px solid #96cbff;
-            background: linear-gradient(180deg, #5cb2ff 0%, #1c75ec 60%, #1158c6 100%);
-            box-shadow: 0 6px 14px rgba(17, 84, 188, 0.28), inset 0 2px 3px rgba(255, 255, 255, 0.55);
-            color: #ffffff;
-            font-size: 0.92rem;
+        .gp-hint-coin {
+            width: 22px;
+            height: 22px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .gp-hint-cost {
+            font-size: 1.1rem;
             font-weight: 900;
-            line-height: 1.1;
+        }
+
+        .gp-reveal-eye {
+            width: 26px;
+            height: 26px;
+            fill: #ffffff;
+            flex-shrink: 0;
+        }
+
+        .gp-reveal-text-group {
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: center;
-            gap: 8px;
+            line-height: 1.05;
+        }
+
+        .gp-reveal-title {
+            font-size: 1.02rem;
+            font-weight: 800;
+        }
+
+        .gp-reveal-free {
+            font-size: 0.95rem;
+            font-weight: 900;
+            letter-spacing: 0.3px;
         }
 
         /* --- Settings Screen UI --- */
@@ -1684,6 +1732,7 @@
         <img src="./assets/loading.webp" alt="Home Background" class="game-canvas" id="screenMenuBg">
 
         <div class="menu-ui-layer" id="menuUi">
+            <!-- Top-Left Coins Pill -->
             <div class="currency-bar" aria-label="Currencies">
                 <div class="currency-pill">
                     <img src="./assets/coin.webp" alt="Coins" class="currency-icon">
@@ -1692,6 +1741,7 @@
                 </div>
             </div>
 
+            <!-- Hardcoded Play Button -->
             <button type="button" class="play-hitbox" id="homePlayBtn" aria-label="Play">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M7.5 4.3a1.3 1.3 0 0 1 2-.98l11.2 7.7a1.3 1.3 0 0 1 0 2.16l-11.2 7.7a1.3 1.3 0 0 1-2-.98V4.3Z"/>
@@ -1699,6 +1749,7 @@
                 <span>Play</span>
             </button>
 
+            <!-- Hardcoded Progress, Store & Settings Row -->
             <div class="nav-icons-row">
                 <button type="button" class="nav-hitbox" id="homeProgressBtn" aria-label="Progress">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1732,6 +1783,7 @@
         <img src="./assets/background.webp" alt="Gameplay Background" class="game-canvas" id="screenGameplayBg">
 
         <div class="gameplay-ui-layer" id="gameplayUi">
+            <!-- Top Bar: Home & Settings Icons -->
             <div class="gameplay-top-bar">
                 <button type="button" class="circle-icon-btn" id="gameplayHomeBtn" aria-label="Back to Home">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1746,11 +1798,14 @@
                 </button>
             </div>
 
+            <!-- Gameplay Title Image -->
             <div class="gameplay-header-banner">
                 <img src="./assets/gameplay.webp" alt="Gameplay" class="gameplay-banner-img">
             </div>
 
+            <!-- Game Mode Cards -->
             <div class="modes-list">
+                <!-- Card 1: My Photo -->
                 <div class="mode-card" data-mode="my-photo">
                     <img src="./assets/pappy.webp" alt="My Photo" class="mode-art">
                     <div class="mode-divider"></div>
@@ -1765,6 +1820,7 @@
                     </button>
                 </div>
 
+                <!-- Card 2: Levels -->
                 <div class="mode-card" data-mode="levels">
                     <img src="./assets/journey.webp" alt="Levels" class="mode-art">
                     <div class="mode-divider"></div>
@@ -1779,6 +1835,7 @@
                     </button>
                 </div>
 
+                <!-- Card 3: Daily Challenge -->
                 <div class="mode-card" data-mode="daily-challenge">
                     <img src="./assets/calendar.webp" alt="Daily Challenge" class="mode-art">
                     <div class="mode-divider"></div>
@@ -1797,6 +1854,7 @@
 
         <!-- My Photo Grid Mode Screen UI (Uses background.webp) -->
         <div class="my-photo-ui-layer" id="myPhotoUi">
+            <!-- Top Bar: Top-Left Coins Pill & Top-Right Home Button -->
             <div class="my-photo-top-bar">
                 <div class="currency-bar" style="position: static;" aria-label="Currencies">
                     <div class="currency-pill">
@@ -1813,6 +1871,7 @@
                 </button>
             </div>
 
+            <!-- Center Panel: Select Grid Mode, Upload a Photo, Arrange & Rebuild, Continue -->
             <div class="my-photo-panel">
                 <div class="grid-mode-heading-wrap">
                     <span class="grid-mode-heading-line"></span>
@@ -1950,76 +2009,12 @@
             </div>
         </div>
 
-        <!-- Gameplay Board Screen UI (Matched to Reference Screenshots) -->
-        <div class="game-play-ui-layer" id="gamePlayUi">
-            <div class="board-top-header">
-                <div class="board-coin-pill">
-                    <span class="board-coin-badge">$</span>
-                    <span class="board-coin-text" id="boardCoinCount">750</span>
-                    <span class="board-coin-plus">+</span>
-                </div>
-
-                <button type="button" class="board-home-btn" id="gamePlayBackBtn" aria-label="Back to My Photo">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M11.3 2.3a1 1 0 0 1 1.4 0l8.6 7.8a1 1 0 0 1-.67 1.74H19v8.16a1.5 1.5 0 0 1-1.5 1.5h-3.25a.75.75 0 0 1-.75-.75v-4.5a1.5 1.5 0 0 0-3 0v4.5a.75.75 0 0 1-.75.75H6.5A1.5 1.5 0 0 1 5 20v-8.16H3.37a1 1 0 0 1-.67-1.74l8.6-7.8Z"/>
-                    </svg>
-                </button>
-            </div>
-
-            <div class="board-milestone-bar">
-                <div class="milestone-track-wrap">
-                    <div class="milestone-nodes-line">
-                        <span class="milestone-check-dot">&#10003;</span>
-                        <span class="milestone-empty-dot"></span>
-                        <span class="milestone-empty-dot"></span>
-                        <span class="milestone-empty-dot"></span>
-                        <span class="milestone-empty-dot"></span>
-                        <span class="milestone-empty-dot"></span>
-                    </div>
-                    <div class="milestone-labels-row">
-                        <span class="milestone-val"><span class="milestone-mini-coin">$</span>0</span>
-                        <span class="milestone-val"><span class="milestone-mini-coin">$</span>20</span>
-                        <span class="milestone-val"><span class="milestone-mini-coin">$</span>30</span>
-                        <span class="milestone-val"><span class="milestone-mini-coin">$</span>50</span>
-                        <span class="milestone-val"><span class="milestone-mini-coin">$</span>75</span>
-                        <span class="milestone-val"><span class="milestone-mini-coin">$</span>150</span>
-                    </div>
-                </div>
-                <div class="milestone-wallet-box">
-                    <div class="milestone-wallet-icon"></div>
-                    <span class="milestone-wallet-count">0</span>
-                </div>
-            </div>
-
-            <div class="gameplay-board-frame grid-3" id="gameplayBoardGrid"></div>
-
-            <div class="board-dock-wrapper">
-                <div class="board-dock-row">
-                    <div class="dock-nav-circle" aria-hidden="true">&#8249;</div>
-                    <div class="gameplay-bottom-tray" id="gameplayBottomTray"></div>
-                    <div class="dock-shuffle-icon" aria-hidden="true">&#8644;</div>
-                    <div class="dock-nav-circle" aria-hidden="true">&#8250;</div>
-                </div>
-                <div class="dock-scroll-bar" aria-hidden="true">
-                    <div class="dock-scroll-thumb"></div>
-                </div>
-            </div>
-
-            <div class="board-actions-row">
-                <div class="board-hint-btn">
-                    <span>&#128161; Hint</span>
-                    <span class="board-hint-divider"></span>
-                    <span><span class="milestone-mini-coin">$</span> 100</span>
-                </div>
-                <div class="board-reveal-btn">
-                    <span>&#128065;</span>
-                    <span>Reveal<br>FREE</span>
-                </div>
-            </div>
-        </div>
+        <!-- Active Gameplay Screen UI (Populated by gameplay.js, uses background.webp) -->
+        <div class="active-gameplay-ui-layer" id="activeGameplayUi"></div>
 
         <!-- Settings Screen UI (Uses background.webp) -->
         <div class="settings-ui-layer" id="settingsUi">
+            <!-- Top Row: Close (X) Button -->
             <div class="settings-top-row">
                 <button type="button" class="settings-close-btn" id="settingsCloseBtn" aria-label="Close Settings">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -2029,6 +2024,7 @@
                 </button>
             </div>
 
+            <!-- Center Group: Heading, Music & Sound Orbs, Language & Help Cards -->
             <div class="settings-center-group">
                 <div class="settings-heading">SETTINGS</div>
 
@@ -2055,6 +2051,7 @@
                 </div>
 
                 <div class="settings-cards-stack">
+                    <!-- Language Card -->
                     <div class="settings-row-card" id="settingsLanguageCard" data-option="language">
                         <svg class="settings-card-icon" viewBox="0 0 24 24" aria-hidden="true">
                             <circle cx="12" cy="12" r="9.2" fill="none" stroke="#1549b8" stroke-width="2.1"/>
@@ -2072,6 +2069,7 @@
                         </svg>
                     </div>
 
+                    <!-- Help Card -->
                     <div class="settings-row-card" id="settingsHelpCard" data-option="help">
                         <svg class="settings-card-icon" viewBox="0 0 24 24" aria-hidden="true">
                             <circle cx="12" cy="12" r="9.5"/>
@@ -2089,6 +2087,7 @@
                 </div>
             </div>
 
+            <!-- Footer Links & Version -->
             <div class="settings-footer">
                 <div class="settings-footer-links">
                     <button type="button" class="settings-footer-btn" data-footer="delete-account">Delete Account</button>
@@ -2101,6 +2100,5 @@
     </div>
 
     <script type="module" src="./game-menu.js"></script>
-    <script type="module" src="./gameplay.js"></script>
 </body>
 </html>
