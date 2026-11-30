@@ -1128,24 +1128,51 @@
             display: block;
         }
 
-        /* Arrange Mode: Remove rectangular tray space & enlarge 9x9 board cleanly */
+        /* Arrange Mode: Remove rectangular tray space, size board cleanly, and center standalone shuffle icon */
         .active-gameplay-ui-layer.mode-arrange .gp-tray-card {
             display: none;
         }
 
         .active-gameplay-ui-layer.mode-arrange .gp-board-frame {
-            width: min(92vw, 430px, 54dvh);
-            max-height: 54dvh;
+            width: min(92vw, 420px, 50dvh);
+            max-height: 50dvh;
             border-width: 3px;
             border-radius: 10px;
             box-shadow: 0 10px 24px rgba(16, 76, 168, 0.2);
         }
 
-        .active-gameplay-ui-layer.mode-arrange #gpRevealBtn {
+        .active-gameplay-ui-layer:not(.mode-arrange) #gpShuffleBtn {
             display: none;
         }
 
-        .active-gameplay-ui-layer:not(.mode-arrange) #gpShuffleBtn {
+        .active-gameplay-ui-layer.mode-arrange #gpShuffleBtn {
+            flex: 1 1 100%;
+            width: 100%;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            padding: 0;
+            cursor: pointer;
+            transition: transform 0.14s ease;
+        }
+
+        .active-gameplay-ui-layer.mode-arrange #gpShuffleBtn:active {
+            transform: scale(0.92);
+        }
+
+        .active-gameplay-ui-layer.mode-arrange .gp-shuffle-icon {
+            width: 30px;
+            height: 30px;
+            stroke: #1b72eb;
+            stroke-width: 2.6;
+            filter: drop-shadow(0 2px 5px rgba(18, 84, 188, 0.16));
+        }
+
+        .active-gameplay-ui-layer.mode-arrange .gp-shuffle-label {
             display: none;
         }
 
@@ -1230,10 +1257,24 @@
             width: 100%;
             max-width: 440px;
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             justify-content: center;
             gap: 14px;
             flex-shrink: 0;
+        }
+
+        .active-gameplay-ui-layer.mode-arrange .gp-bottom-actions {
+            row-gap: 0;
+        }
+
+        .active-gameplay-ui-layer.mode-arrange #gpHintBtn,
+        .active-gameplay-ui-layer.mode-arrange #gpRevealBtn {
+            order: 2;
+        }
+
+        .active-gameplay-ui-layer.mode-arrange #gpShuffleBtn {
+            order: 1;
         }
 
         .gp-action-pill {
