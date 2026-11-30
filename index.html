@@ -938,22 +938,58 @@
             pointer-events: auto;
         }
 
-        /* Milestone Reward Track + Wallet */
+        .gp-top-right-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .gp-top-wallet-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            flex-shrink: 0;
+        }
+
+        .gp-top-wallet-img {
+            width: 34px;
+            height: 29px;
+            object-fit: contain;
+            display: block;
+            filter: drop-shadow(0 2px 5px rgba(16, 68, 152, 0.2));
+        }
+
+        .gp-top-wallet-val {
+            color: #0f47a1;
+            font-size: 0.78rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .gp-top-divider {
+            width: 1.5px;
+            height: 36px;
+            background: rgba(24, 100, 220, 0.55);
+            border-radius: 999px;
+            flex-shrink: 0;
+        }
+
+        /* Milestone Reward Track (Full Width to Right Edge) */
         .gp-milestone-strip {
             width: 100%;
             max-width: 440px;
             display: flex;
             align-items: flex-start;
-            justify-content: space-between;
-            gap: 8px;
             margin-top: 2px;
         }
 
         .gp-track-box {
             flex: 1;
+            width: 100%;
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 5px;
             padding-top: 4px;
         }
 
@@ -964,13 +1000,12 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 4px;
         }
 
         .gp-track-line-bg {
             position: absolute;
-            left: 12px;
-            right: 12px;
+            left: 10px;
+            right: 10px;
             top: 50%;
             transform: translateY(-50%);
             height: 5px;
@@ -981,8 +1016,8 @@
 
         .gp-track-line-active {
             position: absolute;
-            left: 12px;
-            width: 18%;
+            left: 10px;
+            width: 16%;
             top: 50%;
             transform: translateY(-50%);
             height: 5px;
@@ -1003,6 +1038,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            flex-shrink: 0;
         }
 
         .gp-node.completed {
@@ -1021,15 +1057,15 @@
 
         .gp-track-labels-row {
             width: 100%;
-            display: flex;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
             align-items: center;
-            justify-content: space-between;
-            padding: 0 1px;
         }
 
         .gp-milestone-label {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 2px;
             color: #0f47a1;
             font-size: 0.78rem;
@@ -1037,34 +1073,19 @@
             line-height: 1;
         }
 
+        .gp-milestone-label:first-child {
+            justify-content: flex-start;
+        }
+
+        .gp-milestone-label:last-child {
+            justify-content: flex-end;
+        }
+
         .gp-milestone-label img {
             width: 13px;
             height: 13px;
             object-fit: contain;
             display: block;
-        }
-
-        .gp-wallet-box {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 2px;
-            flex-shrink: 0;
-        }
-
-        .gp-wallet-img {
-            width: 40px;
-            height: 34px;
-            object-fit: contain;
-            display: block;
-            filter: drop-shadow(0 3px 6px rgba(16, 68, 152, 0.2));
-        }
-
-        .gp-wallet-val {
-            color: #0f47a1;
-            font-size: 0.8rem;
-            font-weight: 900;
-            line-height: 1;
         }
 
         /* 9x9 Puzzle Board */
@@ -1937,7 +1958,7 @@
 
         <!-- Active Gameplay Screen UI (Uses background.webp) -->
         <div class="active-gameplay-ui-layer" id="activeGameplayUi">
-            <!-- Top Bar: Top-Left Coins Pill & Top-Right Home Button (Matches My Photo Top Bar) -->
+            <!-- Top Bar: Top-Left Coins Pill & Top-Right Wallet + Divider + Home Button -->
             <div class="my-photo-top-bar">
                 <div class="currency-bar currency-bar--inline" aria-label="Currencies">
                     <div class="currency-pill">
@@ -1947,11 +1968,20 @@
                     </div>
                 </div>
 
-                <button type="button" class="circle-icon-btn" id="gpHomeBtn" aria-label="Back to My Photo">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M11.3 2.3a1 1 0 0 1 1.4 0l8.6 7.8a1 1 0 0 1-.67 1.74H19v8.16a1.5 1.5 0 0 1-1.5 1.5h-3.25a.75.75 0 0 1-.75-.75v-4.5a1.5 1.5 0 0 0-3 0v4.5a.75.75 0 0 1-.75.75H6.5A1.5 1.5 0 0 1 5 20v-8.16H3.37a1 1 0 0 1-.67-1.74l8.6-7.8Z"/>
-                    </svg>
-                </button>
+                <div class="gp-top-right-group">
+                    <div class="gp-top-wallet-box" aria-label="Wallet">
+                        <img src="./assets/wallet.webp" alt="Wallet" class="gp-top-wallet-img">
+                        <span class="gp-top-wallet-val" id="gpWalletValue">0</span>
+                    </div>
+
+                    <div class="gp-top-divider" aria-hidden="true"></div>
+
+                    <button type="button" class="circle-icon-btn" id="gpHomeBtn" aria-label="Back to My Photo">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M11.3 2.3a1 1 0 0 1 1.4 0l8.6 7.8a1 1 0 0 1-.67 1.74H19v8.16a1.5 1.5 0 0 1-1.5 1.5h-3.25a.75.75 0 0 1-.75-.75v-4.5a1.5 1.5 0 0 0-3 0v4.5a.75.75 0 0 1-.75.75H6.5A1.5 1.5 0 0 1 5 20v-8.16H3.37a1 1 0 0 1-.67-1.74l8.6-7.8Z"/>
+                        </svg>
+                    </button>
+                </div>
             </div>
 
             <div class="gp-milestone-strip">
@@ -1996,11 +2026,6 @@
                             <span>150</span>
                         </span>
                     </div>
-                </div>
-
-                <div class="gp-wallet-box" aria-label="Wallet">
-                    <img src="./assets/wallet.webp" alt="Wallet" class="gp-wallet-img">
-                    <span class="gp-wallet-val" id="gpWalletValue">0</span>
                 </div>
             </div>
 
