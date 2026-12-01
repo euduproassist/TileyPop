@@ -1,6 +1,3 @@
-const GRID_SIZE = 9;
-const TOTAL_TILES = GRID_SIZE * GRID_SIZE;
-
 // Index 0 = 0% (0 coins), 1 = 20% (20 coins), 2 = 40% (30 coins),
 // 3 = 60% (50 coins), 4 = 80% (75 coins), 5 = 100% (150 coins)
 const MILESTONES = [
@@ -18,6 +15,33 @@ const CHECK_SVG = `
     </svg>
 `;
 
+// Normalized [0..1] polygon vertices dividing the square window into fractured glass shards
+const SHATTERED_GLASS_POLYGONS = [
+    // Top-left fractured panes
+    [[0.00, 0.00], [0.28, 0.00], [0.22, 0.19], [0.00, 0.24]],
+    [[0.28, 0.00], [0.54, 0.00], [0.46, 0.17], [0.22, 0.19]],
+    [[0.54, 0.00], [0.79, 0.00], [0.68, 0.21], [0.46, 0.17]],
+    [[0.79, 0.00], [1.00, 0.00], [1.00, 0.22], [0.68, 0.21]],
+
+    // Upper-mid panes
+    [[0.00, 0.24], [0.22, 0.19], [0.29, 0.41], [0.00, 0.45]],
+    [[0.22, 0.19], [0.46, 0.17], [0.51, 0.39], [0.29, 0.41]],
+    [[0.46, 0.17], [0.68, 0.21], [0.73, 0.42], [0.51, 0.39]],
+    [[0.68, 0.21], [1.00, 0.22], [1.00, 0.46], [0.73, 0.42]],
+
+    // Center & lower-mid angled shards
+    [[0.00, 0.45], [0.29, 0.41], [0.24, 0.68], [0.00, 0.72]],
+    [[0.29, 0.41], [0.51, 0.39], [0.48, 0.66], [0.24, 0.68]],
+    [[0.51, 0.39], [0.73, 0.42], [0.77, 0.67], [0.48, 0.66]],
+    [[0.73, 0.42], [1.00, 0.46], [1.00, 0.73], [0.77, 0.67]],
+
+    // Bottom fractured glass shards
+    [[0.00, 0.72], [0.24, 0.68], [0.31, 1.00], [0.00, 1.00]],
+    [[0.24, 0.68], [0.48, 0.66], [0.56, 1.00], [0.31, 1.00]],
+    [[0.48, 0.66], [0.77, 0.67], [0.82, 1.00], [0.56, 1.00]],
+    [[0.77, 0.67], [1.00, 0.73], [1.00, 1.00], [0.82, 1.00]]
+];
+
 let activeSession = {
     gridSize: 9,
     submode: 'rebuild',
@@ -26,12 +50,12 @@ let activeSession = {
 };
 
 let roundState = {
+    totalShards: SHATTERED_GLASS_POLYGONS.length,
+    placedShardsBySlot: new Map(), // slotIndex -> shardObj
+    lockedSlotIndices: new Set(),
     walletCoins: 0,
     reachedMilestoneIndex: 0,
-    lockedTileIndices: new Set(),
-    completed100Percent: false,
-    boardRect: null,
-    cellSizePx: 42
+    completed100Percent: false
 };
 
 let dragState = null;
@@ -82,33 +106,37 @@ function syncTrayScrollbar() {
     thumbEl.style.transform = `translateX(${offsetX}px)`;
 }
 
-function clearBoardFragments() {
+function clearBoardShards() {
     const boardFrame = document.getElementById('gpBoardFrame');
     if (!boardFrame) return;
-    boardFrame.querySelectorAll('.gp-board-cell').forEach((cell) => {
-        cell.replaceChildren();
-    });
+    boardFrame.replaceChildren();
 }
 
-function countCorrectBoardTiles() {
-    const boardFrame = document.getElementById('gpBoardFrame');
-    if (!boardFrame) return { correctCount: 0, correctTileIndices: [] };
+function resetRoundState() {
+    roundState = {
+        totalShards: SHATTERED_GLASS_POLYGONS.length,
+        placedShardsBySlot: new Map(),
+        lockedSlotIndices: new Set(),
+        walletCoins: 0,
+        reachedMilestoneIndex: 0,
+        completed100Percent: false
+    };
+    updateWalletDisplay();
+    renderMilestoneBar(0);
+}
 
-    const cells = boardFrame.querySelectorAll('.gp-board-cell');
+function countCorrectPlacedShards() {
     let correctCount = 0;
-    const correctTileIndices = [];
+    const correctSlotIndices = [];
 
-    cells.forEach((cell, tileIndex) => {
-        const piece = cell.querySelector('.gp-board-tile-piece');
-        if (!piece) return;
-        const fragIdx = Number(piece.dataset.fragmentIndex);
-        if (fragIdx === tileIndex) {
+    roundState.placedShardsBySlot.forEach((shard, slotIdx) => {
+        if (shard.shardIndex === slotIdx) {
             correctCount += 1;
-            correctTileIndices.push(tileIndex);
+            correctSlotIndices.push(slotIdx);
         }
     });
 
-    return { correctCount, correctTileIndices };
+    return { correctCount, correctSlotIndices };
 }
 
 function renderMilestoneBar(targetIndex) {
@@ -133,8 +161,8 @@ function renderMilestoneBar(targetIndex) {
 }
 
 function evaluateMilestonesAndLocks() {
-    const { correctCount, correctTileIndices } = countCorrectBoardTiles();
-    const accuracyPercent = (correctCount / TOTAL_TILES) * 100;
+    const { correctCount, correctSlotIndices } = countCorrectPlacedShards();
+    const accuracyPercent = (correctCount / roundState.totalShards) * 100;
 
     let highestReached = 0;
     for (let i = 0; i < MILESTONES.length; i++) {
@@ -152,17 +180,15 @@ function evaluateMilestonesAndLocks() {
         roundState.walletCoins += addedWalletCoins;
         updateWalletDisplay();
 
-        // Lock tiles currently in their right spot once a milestone tick occurs
-        correctTileIndices.forEach((tileIdx) => {
-            roundState.lockedTileIndices.add(tileIdx);
+        correctSlotIndices.forEach((slotIdx) => {
+            roundState.lockedSlotIndices.add(slotIdx);
         });
-        syncLockedVisuals();
     }
 
     renderMilestoneBar(roundState.reachedMilestoneIndex);
 
-    // Move wallet coins into top-left total coins only after reaching 100% correct tiles
-    if (correctCount === TOTAL_TILES && !roundState.completed100Percent) {
+    // Move wallet coins to top-left total coins only after getting 100% of shards in their right place
+    if (correctCount === roundState.totalShards && !roundState.completed100Percent) {
         roundState.completed100Percent = true;
         if (roundState.walletCoins > 0) {
             activeSession.coins += roundState.walletCoins;
@@ -176,176 +202,163 @@ function evaluateMilestonesAndLocks() {
     }
 }
 
-function syncLockedVisuals() {
-    const boardFrame = document.getElementById('gpBoardFrame');
-    if (!boardFrame) return;
-    const cells = boardFrame.querySelectorAll('.gp-board-cell');
-    cells.forEach((cell, idx) => {
-        const piece = cell.querySelector('.gp-board-tile-piece');
-        if (piece) {
-            piece.dataset.locked = roundState.lockedTileIndices.has(idx) ? 'true' : 'false';
-        }
-    });
-}
-
-function resetRoundState() {
-    roundState = {
-        walletCoins: 0,
-        reachedMilestoneIndex: 0,
-        lockedTileIndices: new Set(),
-        completed100Percent: false,
-        boardRect: null,
-        cellSizePx: 42
-    };
-    updateWalletDisplay();
-    renderMilestoneBar(0);
-}
-
-function buildDerangedIndices(totalCount) {
-    const indices = Array.from({ length: totalCount }, (_, i) => i);
-    if (totalCount <= 1) return indices;
-
-    for (let i = indices.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        const temp = indices[i];
-        indices[i] = indices[j];
-        indices[j] = temp;
-    }
-
-    for (let i = 0; i < indices.length; i++) {
-        if (indices[i] === i) {
-            const swapWith = (i + 1) % indices.length;
-            const temp = indices[i];
-            indices[i] = indices[swapWith];
-            indices[swapWith] = temp;
-        }
-    }
-
-    return indices;
-}
-
-function createBoardPieceElement(frag) {
-    const tileEl = document.createElement('div');
-    tileEl.className = 'gp-board-tile-piece';
-    tileEl.dataset.fragmentIndex = String(frag.index);
-    tileEl.dataset.originRow = String(frag.row);
-    tileEl.dataset.originCol = String(frag.col);
-    tileEl.dataset.dataUrl = frag.dataUrl;
-    tileEl.dataset.locked = 'false';
-    tileEl.style.backgroundImage = `url("${frag.dataUrl}")`;
-    tileEl.style.backgroundSize = '100% 100%';
-    tileEl.style.backgroundPosition = 'center';
-    attachDragStartListener(tileEl, 'board');
-    return tileEl;
-}
-
-function createTrayPieceElement(frag) {
-    const pieceEl = document.createElement('div');
-    pieceEl.className = 'gp-piece-fragment';
-    pieceEl.dataset.fragmentIndex = String(frag.index);
-    pieceEl.dataset.row = String(frag.row);
-    pieceEl.dataset.col = String(frag.col);
-    pieceEl.dataset.dataUrl = frag.dataUrl;
-    pieceEl.style.backgroundImage = `url("${frag.dataUrl}")`;
-    pieceEl.style.backgroundSize = '100% 100%';
-    attachDragStartListener(pieceEl, 'tray');
-    return pieceEl;
-}
-
-function cropPhotoIntoFragments(photoDataUrl, pieceSizePx, onReady) {
+function buildShatteredShards(photoDataUrl, onReady) {
     const img = new Image();
     img.onload = function () {
+        const boardSizePx = 360;
         const sourceSide = Math.min(img.naturalWidth, img.naturalHeight);
         const offsetX = (img.naturalWidth - sourceSide) / 2;
         const offsetY = (img.naturalHeight - sourceSide) / 2;
-        const cellSourceSize = sourceSide / GRID_SIZE;
 
-        const cropCanvas = document.createElement('canvas');
-        cropCanvas.width = pieceSizePx;
-        cropCanvas.height = pieceSizePx;
-        const ctx = cropCanvas.getContext('2d');
+        const baseCanvas = document.createElement('canvas');
+        baseCanvas.width = boardSizePx;
+        baseCanvas.height = boardSizePx;
+        const baseCtx = baseCanvas.getContext('2d');
+        baseCtx.drawImage(img, offsetX, offsetY, sourceSide, sourceSide, 0, 0, boardSizePx, boardSizePx);
 
-        const fragments = [];
-        for (let row = 0; row < GRID_SIZE; row++) {
-            for (let col = 0; col < GRID_SIZE; col++) {
-                const index = row * GRID_SIZE + col;
-                ctx.clearRect(0, 0, pieceSizePx, pieceSizePx);
-                ctx.drawImage(
-                    img,
-                    offsetX + col * cellSourceSize,
-                    offsetY + row * cellSourceSize,
-                    cellSourceSize,
-                    cellSourceSize,
-                    0,
-                    0,
-                    pieceSizePx,
-                    pieceSizePx
-                );
+        const shards = SHATTERED_GLASS_POLYGONS.map((poly, shardIndex) => {
+            const pts = poly.map(([nx, ny]) => ({
+                x: nx * boardSizePx,
+                y: ny * boardSizePx
+            }));
 
-                fragments.push({
-                    index,
-                    row,
-                    col,
-                    dataUrl: cropCanvas.toDataURL('image/png')
-                });
-            }
-        }
+            const minX = Math.min(...pts.map((p) => p.x));
+            const maxX = Math.max(...pts.map((p) => p.x));
+            const minY = Math.min(...pts.map((p) => p.y));
+            const maxY = Math.max(...pts.map((p) => p.y));
 
-        onReady(fragments);
+            const pad = 3;
+            const cropX = Math.max(0, Math.floor(minX - pad));
+            const cropY = Math.max(0, Math.floor(minY - pad));
+            const cropW = Math.max(8, Math.ceil(maxX - minX + pad * 2));
+            const cropH = Math.max(8, Math.ceil(maxY - minY + pad * 2));
+
+            const shardCanvas = document.createElement('canvas');
+            shardCanvas.width = cropW;
+            shardCanvas.height = cropH;
+            const sCtx = shardCanvas.getContext('2d');
+
+            sCtx.save();
+            sCtx.beginPath();
+            pts.forEach((pt, idx) => {
+                const lx = pt.x - cropX;
+                const ly = pt.y - cropY;
+                if (idx === 0) sCtx.moveTo(lx, ly);
+                else sCtx.lineTo(lx, ly);
+            });
+            sCtx.closePath();
+            sCtx.clip();
+            sCtx.drawImage(baseCanvas, -cropX, -cropY);
+            sCtx.restore();
+
+            // Crisp glass-shard fracture edge highlight
+            sCtx.save();
+            sCtx.beginPath();
+            pts.forEach((pt, idx) => {
+                const lx = pt.x - cropX;
+                const ly = pt.y - cropY;
+                if (idx === 0) sCtx.moveTo(lx, ly);
+                else sCtx.lineTo(lx, ly);
+            });
+            sCtx.closePath();
+            sCtx.lineWidth = 2;
+            sCtx.strokeStyle = 'rgba(255, 255, 255, 0.88)';
+            sCtx.stroke();
+            sCtx.restore();
+
+            const clipPercentStr = poly
+                .map(([nx, ny]) => `${(nx * 100).toFixed(2)}% ${(ny * 100).toFixed(2)}%`)
+                .join(', ');
+
+            return {
+                shardIndex,
+                poly,
+                clipPath: `polygon(${clipPercentStr})`,
+                dataUrl: shardCanvas.toDataURL('image/png'),
+                widthPx: cropW,
+                heightPx: cropH
+            };
+        });
+
+        onReady(shards);
     };
     img.src = photoDataUrl;
 }
 
-function populateRearrangedFragmentsIntoBoard(photoDataUrl) {
+function createTrayShardElement(shard) {
+    const el = document.createElement('div');
+    el.className = 'gp-piece-fragment';
+    el.dataset.shardIndex = String(shard.shardIndex);
+    el.style.backgroundImage = `url("${shard.dataUrl}")`;
+    el.style.clipPath = shard.clipPath;
+    el.style.webkitClipPath = shard.clipPath;
+    attachDragStartListener(el, 'tray', shard);
+    return el;
+}
+
+function createBoardShardElement(shard, slotIndex) {
+    const el = document.createElement('div');
+    el.className = 'gp-board-shard';
+    el.dataset.shardIndex = String(shard.shardIndex);
+    el.dataset.slotIndex = String(slotIndex);
+    el.style.backgroundImage = `url("${shard.dataUrl}")`;
+    el.style.clipPath = shard.clipPath;
+    el.style.webkitClipPath = shard.clipPath;
+    attachDragStartListener(el, 'board', shard);
+    return el;
+}
+
+function renderPlacedShardsOnBoard() {
     const boardFrame = document.getElementById('gpBoardFrame');
     if (!boardFrame) return;
 
-    clearBoardFragments();
-    resetRoundState();
+    boardFrame.replaceChildren();
 
-    cropPhotoIntoFragments(photoDataUrl, 64, (fragments) => {
-        const derangedOrder = buildDerangedIndices(fragments.length);
-        const cells = boardFrame.querySelectorAll('.gp-board-cell');
-
-        cells.forEach((cell, tileIndex) => {
-            const frag = fragments[derangedOrder[tileIndex]];
-            const tileEl = createBoardPieceElement(frag);
-            tileEl.dataset.tileIndex = String(tileIndex);
-            cell.appendChild(tileEl);
-        });
-
-        evaluateMilestonesAndLocks();
+    roundState.placedShardsBySlot.forEach((shard, slotIndex) => {
+        const shardEl = createBoardShardElement(shard, slotIndex);
+        boardFrame.appendChild(shardEl);
     });
 }
 
-function populateSquareFragmentsIntoTray(photoDataUrl) {
+function populateShatteredShardsIntoTray(photoDataUrl) {
     const trayContainer = document.getElementById('gpTrayPiecesContainer');
     if (!trayContainer) return;
 
     trayContainer.replaceChildren();
+    clearBoardShards();
     resetRoundState();
 
-    cropPhotoIntoFragments(photoDataUrl, 46, (fragments) => {
-        fragments.forEach((frag) => {
-            trayContainer.appendChild(createTrayPieceElement(frag));
+    buildShatteredShards(photoDataUrl, (shards) => {
+        shards.forEach((shard) => {
+            trayContainer.appendChild(createTrayShardElement(shard));
         });
         requestAnimationFrame(syncTrayScrollbar);
     });
 }
 
-function getExactBoardTileSize() {
+function getExactBoardSizePx() {
     const boardFrame = document.getElementById('gpBoardFrame');
-    if (!boardFrame) return 42;
-    const firstCell = boardFrame.querySelector('.gp-board-cell');
-    if (firstCell) {
-        const rect = firstCell.getBoundingClientRect();
-        if (rect.width > 0) return rect.width;
-    }
-    const frameRect = boardFrame.getBoundingClientRect();
-    return frameRect.width > 0 ? frameRect.width / GRID_SIZE : 42;
+    if (!boardFrame) return 360;
+    const rect = boardFrame.getBoundingClientRect();
+    return rect.width > 0 ? rect.width : 360;
 }
 
-function getBoardCellIndexAtPoint(clientX, clientY) {
+function isPointInPolygon(nx, ny, poly) {
+    let inside = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const xi = poly[i][0];
+        const yi = poly[i][1];
+        const xj = poly[j][0];
+        const yj = poly[j][1];
+        const intersect =
+            yi > ny !== yj > ny &&
+            nx < ((xj - xi) * (ny - yi)) / (yj - yi + 1e-9) + xi;
+        if (intersect) inside = !inside;
+    }
+    return inside;
+}
+
+function getShardSlotAtPoint(clientX, clientY) {
     const boardFrame = document.getElementById('gpBoardFrame');
     if (!boardFrame) return -1;
     const rect = boardFrame.getBoundingClientRect();
@@ -357,10 +370,16 @@ function getBoardCellIndexAtPoint(clientX, clientY) {
     ) {
         return -1;
     }
-    const col = Math.floor(((clientX - rect.left) / rect.width) * GRID_SIZE);
-    const row = Math.floor(((clientY - rect.top) / rect.height) * GRID_SIZE);
-    if (row < 0 || row >= GRID_SIZE || col < 0 || col >= GRID_SIZE) return -1;
-    return row * GRID_SIZE + col;
+
+    const nx = (clientX - rect.left) / rect.width;
+    const ny = (clientY - rect.top) / rect.height;
+
+    for (let i = 0; i < SHATTERED_GLASS_POLYGONS.length; i++) {
+        if (isPointInPolygon(nx, ny, SHATTERED_GLASS_POLYGONS[i])) {
+            return i;
+        }
+    }
+    return -1;
 }
 
 function isPointInsideTray(clientX, clientY) {
@@ -375,67 +394,58 @@ function isPointInsideTray(clientX, clientY) {
     );
 }
 
-function createFloatingDragGhost(fragData, sizePx, clientX, clientY) {
+function createFloatingShardGhost(shard, boardSizePx, clientX, clientY) {
     const ghost = document.createElement('div');
     ghost.id = 'gpActiveDragGhost';
     ghost.style.position = 'fixed';
-    ghost.style.left = `${Math.round(clientX - sizePx / 2)}px`;
-    ghost.style.top = `${Math.round(clientY - sizePx / 2)}px`;
-    ghost.style.width = `${sizePx}px`;
-    ghost.style.height = `${sizePx}px`;
-    ghost.style.minWidth = `${sizePx}px`;
-    ghost.style.minHeight = `${sizePx}px`;
-    ghost.style.maxWidth = `${sizePx}px`;
-    ghost.style.maxHeight = `${sizePx}px`;
+    ghost.style.left = `${Math.round(clientX - boardSizePx / 2)}px`;
+    ghost.style.top = `${Math.round(clientY - boardSizePx / 2)}px`;
+    ghost.style.width = `${boardSizePx}px`;
+    ghost.style.height = `${boardSizePx}px`;
+    ghost.style.minWidth = `${boardSizePx}px`;
+    ghost.style.minHeight = `${boardSizePx}px`;
+    ghost.style.maxWidth = `${boardSizePx}px`;
+    ghost.style.maxHeight = `${boardSizePx}px`;
     ghost.style.transform = 'none';
-    ghost.style.borderRadius = '4px';
-    ghost.style.border = '1.5px solid #ffffff';
-    ghost.style.boxShadow = '0 8px 18px rgba(12, 52, 128, 0.28)';
-    ghost.style.backgroundImage = `url("${fragData.dataUrl}")`;
+    ghost.style.backgroundImage = `url("${shard.dataUrl}")`;
     ghost.style.backgroundSize = '100% 100%';
     ghost.style.backgroundPosition = 'center';
     ghost.style.backgroundRepeat = 'no-repeat';
+    ghost.style.clipPath = shard.clipPath;
+    ghost.style.webkitClipPath = shard.clipPath;
+    ghost.style.filter = 'drop-shadow(0 8px 16px rgba(12, 52, 128, 0.3))';
     ghost.style.pointerEvents = 'none';
     ghost.style.zIndex = '9999';
     document.body.appendChild(ghost);
     return ghost;
 }
 
-function moveFloatingDragGhost(ghost, sizePx, clientX, clientY) {
+function moveFloatingShardGhost(ghost, boardSizePx, clientX, clientY) {
     if (!ghost) return;
-    ghost.style.left = `${Math.round(clientX - sizePx / 2)}px`;
-    ghost.style.top = `${Math.round(clientY - sizePx / 2)}px`;
+    ghost.style.left = `${Math.round(clientX - boardSizePx / 2)}px`;
+    ghost.style.top = `${Math.round(clientY - boardSizePx / 2)}px`;
 }
 
-function removeFloatingDragGhost() {
+function removeFloatingShardGhost() {
     const existing = document.getElementById('gpActiveDragGhost');
     if (existing) existing.remove();
 }
 
-function attachDragStartListener(el, sourceType) {
+function attachDragStartListener(el, sourceType, shard) {
     el.addEventListener('pointerdown', (e) => {
         if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
 
         if (sourceType === 'board') {
-            const parentCell = el.closest('.gp-board-cell');
-            const tileIdx = parentCell ? Number(parentCell.dataset.cell) : -1;
-            if (roundState.lockedTileIndices.has(tileIdx)) {
+            const slotIdx = Number(el.dataset.slotIndex);
+            if (roundState.lockedSlotIndices.has(slotIdx)) {
                 return;
             }
         }
 
         e.preventDefault();
 
-        const tileSizePx = getExactBoardTileSize();
-        const fragData = {
-            index: Number(el.dataset.fragmentIndex),
-            row: Number(el.dataset.row ?? el.dataset.originRow),
-            col: Number(el.dataset.col ?? el.dataset.originCol),
-            dataUrl: el.dataset.dataUrl
-        };
-
-        const sourceCell = sourceType === 'board' ? el.closest('.gp-board-cell') : null;
-        const sourceTileIndex = sourceCell ? Number(sourceCell.dataset.cell) : null;
+        const boardSizePx = getExactBoardSizePx();
+        const sourceSlotIndex = sourceType === 'board' ? Number(el.dataset.slotIndex) : null;
 
         if (sourceType === 'board') {
             el.style.visibility = 'hidden';
@@ -443,15 +453,15 @@ function attachDragStartListener(el, sourceType) {
             el.style.opacity = '0.35';
         }
 
-        const ghost = createFloatingDragGhost(fragData, tileSizePx, e.clientX, e.clientY);
+        const ghost = createFloatingShardGhost(shard, boardSizePx, e.clientX, e.clientY);
 
         dragState = {
             pointerId: e.pointerId,
             sourceType,
             sourceElement: el,
-            sourceTileIndex,
-            fragData,
-            tileSizePx,
+            sourceSlotIndex,
+            shard,
+            boardSizePx,
             ghost
         };
     });
@@ -459,7 +469,7 @@ function attachDragStartListener(el, sourceType) {
 
 function handleGlobalPointerMove(e) {
     if (!dragState || e.pointerId !== dragState.pointerId) return;
-    moveFloatingDragGhost(dragState.ghost, dragState.tileSizePx, e.clientX, e.clientY);
+    moveFloatingShardGhost(dragState.ghost, dragState.boardSizePx, e.clientX, e.clientY);
 }
 
 function finishDragDrop(clientX, clientY) {
@@ -468,107 +478,65 @@ function finishDragDrop(clientX, clientY) {
     const {
         sourceType,
         sourceElement,
-        sourceTileIndex,
-        fragData
+        sourceSlotIndex,
+        shard
     } = dragState;
 
-    removeFloatingDragGhost();
+    removeFloatingShardGhost();
 
-    const boardFrame = document.getElementById('gpBoardFrame');
     const trayContainer = document.getElementById('gpTrayPiecesContainer');
-    const cells = boardFrame ? Array.from(boardFrame.querySelectorAll('.gp-board-cell')) : [];
-    const targetCellIndex = getBoardCellIndexAtPoint(clientX, clientY);
+    const targetSlotIndex = getShardSlotAtPoint(clientX, clientY);
     const droppedOnTray = isPointInsideTray(clientX, clientY);
 
     let stateChanged = false;
 
-    if (targetCellIndex !== -1 && cells[targetCellIndex]) {
-        const targetCell = cells[targetCellIndex];
-        const targetPiece = targetCell.querySelector('.gp-board-tile-piece');
-        const targetIsLocked = roundState.lockedTileIndices.has(targetCellIndex);
+    if (targetSlotIndex !== -1) {
+        const targetIsLocked = roundState.lockedSlotIndices.has(targetSlotIndex);
+        const existingTargetShard = roundState.placedShardsBySlot.get(targetSlotIndex) || null;
 
         if (sourceType === 'board') {
-            const originCell = cells[sourceTileIndex];
-            if (targetCellIndex === sourceTileIndex) {
+            if (targetSlotIndex === sourceSlotIndex || targetIsLocked) {
                 sourceElement.style.visibility = 'visible';
-            } else if (targetIsLocked) {
-                sourceElement.style.visibility = 'visible';
-            } else if (!targetPiece) {
-                // Move to empty tile
-                targetCell.appendChild(sourceElement);
-                sourceElement.dataset.tileIndex = String(targetCellIndex);
-                sourceElement.style.visibility = 'visible';
+            } else if (!existingTargetShard) {
+                roundState.placedShardsBySlot.delete(sourceSlotIndex);
+                roundState.placedShardsBySlot.set(targetSlotIndex, shard);
+                renderPlacedShardsOnBoard();
                 stateChanged = true;
             } else {
-                // Swap spots between the two board tiles
-                const draggedFrag = {
-                    index: Number(sourceElement.dataset.fragmentIndex),
-                    row: Number(sourceElement.dataset.originRow),
-                    col: Number(sourceElement.dataset.originCol),
-                    dataUrl: sourceElement.dataset.dataUrl
-                };
-                const displacedFrag = {
-                    index: Number(targetPiece.dataset.fragmentIndex),
-                    row: Number(targetPiece.dataset.originRow),
-                    col: Number(targetPiece.dataset.originCol),
-                    dataUrl: targetPiece.dataset.dataUrl
-                };
-
-                originCell.replaceChildren();
-                targetCell.replaceChildren();
-
-                const newInTarget = createBoardPieceElement(draggedFrag);
-                newInTarget.dataset.tileIndex = String(targetCellIndex);
-                targetCell.appendChild(newInTarget);
-
-                const newInOrigin = createBoardPieceElement(displacedFrag);
-                newInOrigin.dataset.tileIndex = String(sourceTileIndex);
-                originCell.appendChild(newInOrigin);
-
+                // Swap positions between the two board shards
+                roundState.placedShardsBySlot.set(targetSlotIndex, shard);
+                roundState.placedShardsBySlot.set(sourceSlotIndex, existingTargetShard);
+                renderPlacedShardsOnBoard();
                 stateChanged = true;
             }
         } else if (sourceType === 'tray') {
             if (targetIsLocked) {
                 sourceElement.style.opacity = '1';
-            } else if (!targetPiece) {
-                // Place tray fragment into empty board tile
-                const boardPiece = createBoardPieceElement(fragData);
-                boardPiece.dataset.tileIndex = String(targetCellIndex);
-                targetCell.appendChild(boardPiece);
+            } else if (!existingTargetShard) {
+                roundState.placedShardsBySlot.set(targetSlotIndex, shard);
                 sourceElement.remove();
+                renderPlacedShardsOnBoard();
                 stateChanged = true;
                 requestAnimationFrame(syncTrayScrollbar);
             } else if (trayContainer) {
-                // Swap: occupied board tile goes back to bottom tray card, dragged piece takes cell
-                const displacedFrag = {
-                    index: Number(targetPiece.dataset.fragmentIndex),
-                    row: Number(targetPiece.dataset.originRow),
-                    col: Number(targetPiece.dataset.originCol),
-                    dataUrl: targetPiece.dataset.dataUrl
-                };
-
-                targetCell.replaceChildren();
-                const boardPiece = createBoardPieceElement(fragData);
-                boardPiece.dataset.tileIndex = String(targetCellIndex);
-                targetCell.appendChild(boardPiece);
-
-                const returnedTrayPiece = createTrayPieceElement(displacedFrag);
-                trayContainer.insertBefore(returnedTrayPiece, sourceElement);
+                // Swap: occupied slot shard returns to bottom tray, dragged shard takes slot
+                roundState.placedShardsBySlot.set(targetSlotIndex, shard);
+                const returnedTrayShard = createTrayShardElement(existingTargetShard);
+                trayContainer.insertBefore(returnedTrayShard, sourceElement);
                 sourceElement.remove();
-
+                renderPlacedShardsOnBoard();
                 stateChanged = true;
                 requestAnimationFrame(syncTrayScrollbar);
             }
         }
-    } else if (sourceType === 'board' && droppedOnTray && activeSession.submode === 'rebuild' && trayContainer) {
-        // Return unlocked board tile back to the bottom tray card in Rebuild mode
-        const returnedTrayPiece = createTrayPieceElement(fragData);
-        trayContainer.appendChild(returnedTrayPiece);
+    } else if (sourceType === 'board' && droppedOnTray && trayContainer) {
+        roundState.placedShardsBySlot.delete(sourceSlotIndex);
+        trayContainer.appendChild(createTrayShardElement(shard));
         sourceElement.remove();
+        renderPlacedShardsOnBoard();
         stateChanged = true;
         requestAnimationFrame(syncTrayScrollbar);
     } else {
-        // Snap back to original position
         if (sourceType === 'board') {
             sourceElement.style.visibility = 'visible';
         } else {
@@ -604,19 +572,6 @@ function bindGameplayEvents() {
         });
     }
 
-    const shuffleBtn = document.getElementById('gpArrangeShuffleBtn');
-    if (shuffleBtn) {
-        shuffleBtn.addEventListener('click', () => {
-            if (
-                activeSession.gridSize === 9 &&
-                activeSession.submode === 'arrange' &&
-                activeSession.photoDataUrl
-            ) {
-                populateRearrangedFragmentsIntoBoard(activeSession.photoDataUrl);
-            }
-        });
-    }
-
     const trayScrollEl = document.getElementById('gpTrayPiecesContainer');
     if (trayScrollEl) {
         trayScrollEl.addEventListener('scroll', syncTrayScrollbar, { passive: true });
@@ -639,7 +594,7 @@ export function setGameplayCoinsHandler(handler) {
 export function syncAndOpenGameplay(sessionData) {
     activeSession = {
         gridSize: sessionData.gridSize,
-        submode: sessionData.submode,
+        submode: 'rebuild',
         photoDataUrl: sessionData.photoDataUrl,
         coins: typeof sessionData.coins === 'number' ? sessionData.coins : activeSession.coins
     };
@@ -654,14 +609,8 @@ export function syncAndOpenGameplay(sessionData) {
     updateGameplayCoinDisplay();
     resetRoundState();
 
-    const isArrange9x9 = activeSession.gridSize === 9 && activeSession.submode === 'arrange';
-    gameplayContainer.classList.toggle('mode-arrange', isArrange9x9);
-
-    if (activeSession.gridSize === 9 && activeSession.submode === 'rebuild' && activeSession.photoDataUrl) {
-        clearBoardFragments();
-        populateSquareFragmentsIntoTray(activeSession.photoDataUrl);
-    } else if (isArrange9x9 && activeSession.photoDataUrl) {
-        populateRearrangedFragmentsIntoBoard(activeSession.photoDataUrl);
+    if (activeSession.photoDataUrl) {
+        populateShatteredShardsIntoTray(activeSession.photoDataUrl);
     }
 
     if (myPhotoUi) {
@@ -674,7 +623,7 @@ export function syncAndOpenGameplay(sessionData) {
 }
 
 export function closeGameplayToMyPhoto() {
-    removeFloatingDragGhost();
+    removeFloatingShardGhost();
     dragState = null;
 
     const gameplayContainer = document.getElementById('activeGameplayUi');
@@ -683,7 +632,6 @@ export function closeGameplayToMyPhoto() {
 
     if (gameplayContainer) {
         gameplayContainer.classList.remove('active');
-        gameplayContainer.classList.remove('mode-arrange');
     }
     if (gameplayBg) {
         gameplayBg.classList.add('active');
