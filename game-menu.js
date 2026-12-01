@@ -1,4 +1,4 @@
-import { syncAndOpenGameplay, setGameplayReturnHandler } from './gameplay.js';
+import { syncAndOpenGameplay, setGameplayReturnHandler, setGameplayCoinsHandler } from './gameplay.js';
 
 const STORAGE_KEY = 'tileypop_player_state_v1';
 
@@ -245,7 +245,6 @@ function handleMyPhotoContinue() {
         return;
     }
 
-    // Open gameplay screen for 9x9 + uploaded photo on either rebuild or arrange
     if (
         selectedGridSize === 9 &&
         uploadedPhotoDataUrl &&
@@ -369,8 +368,15 @@ function selectGameMode(mode) {
 }
 
 function bindMenuEvents() {
+    setGameplayCoinsHandler((updatedCoins) => {
+        coins = updatedCoins;
+        updateCurrencyDisplay();
+        savePlayerState();
+    });
+
     setGameplayReturnHandler(() => {
         updateCurrencyDisplay();
+        savePlayerState();
     });
 
     document.getElementById('homeCoinPlusBtn').addEventListener('click', () => handleCurrencyPlus('coins'));
