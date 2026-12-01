@@ -135,7 +135,6 @@ function syncMyPhotoSelectionUi() {
     document.querySelectorAll('.grid-option-card').forEach((card) => {
         card.classList.toggle('active', selectedGridSize !== null && Number(card.dataset.grid) === selectedGridSize);
     });
-    document.getElementById('arrangeModeBtn').classList.toggle('active', selectedPhotoSubmode === 'arrange');
     document.getElementById('rebuildModeBtn').classList.toggle('active', selectedPhotoSubmode === 'rebuild');
 }
 
@@ -236,7 +235,7 @@ function hasAllThreeMyPhotoSelections() {
     return (
         selectedGridSize !== null &&
         Boolean(uploadedPhotoDataUrl) &&
-        selectedPhotoSubmode !== null
+        selectedPhotoSubmode === 'rebuild'
     );
 }
 
@@ -245,18 +244,12 @@ function handleMyPhotoContinue() {
         return;
     }
 
-    if (
-        selectedGridSize === 9 &&
-        uploadedPhotoDataUrl &&
-        (selectedPhotoSubmode === 'rebuild' || selectedPhotoSubmode === 'arrange')
-    ) {
-        syncAndOpenGameplay({
-            gridSize: selectedGridSize,
-            submode: selectedPhotoSubmode,
-            photoDataUrl: uploadedPhotoDataUrl,
-            coins
-        });
-    }
+    syncAndOpenGameplay({
+        gridSize: selectedGridSize,
+        submode: 'rebuild',
+        photoDataUrl: uploadedPhotoDataUrl,
+        coins
+    });
 }
 
 function openSettingsScreen(sourceScreen) {
@@ -414,7 +407,6 @@ function bindMenuEvents() {
     document.getElementById('uploadPhotoCard').addEventListener('click', triggerMyPhotoUpload);
     document.getElementById('uploadActionBtn').addEventListener('click', handleUploadActionBtnClick);
 
-    document.getElementById('arrangeModeBtn').addEventListener('click', () => selectPhotoSubmode('arrange'));
     document.getElementById('rebuildModeBtn').addEventListener('click', () => selectPhotoSubmode('rebuild'));
     document.getElementById('myPhotoContinueBtn').addEventListener('click', handleMyPhotoContinue);
 
