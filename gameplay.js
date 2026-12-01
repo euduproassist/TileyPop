@@ -17,7 +17,7 @@ const CHECK_SVG = `
 
 // Normalized [0..1] polygon vertices dividing the square window into fractured glass shards
 const SHATTERED_GLASS_POLYGONS = [
-    // Top-left fractured panes
+    // Top fractured glass shards
     [[0.00, 0.00], [0.28, 0.00], [0.22, 0.19], [0.00, 0.24]],
     [[0.28, 0.00], [0.54, 0.00], [0.46, 0.17], [0.22, 0.19]],
     [[0.54, 0.00], [0.79, 0.00], [0.68, 0.21], [0.46, 0.17]],
@@ -227,11 +227,11 @@ function buildShatteredShards(photoDataUrl, onReady) {
             const minY = Math.min(...pts.map((p) => p.y));
             const maxY = Math.max(...pts.map((p) => p.y));
 
-            const pad = 3;
+            const pad = 2;
             const cropX = Math.max(0, Math.floor(minX - pad));
             const cropY = Math.max(0, Math.floor(minY - pad));
-            const cropW = Math.max(8, Math.ceil(maxX - minX + pad * 2));
-            const cropH = Math.max(8, Math.ceil(maxY - minY + pad * 2));
+            const cropW = Math.max(12, Math.ceil(maxX - minX + pad * 2));
+            const cropH = Math.max(12, Math.ceil(maxY - minY + pad * 2));
 
             const shardCanvas = document.createElement('canvas');
             shardCanvas.width = cropW;
@@ -261,8 +261,8 @@ function buildShatteredShards(photoDataUrl, onReady) {
                 else sCtx.lineTo(lx, ly);
             });
             sCtx.closePath();
-            sCtx.lineWidth = 2;
-            sCtx.strokeStyle = 'rgba(255, 255, 255, 0.88)';
+            sCtx.lineWidth = 2.2;
+            sCtx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
             sCtx.stroke();
             sCtx.restore();
 
@@ -286,12 +286,12 @@ function buildShatteredShards(photoDataUrl, onReady) {
 }
 
 function createTrayShardElement(shard) {
-    const el = document.createElement('div');
+    const el = document.createElement('img');
     el.className = 'gp-piece-fragment';
+    el.src = shard.dataUrl;
+    el.alt = `Glass Shard ${shard.shardIndex + 1}`;
+    el.draggable = false;
     el.dataset.shardIndex = String(shard.shardIndex);
-    el.style.backgroundImage = `url("${shard.dataUrl}")`;
-    el.style.clipPath = shard.clipPath;
-    el.style.webkitClipPath = shard.clipPath;
     attachDragStartListener(el, 'tray', shard);
     return el;
 }
@@ -394,36 +394,45 @@ function isPointInsideTray(clientX, clientY) {
     );
 }
 
+function getGhostDimensions(shard, boardSizePx) {
+    const aspect = shard.widthPx / Math.max(1, shard.heightPx);
+    const maxGhostDim = Math.round(boardSizePx * 0.42);
+    let ghostW = maxGhostDim;
+    let ghostH = Math.round(maxGhostDim / aspect);
+    if (ghostH > maxGhostDim) {
+        ghostH = maxGhostDim;
+        ghostW = Math.round(maxGhostDim * aspect);
+    }
+    return {
+        ghostW: Math.max(44, ghostW),
+        ghostH: Math.max(44, ghostH)
+    };
+}
+
 function createFloatingShardGhost(shard, boardSizePx, clientX, clientY) {
-    const ghost = document.createElement('div');
+    const { ghostW, ghostH } = getGhostDimensions(shard, boardSizePx);
+    const ghost = document.createElement('img');
     ghost.id = 'gpActiveDragGhost';
+    ghost.src = shard.dataUrl;
+    ghost.alt = '';
     ghost.style.position = 'fixed';
-    ghost.style.left = `${Math.round(clientX - boardSizePx / 2)}px`;
-    ghost.style.top = `${Math.round(clientY - boardSizePx / 2)}px`;
-    ghost.style.width = `${boardSizePx}px`;
-    ghost.style.height = `${boardSizePx}px`;
-    ghost.style.minWidth = `${boardSizePx}px`;
-    ghost.style.minHeight = `${boardSizePx}px`;
-    ghost.style.maxWidth = `${boardSizePx}px`;
-    ghost.style.maxHeight = `${boardSizePx}px`;
+    ghost.style.left = `${Math.round(clientX - ghostW / 2)}px`;
+    ghost.style.top = `${Math.round(clientY - ghostH / 2)}px`;
+    ghost.style.width = `${ghostW}px`;
+    ghost.style.height = `${ghostH}px`;
+    ghost.style.objectFit = 'contain';
     ghost.style.transform = 'none';
-    ghost.style.backgroundImage = `url("${shard.dataUrl}")`;
-    ghost.style.backgroundSize = '100% 100%';
-    ghost.style.backgroundPosition = 'center';
-    ghost.style.backgroundRepeat = 'no-repeat';
-    ghost.style.clipPath = shard.clipPath;
-    ghost.style.webkitClipPath = shard.clipPath;
-    ghost.style.filter = 'drop-shadow(0 8px 16px rgba(12, 52, 128, 0.3))';
+    ghost.style.filter = 'drop-shadow(0 8px 16px rgba(12, 52, 128, 0.34))';
     ghost.style.pointerEvents = 'none';
     ghost.style.zIndex = '9999';
     document.body.appendChild(ghost);
     return ghost;
 }
 
-function moveFloatingShardGhost(ghost, boardSizePx, clientX, clientY) {
+function moveFloatingShardGhost(ghost, ghostW, ghostH, clientX, clientY) {
     if (!ghost) return;
-    ghost.style.left = `${Math.round(clientX - boardSizePx / 2)}px`;
-    ghost.style.top = `${Math.round(clientY - boardSizePx / 2)}px`;
+    ghost.style.left = `${Math.round(clientX - ghostW / 2)}px`;
+    ghost.style.top = `${Math.round(clientY - ghostH / 2)}px`;
 }
 
 function removeFloatingShardGhost() {
@@ -445,6 +454,7 @@ function attachDragStartListener(el, sourceType, shard) {
         e.preventDefault();
 
         const boardSizePx = getExactBoardSizePx();
+        const { ghostW, ghostH } = getGhostDimensions(shard, boardSizePx);
         const sourceSlotIndex = sourceType === 'board' ? Number(el.dataset.slotIndex) : null;
 
         if (sourceType === 'board') {
@@ -461,7 +471,8 @@ function attachDragStartListener(el, sourceType, shard) {
             sourceElement: el,
             sourceSlotIndex,
             shard,
-            boardSizePx,
+            ghostW,
+            ghostH,
             ghost
         };
     });
@@ -469,7 +480,7 @@ function attachDragStartListener(el, sourceType, shard) {
 
 function handleGlobalPointerMove(e) {
     if (!dragState || e.pointerId !== dragState.pointerId) return;
-    moveFloatingShardGhost(dragState.ghost, dragState.boardSizePx, e.clientX, e.clientY);
+    moveFloatingShardGhost(dragState.ghost, dragState.ghostW, dragState.ghostH, e.clientX, e.clientY);
 }
 
 function finishDragDrop(clientX, clientY) {
