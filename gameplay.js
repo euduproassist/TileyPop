@@ -173,6 +173,19 @@ function bindGameplayEvents() {
             closeGameplayToMyPhoto();
         });
     }
+
+    const shuffleBtn = document.getElementById('gpArrangeShuffleBtn');
+    if (shuffleBtn) {
+        shuffleBtn.addEventListener('click', () => {
+            if (
+                activeSession.gridSize === 9 &&
+                activeSession.submode === 'arrange' &&
+                activeSession.photoDataUrl
+            ) {
+                populateRearrangedFragmentsIntoBoard(activeSession.photoDataUrl);
+            }
+        });
+    }
 }
 
 export function setGameplayReturnHandler(handler) {
