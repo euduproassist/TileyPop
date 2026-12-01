@@ -1141,14 +1141,6 @@
             box-shadow: 0 10px 24px rgba(16, 76, 168, 0.2);
         }
 
-        .active-gameplay-ui-layer.mode-arrange #gpRevealBtn {
-            display: none;
-        }
-
-        .active-gameplay-ui-layer:not(.mode-arrange) #gpShuffleBtn {
-            display: none;
-        }
-
         /* Bottom Piece Tray Card (Rebuild mode) */
         .gp-tray-card {
             width: 100%;
@@ -1225,7 +1217,7 @@
             will-change: width, transform;
         }
 
-        /* Bottom Action Buttons: Hint, Reveal FREE & Shuffle */
+        /* Bottom Action Buttons: Hint & Reveal FREE */
         .gp-bottom-actions {
             width: 100%;
             max-width: 440px;
@@ -1307,23 +1299,6 @@
             font-size: 0.95rem;
             font-weight: 900;
             letter-spacing: 0.3px;
-        }
-
-        .gp-shuffle-icon {
-            width: 24px;
-            height: 24px;
-            stroke: #ffffff;
-            stroke-width: 2.4;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            fill: none;
-            flex-shrink: 0;
-        }
-
-        .gp-shuffle-label {
-            font-size: 1.12rem;
-            font-weight: 800;
-            letter-spacing: -0.2px;
         }
 
         /* --- Settings Screen UI --- */
@@ -2073,17 +2048,6 @@
                         <span class="gp-reveal-title">Reveal</span>
                         <span class="gp-reveal-free">FREE</span>
                     </span>
-                </button>
-
-                <button type="button" class="gp-action-pill" id="gpShuffleBtn" aria-label="Shuffle">
-                    <svg class="gp-shuffle-icon" viewBox="0 0 24 24" aria-hidden="true">
-                        <polyline points="16 3 21 3 21 8"/>
-                        <line x1="4" y1="20" x2="21" y2="3"/>
-                        <polyline points="21 16 21 21 16 21"/>
-                        <line x1="15" y1="15" x2="21" y2="21"/>
-                        <line x1="4" y1="4" x2="9" y2="9"/>
-                    </svg>
-                    <span class="gp-shuffle-label">Shuffle</span>
                 </button>
             </div>
         </div>
