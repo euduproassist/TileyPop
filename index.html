@@ -192,6 +192,7 @@
             filter: brightness(0.95);
         }
 
+        /* Center Play Pill Button (matches Photo 1 exactly) */
         .play-hitbox {
             position: absolute;
             top: 49.5%;
@@ -232,6 +233,7 @@
             flex-shrink: 0;
         }
 
+        /* Bottom Row: Progress, Store, Settings Cards (matches Photo 1 exactly) */
         .nav-icons-row {
             position: absolute;
             top: 63.5%;
@@ -302,6 +304,7 @@
             pointer-events: auto;
         }
 
+        /* Top Bar: Home & Settings Hardcoded Buttons */
         .gameplay-top-bar {
             width: 100%;
             display: flex;
@@ -333,6 +336,7 @@
             fill: #0d2b6b;
         }
 
+        /* Gameplay Banner Header (Uses gameplay.webp) */
         .gameplay-header-banner {
             margin-top: 6vh;
             margin-bottom: 4.5vh;
@@ -351,6 +355,7 @@
             filter: drop-shadow(0 6px 12px rgba(16, 78, 173, 0.18));
         }
 
+        /* Mode Cards Stack */
         .modes-list {
             width: 100%;
             max-width: 410px;
@@ -418,6 +423,7 @@
             line-height: 1.3;
         }
 
+        /* Hardcoded Blue Circular Play Button */
         .mode-play-btn {
             width: 54px;
             height: 54px;
@@ -446,7 +452,7 @@
             filter: drop-shadow(0 1px 2px rgba(10, 52, 122, 0.35));
         }
 
-        /* --- My Photo Mode Screen UI --- */
+        /* --- My Photo Grid Mode Screen UI --- */
         .my-photo-ui-layer {
             position: absolute;
             inset: 0;
@@ -733,6 +739,7 @@
             fill: none;
         }
 
+        /* Compact Arrange & Rebuild Colorless Pills Row */
         .submode-pills-row {
             width: 100%;
             display: flex;
@@ -795,6 +802,44 @@
             fill: none;
         }
 
+        /* Combined 2x2 Grid with Unarranged Numbers (No dog.webp) */
+        .arrange-num-grid {
+            width: 28px;
+            height: 28px;
+            border: 1.6px solid #8b9bb4;
+            border-radius: 4px;
+            background: #eef2f7;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .arrange-num-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            font-weight: 800;
+            line-height: 1;
+            color: #4a5a75;
+        }
+
+        .arrange-num-cell:nth-child(1) {
+            border-right: 1px solid #9aa8bd;
+            border-bottom: 1px solid #9aa8bd;
+        }
+
+        .arrange-num-cell:nth-child(2) {
+            border-bottom: 1px solid #9aa8bd;
+        }
+
+        .arrange-num-cell:nth-child(3) {
+            border-right: 1px solid #9aa8bd;
+        }
+
+        /* Combined 2x2 Outlined Grid */
         .rebuild-combined-grid {
             width: 28px;
             height: 28px;
@@ -871,7 +916,7 @@
             flex-shrink: 0;
         }
 
-        /* --- Active Gameplay Screen UI (Shattered Glass Rebuild Window) --- */
+        /* --- Active Gameplay Screen UI (9x9 Rebuild & Arrange Layouts) --- */
         .active-gameplay-ui-layer {
             position: absolute;
             inset: 0;
@@ -930,7 +975,7 @@
             flex-shrink: 0;
         }
 
-        /* Milestone Reward Track */
+        /* Milestone Reward Track (Aligned Coin + Number Directly Under Each Bullet) */
         .gp-milestone-strip {
             width: 100%;
             max-width: 440px;
@@ -963,7 +1008,7 @@
         .gp-track-line-active {
             position: absolute;
             left: calc(100% / 12);
-            width: 0%;
+            width: 16%;
             top: 13px;
             height: 5px;
             border-radius: 999px;
@@ -1030,46 +1075,99 @@
             flex-shrink: 0;
         }
 
-        /* Single Open Shattered-Glass Window Frame */
+        /* 9x9 Puzzle Board */
         .gp-board-frame {
-            position: relative;
             width: min(88vw, 372px);
             aspect-ratio: 1 / 1;
-            background: linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(236, 246, 255, 0.92) 100%);
-            border: 3px solid #3c8ef5;
-            border-radius: 18px;
-            box-shadow:
-                0 10px 24px rgba(16, 76, 168, 0.18),
-                inset 0 0 0 1.5px rgba(255, 255, 255, 0.85);
+            background: #ffffff;
+            border: 2.5px solid #59a2f5;
+            border-radius: 6px;
+            box-shadow: 0 8px 20px rgba(16, 76, 168, 0.16);
+            display: grid;
+            grid-template-columns: repeat(9, 1fr);
+            grid-template-rows: repeat(9, 1fr);
             overflow: hidden;
             flex-shrink: 0;
         }
 
-        .gp-board-shard {
-            position: absolute;
-            top: 0;
-            left: 0;
+        .gp-board-cell {
+            position: relative;
+            border-right: 1px solid #8fc2fa;
+            border-bottom: 1px solid #8fc2fa;
+            background: rgba(255, 255, 255, 0.94);
+            overflow: hidden;
+        }
+
+        .gp-board-cell:nth-child(9n) {
+            border-right: none;
+        }
+
+        .gp-board-cell:nth-last-child(-n + 9) {
+            border-bottom: none;
+        }
+
+        .gp-board-tile-piece {
             width: 100%;
             height: 100%;
             background-repeat: no-repeat;
             background-size: 100% 100%;
             background-position: center;
-            pointer-events: auto;
-            filter: drop-shadow(0 1px 1.5px rgba(12, 48, 112, 0.28));
+            display: block;
         }
 
-        /* Bottom Piece Tray Card (Large, High-Visibility Shards) */
+        /* Arrange Mode: Remove rectangular tray space & enlarge 9x9 board cleanly */
+        .active-gameplay-ui-layer.mode-arrange .gp-tray-card {
+            display: none;
+        }
+
+        .active-gameplay-ui-layer.mode-arrange .gp-board-frame {
+            width: min(92vw, 430px, 54dvh);
+            max-height: 54dvh;
+            border-width: 3px;
+            border-radius: 10px;
+            box-shadow: 0 10px 24px rgba(16, 76, 168, 0.2);
+        }
+
+        .gp-arrange-shuffle-btn {
+            display: none;
+            background: transparent;
+            border: none;
+            padding: 2px;
+            margin: 0;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            line-height: 0;
+            transition: transform 0.14s ease;
+        }
+
+        .gp-arrange-shuffle-btn:active {
+            transform: scale(0.88);
+        }
+
+        .active-gameplay-ui-layer.mode-arrange .gp-arrange-shuffle-btn {
+            display: inline-flex;
+        }
+
+        .gp-arrange-shuffle-btn svg {
+            width: 20px;
+            height: 20px;
+            display: block;
+        }
+
+        /* Bottom Piece Tray Card (Rebuild mode) */
         .gp-tray-card {
             width: 100%;
             max-width: 440px;
-            height: 98px;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(235, 245, 255, 0.94) 100%);
+            height: 76px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(235, 245, 255, 0.92) 100%);
             border: 2.5px solid #ffffff;
-            border-radius: 24px;
+            border-radius: 22px;
             box-shadow:
                 0 7px 16px rgba(18, 76, 168, 0.16),
                 0 0 0 1.5px rgba(132, 187, 255, 0.55);
-            padding: 8px 10px 6px;
+            padding: 6px 8px 5px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -1078,7 +1176,7 @@
 
         .gp-tray-main-row {
             width: 100%;
-            height: 70px;
+            height: 52px;
             display: flex;
             align-items: center;
         }
@@ -1090,8 +1188,8 @@
             overflow-y: hidden;
             display: flex;
             align-items: center;
-            gap: 10px;
-            padding: 2px 6px;
+            gap: 6px;
+            padding: 2px;
             scrollbar-width: none;
             -ms-overflow-style: none;
             touch-action: pan-x;
@@ -1102,25 +1200,20 @@
         }
 
         .gp-piece-fragment {
-            height: 64px;
-            width: auto;
-            max-width: 92px;
+            width: 46px;
+            height: 46px;
+            aspect-ratio: 1 / 1;
             flex-shrink: 0;
-            object-fit: contain;
-            display: block;
-            cursor: grab;
-            filter: drop-shadow(0 3px 6px rgba(15, 62, 140, 0.28));
-            transition: transform 0.12s ease;
-        }
-
-        .gp-piece-fragment:active {
-            cursor: grabbing;
-            transform: scale(1.04);
+            border-radius: 6px;
+            border: 1.5px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 6px rgba(15, 62, 140, 0.2);
+            background-repeat: no-repeat;
+            background-color: #dcebff;
         }
 
         .gp-tray-scrollbar-track {
             position: relative;
-            width: 82%;
+            width: 78%;
             height: 6px;
             margin: 0 auto;
             border-radius: 999px;
@@ -1577,10 +1670,11 @@
             </div>
         </div>
 
-        <!-- 3rd Screen: Home / Play Screen Background -->
+        <!-- 3rd Screen: Home / Play Screen Background (Uses loading.webp) & Hardcoded Buttons -->
         <img src="./assets/loading.webp" alt="Home Background" class="game-canvas" id="screenMenuBg">
 
         <div class="menu-ui-layer" id="menuUi">
+            <!-- Top-Left Coins Pill -->
             <div class="currency-bar" aria-label="Currencies">
                 <div class="currency-pill">
                     <img src="./assets/coin.webp" alt="Coins" class="currency-icon">
@@ -1589,6 +1683,7 @@
                 </div>
             </div>
 
+            <!-- Hardcoded Play Button -->
             <button type="button" class="play-hitbox" id="homePlayBtn" aria-label="Play">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M7.5 4.3a1.3 1.3 0 0 1 2-.98l11.2 7.7a1.3 1.3 0 0 1 0 2.16l-11.2 7.7a1.3 1.3 0 0 1-2-.98V4.3Z"/>
@@ -1596,6 +1691,7 @@
                 <span>Play</span>
             </button>
 
+            <!-- Hardcoded Progress, Store & Settings Row -->
             <div class="nav-icons-row">
                 <button type="button" class="nav-hitbox" id="homeProgressBtn" aria-label="Progress">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1629,6 +1725,7 @@
         <img src="./assets/background.webp" alt="Gameplay Background" class="game-canvas" id="screenGameplayBg">
 
         <div class="gameplay-ui-layer" id="gameplayUi">
+            <!-- Top Bar: Home & Settings Icons -->
             <div class="gameplay-top-bar">
                 <button type="button" class="circle-icon-btn" id="gameplayHomeBtn" aria-label="Back to Home">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1643,11 +1740,14 @@
                 </button>
             </div>
 
+            <!-- Gameplay Title Image -->
             <div class="gameplay-header-banner">
                 <img src="./assets/gameplay.webp" alt="Gameplay" class="gameplay-banner-img">
             </div>
 
+            <!-- Game Mode Cards -->
             <div class="modes-list">
+                <!-- Card 1: My Photo -->
                 <div class="mode-card" data-mode="my-photo">
                     <img src="./assets/pappy.webp" alt="My Photo" class="mode-art">
                     <div class="mode-divider"></div>
@@ -1662,6 +1762,7 @@
                     </button>
                 </div>
 
+                <!-- Card 2: Levels -->
                 <div class="mode-card" data-mode="levels">
                     <img src="./assets/journey.webp" alt="Levels" class="mode-art">
                     <div class="mode-divider"></div>
@@ -1676,6 +1777,7 @@
                     </button>
                 </div>
 
+                <!-- Card 3: Daily Challenge -->
                 <div class="mode-card" data-mode="daily-challenge">
                     <img src="./assets/calendar.webp" alt="Daily Challenge" class="mode-art">
                     <div class="mode-divider"></div>
@@ -1692,8 +1794,9 @@
             </div>
         </div>
 
-        <!-- My Photo Mode Screen UI -->
+        <!-- My Photo Grid Mode Screen UI (Uses background.webp) -->
         <div class="my-photo-ui-layer" id="myPhotoUi">
+            <!-- Top Bar: Top-Left Coins Pill & Top-Right Home Button -->
             <div class="my-photo-top-bar">
                 <div class="currency-bar currency-bar--inline" aria-label="Currencies">
                     <div class="currency-pill">
@@ -1710,6 +1813,7 @@
                 </button>
             </div>
 
+            <!-- Center Panel: Select Grid Mode, Upload a Photo, Arrange & Rebuild, Continue -->
             <div class="my-photo-panel">
                 <div class="grid-mode-heading-wrap">
                     <span class="grid-mode-heading-line"></span>
@@ -1794,17 +1898,10 @@
                     <div class="upload-card-divider"></div>
                     <div class="upload-card-label" id="uploadPhotoLabel">Upload a Photo</div>
                     <button type="button" class="upload-tray-btn" id="uploadActionBtn" aria-label="Upload Photo">
-                        <svg id="uploadIconUpload" viewBox="0 0 24 24">
+                        <svg id="uploadActionIcon" viewBox="0 0 24 24">
                             <path d="M12 15V4"/>
                             <polyline points="7 9 12 4 17 9"/>
                             <path d="M5 17v2a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2"/>
-                        </svg>
-                        <svg id="uploadIconDelete" viewBox="0 0 24 24" style="display: none;">
-                            <polyline points="3 6 5 6 21 6"/>
-                            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
-                            <path d="M10 11v6"/>
-                            <path d="M14 11v6"/>
-                            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
                         </svg>
                     </button>
                 </div>
@@ -1812,6 +1909,21 @@
                 <div class="panel-divider-line"></div>
 
                 <div class="submode-pills-row">
+                    <button type="button" class="submode-pill-btn active" id="arrangeModeBtn" data-submode="arrange">
+                        <span class="arrange-num-grid" aria-hidden="true">
+                            <span class="arrange-num-cell">3</span>
+                            <span class="arrange-num-cell">2</span>
+                            <span class="arrange-num-cell">4</span>
+                            <span class="arrange-num-cell">1</span>
+                        </span>
+                        <span class="submode-pill-label">Arrange</span>
+                        <span class="submode-check-badge" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <polyline points="5 13 10 18 19 6"/>
+                            </svg>
+                        </span>
+                    </button>
+
                     <button type="button" class="submode-pill-btn" id="rebuildModeBtn" data-submode="rebuild">
                         <span class="rebuild-combined-grid" aria-hidden="true">
                             <span class="rebuild-combined-cell"></span>
@@ -1839,8 +1951,9 @@
             </div>
         </div>
 
-        <!-- Active Gameplay Screen UI (Shattered Glass Rebuild Window) -->
+        <!-- Active Gameplay Screen UI (Uses background.webp) -->
         <div class="active-gameplay-ui-layer" id="activeGameplayUi">
+            <!-- Top Bar: Top-Left Coins Pill & Top-Right Wallet + Divider + Home Button -->
             <div class="my-photo-top-bar">
                 <div class="currency-bar currency-bar--inline" aria-label="Currencies">
                     <div class="currency-pill">
@@ -1925,7 +2038,27 @@
                 </div>
             </div>
 
-            <div class="gp-board-frame" id="gpBoardFrame" aria-label="Shattered Glass Puzzle Frame"></div>
+            <div class="gp-board-frame" id="gpBoardFrame" aria-label="9x9 Puzzle Board">
+                <div class="gp-board-cell" data-cell="0"></div><div class="gp-board-cell" data-cell="1"></div><div class="gp-board-cell" data-cell="2"></div><div class="gp-board-cell" data-cell="3"></div><div class="gp-board-cell" data-cell="4"></div><div class="gp-board-cell" data-cell="5"></div><div class="gp-board-cell" data-cell="6"></div><div class="gp-board-cell" data-cell="7"></div><div class="gp-board-cell" data-cell="8"></div>
+                <div class="gp-board-cell" data-cell="9"></div><div class="gp-board-cell" data-cell="10"></div><div class="gp-board-cell" data-cell="11"></div><div class="gp-board-cell" data-cell="12"></div><div class="gp-board-cell" data-cell="13"></div><div class="gp-board-cell" data-cell="14"></div><div class="gp-board-cell" data-cell="15"></div><div class="gp-board-cell" data-cell="16"></div><div class="gp-board-cell" data-cell="17"></div>
+                <div class="gp-board-cell" data-cell="18"></div><div class="gp-board-cell" data-cell="19"></div><div class="gp-board-cell" data-cell="20"></div><div class="gp-board-cell" data-cell="21"></div><div class="gp-board-cell" data-cell="22"></div><div class="gp-board-cell" data-cell="23"></div><div class="gp-board-cell" data-cell="24"></div><div class="gp-board-cell" data-cell="25"></div><div class="gp-board-cell" data-cell="26"></div>
+                <div class="gp-board-cell" data-cell="27"></div><div class="gp-board-cell" data-cell="28"></div><div class="gp-board-cell" data-cell="29"></div><div class="gp-board-cell" data-cell="30"></div><div class="gp-board-cell" data-cell="31"></div><div class="gp-board-cell" data-cell="32"></div><div class="gp-board-cell" data-cell="33"></div><div class="gp-board-cell" data-cell="34"></div><div class="gp-board-cell" data-cell="35"></div>
+                <div class="gp-board-cell" data-cell="36"></div><div class="gp-board-cell" data-cell="37"></div><div class="gp-board-cell" data-cell="38"></div><div class="gp-board-cell" data-cell="39"></div><div class="gp-board-cell" data-cell="40"></div><div class="gp-board-cell" data-cell="41"></div><div class="gp-board-cell" data-cell="42"></div><div class="gp-board-cell" data-cell="43"></div><div class="gp-board-cell" data-cell="44"></div>
+                <div class="gp-board-cell" data-cell="45"></div><div class="gp-board-cell" data-cell="46"></div><div class="gp-board-cell" data-cell="47"></div><div class="gp-board-cell" data-cell="48"></div><div class="gp-board-cell" data-cell="49"></div><div class="gp-board-cell" data-cell="50"></div><div class="gp-board-cell" data-cell="51"></div><div class="gp-board-cell" data-cell="52"></div><div class="gp-board-cell" data-cell="53"></div>
+                <div class="gp-board-cell" data-cell="54"></div><div class="gp-board-cell" data-cell="55"></div><div class="gp-board-cell" data-cell="56"></div><div class="gp-board-cell" data-cell="57"></div><div class="gp-board-cell" data-cell="58"></div><div class="gp-board-cell" data-cell="59"></div><div class="gp-board-cell" data-cell="60"></div><div class="gp-board-cell" data-cell="61"></div><div class="gp-board-cell" data-cell="62"></div>
+                <div class="gp-board-cell" data-cell="63"></div><div class="gp-board-cell" data-cell="64"></div><div class="gp-board-cell" data-cell="65"></div><div class="gp-board-cell" data-cell="66"></div><div class="gp-board-cell" data-cell="67"></div><div class="gp-board-cell" data-cell="68"></div><div class="gp-board-cell" data-cell="69"></div><div class="gp-board-cell" data-cell="70"></div><div class="gp-board-cell" data-cell="71"></div>
+                <div class="gp-board-cell" data-cell="72"></div><div class="gp-board-cell" data-cell="73"></div><div class="gp-board-cell" data-cell="74"></div><div class="gp-board-cell" data-cell="75"></div><div class="gp-board-cell" data-cell="76"></div><div class="gp-board-cell" data-cell="77"></div><div class="gp-board-cell" data-cell="78"></div><div class="gp-board-cell" data-cell="79"></div><div class="gp-board-cell" data-cell="80"></div>
+            </div>
+
+            <button type="button" class="gp-arrange-shuffle-btn" id="gpArrangeShuffleBtn" aria-label="Shuffle Board">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3.5 7.5h2.2c2.5 0 4.1 1.4 5.6 3.7l1.2 1.8c1.5 2.2 3.1 3.5 5.6 3.5h2.4" fill="none" stroke="#1b74ea" stroke-width="2.5" stroke-linecap="round"/>
+                    <polyline points="17.8 13.4 20.8 16.5 17.8 19.6" fill="none" stroke="#1b74ea" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M3.5 16.5h2.2c1.4 0 2.6-.6 3.6-1.6" fill="none" stroke="#1b74ea" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M14.7 9.1c1-1 2.2-1.6 3.6-1.6h2.2" fill="none" stroke="#1b74ea" stroke-width="2.5" stroke-linecap="round"/>
+                    <polyline points="17.8 4.4 20.8 7.5 17.8 10.6" fill="none" stroke="#1b74ea" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
 
             <div class="gp-tray-card" id="gpTrayCard">
                 <div class="gp-tray-main-row">
@@ -1958,8 +2091,9 @@
             </div>
         </div>
 
-        <!-- Settings Screen UI -->
+        <!-- Settings Screen UI (Uses background.webp) -->
         <div class="settings-ui-layer" id="settingsUi">
+            <!-- Top Row: Close (X) Button -->
             <div class="settings-top-row">
                 <button type="button" class="settings-close-btn" id="settingsCloseBtn" aria-label="Close Settings">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1969,6 +2103,7 @@
                 </button>
             </div>
 
+            <!-- Center Group: Heading, Music & Sound Orbs, Language & Help Cards -->
             <div class="settings-center-group">
                 <div class="settings-heading">SETTINGS</div>
 
@@ -1995,6 +2130,7 @@
                 </div>
 
                 <div class="settings-cards-stack">
+                    <!-- Language Card -->
                     <div class="settings-row-card" id="settingsLanguageCard" data-option="language">
                         <svg class="settings-card-icon" viewBox="0 0 24 24" aria-hidden="true">
                             <circle cx="12" cy="12" r="9.2" fill="none" stroke="#1549b8" stroke-width="2.1"/>
@@ -2012,6 +2148,7 @@
                         </svg>
                     </div>
 
+                    <!-- Help Card -->
                     <div class="settings-row-card" id="settingsHelpCard" data-option="help">
                         <svg class="settings-card-icon" viewBox="0 0 24 24" aria-hidden="true">
                             <circle cx="12" cy="12" r="9.5"/>
@@ -2029,6 +2166,7 @@
                 </div>
             </div>
 
+            <!-- Footer Links & Version -->
             <div class="settings-footer">
                 <div class="settings-footer-links">
                     <button type="button" class="settings-footer-btn" data-footer="delete-account">Delete Account</button>
@@ -2040,6 +2178,48 @@
         </div>
     </div>
 
+    <script>
+        (function () {
+            const scrollEl = document.getElementById('gpTrayPiecesContainer');
+            const trackEl = scrollEl ? scrollEl.closest('.gp-tray-card')?.querySelector('.gp-tray-scrollbar-track') : null;
+            const thumbEl = document.getElementById('gpTrayScrollThumb');
+
+            if (!scrollEl || !trackEl || !thumbEl) return;
+
+            function syncTrayScrollbar() {
+                const clientW = scrollEl.clientWidth;
+                const scrollW = scrollEl.scrollWidth;
+                const trackW = trackEl.clientWidth;
+
+                if (trackW <= 0 || scrollW <= clientW) {
+                    thumbEl.style.width = '100%';
+                    thumbEl.style.transform = 'translateX(0px)';
+                    return;
+                }
+
+                const visibleRatio = clientW / scrollW;
+                const minThumbW = Math.min(24, trackW);
+                const thumbW = Math.max(minThumbW, Math.round(trackW * visibleRatio));
+                const maxScroll = scrollW - clientW;
+                const maxThumbTravel = Math.max(0, trackW - thumbW);
+                const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollEl.scrollLeft / maxScroll)) : 0;
+                const offsetX = progress * maxThumbTravel;
+
+                thumbEl.style.width = thumbW + 'px';
+                thumbEl.style.transform = 'translateX(' + offsetX + 'px)';
+            }
+
+            scrollEl.addEventListener('scroll', syncTrayScrollbar, { passive: true });
+            window.addEventListener('resize', syncTrayScrollbar, { passive: true });
+
+            if (typeof MutationObserver !== 'undefined') {
+                const observer = new MutationObserver(syncTrayScrollbar);
+                observer.observe(scrollEl, { childList: true, subtree: true, attributes: true });
+            }
+
+            requestAnimationFrame(syncTrayScrollbar);
+        })();
+    </script>
     <script type="module" src="./game-menu.js"></script>
 </body>
 </html>
