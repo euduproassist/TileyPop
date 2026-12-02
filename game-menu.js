@@ -40,7 +40,6 @@ function savePlayerState() {
 
 let { coins, musicEnabled, soundEnabled, language } = loadPlayerState();
 let selectedGridSize = null;
-let selectedPhotoSubmode = null;
 let uploadedPhotoDataUrl = null;
 let previousScreenBeforeSettings = 'menu';
 
@@ -135,7 +134,6 @@ function syncMyPhotoSelectionUi() {
     document.querySelectorAll('.grid-option-card').forEach((card) => {
         card.classList.toggle('active', selectedGridSize !== null && Number(card.dataset.grid) === selectedGridSize);
     });
-    document.getElementById('rebuildModeBtn').classList.toggle('active', selectedPhotoSubmode === 'rebuild');
 }
 
 function transitionGameplayToMyPhoto() {
@@ -158,11 +156,6 @@ function transitionMyPhotoToGameplay() {
     myPhotoUi.classList.remove('active');
     gameplayBg.classList.add('active');
     gameplayUi.classList.add('active');
-}
-
-function selectPhotoSubmode(submode) {
-    selectedPhotoSubmode = submode;
-    syncMyPhotoSelectionUi();
 }
 
 function syncUploadActionState(hasPhoto) {
@@ -231,27 +224,24 @@ function handleMyPhotoFileSelected(event) {
     reader.readAsDataURL(file);
 }
 
-function hasAllThreeMyPhotoSelections() {
+function hasAllMyPhotoSelections() {
     return (
         selectedGridSize !== null &&
-        Boolean(uploadedPhotoDataUrl) &&
-        selectedPhotoSubmode !== null
+        Boolean(uploadedPhotoDataUrl)
     );
 }
 
 function handleMyPhotoContinue() {
-    if (!hasAllThreeMyPhotoSelections()) {
+    if (!hasAllMyPhotoSelections()) {
         return;
     }
 
     if (
         selectedGridSize === 9 &&
-        uploadedPhotoDataUrl &&
-        selectedPhotoSubmode === 'rebuild'
+        uploadedPhotoDataUrl
     ) {
         syncAndOpenGameplay({
             gridSize: selectedGridSize,
-            submode: selectedPhotoSubmode,
             photoDataUrl: uploadedPhotoDataUrl,
             coins
         });
@@ -406,7 +396,6 @@ function bindMenuEvents() {
     document.getElementById('uploadPhotoCard').addEventListener('click', triggerMyPhotoUpload);
     document.getElementById('uploadActionBtn').addEventListener('click', handleUploadActionBtnClick);
 
-    document.getElementById('rebuildModeBtn').addEventListener('click', () => selectPhotoSubmode('rebuild'));
     document.getElementById('myPhotoContinueBtn').addEventListener('click', handleMyPhotoContinue);
 
     document.getElementById('settingsCloseBtn').addEventListener('click', closeSettingsScreen);
