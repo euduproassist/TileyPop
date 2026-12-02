@@ -675,7 +675,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
             cursor: pointer;
             transition: transform 0.14s ease;
         }
@@ -737,104 +737,6 @@
             stroke-linecap: round;
             stroke-linejoin: round;
             fill: none;
-        }
-
-        /* Compact Rebuild Colorless Pill Row */
-        .submode-pills-row {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 14px;
-            margin-bottom: 24px;
-        }
-
-        .submode-pill-btn {
-            flex: 0 1 auto;
-            width: auto;
-            height: 42px;
-            border-radius: 999px;
-            border: 2px solid #ffffff;
-            background: linear-gradient(180deg, #ffffff 0%, #f5f7fa 100%);
-            box-shadow:
-                0 5px 12px rgba(18, 76, 168, 0.12),
-                0 0 0 1.5px rgba(182, 198, 222, 0.55);
-            padding: 4px 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            position: relative;
-            cursor: pointer;
-            transition: transform 0.12s ease, box-shadow 0.16s ease;
-        }
-
-        .submode-pill-btn:active {
-            transform: scale(0.95);
-        }
-
-        .submode-check-badge {
-            position: absolute;
-            top: -5px;
-            right: -3px;
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            background: #7be86b;
-            border: 1.5px solid #ffffff;
-            box-shadow: 0 2px 5px rgba(24, 120, 18, 0.25);
-            display: none;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .submode-pill-btn.active .submode-check-badge {
-            display: flex;
-        }
-
-        .submode-check-badge svg {
-            width: 10px;
-            height: 10px;
-            stroke: #ffffff;
-            stroke-width: 3.2;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            fill: none;
-        }
-
-        /* Combined 2x2 Outlined Grid */
-        .rebuild-combined-grid {
-            width: 28px;
-            height: 28px;
-            border: 1.6px solid #9aa8bd;
-            border-radius: 4px;
-            background: #f4f6f9;
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            grid-template-rows: repeat(2, 1fr);
-            overflow: hidden;
-            flex-shrink: 0;
-        }
-
-        .rebuild-combined-cell:nth-child(1) {
-            border-right: 1px solid #9aa8bd;
-            border-bottom: 1px solid #9aa8bd;
-        }
-
-        .rebuild-combined-cell:nth-child(2) {
-            border-bottom: 1px solid #9aa8bd;
-        }
-
-        .rebuild-combined-cell:nth-child(3) {
-            border-right: 1px solid #9aa8bd;
-        }
-
-        .submode-pill-label {
-            color: #0d2b6b;
-            font-size: 0.9rem;
-            font-weight: 800;
-            letter-spacing: -0.2px;
-            line-height: 1;
         }
 
         .continue-cta-wrap {
@@ -1735,7 +1637,7 @@
                 </button>
             </div>
 
-            <!-- Center Panel: Select Grid Mode, Upload a Photo, Rebuild, Continue -->
+            <!-- Center Panel: Select Grid Mode, Upload a Photo, Continue -->
             <div class="my-photo-panel">
                 <div class="grid-mode-heading-wrap">
                     <span class="grid-mode-heading-line"></span>
@@ -1829,23 +1731,6 @@
                 </div>
 
                 <div class="panel-divider-line"></div>
-
-                <div class="submode-pills-row">
-                    <button type="button" class="submode-pill-btn" id="rebuildModeBtn" data-submode="rebuild">
-                        <span class="rebuild-combined-grid" aria-hidden="true">
-                            <span class="rebuild-combined-cell"></span>
-                            <span class="rebuild-combined-cell"></span>
-                            <span class="rebuild-combined-cell"></span>
-                            <span class="rebuild-combined-cell"></span>
-                        </span>
-                        <span class="submode-pill-label">Rebuild</span>
-                        <span class="submode-check-badge" aria-hidden="true">
-                            <svg viewBox="0 0 24 24">
-                                <polyline points="5 13 10 18 19 6"/>
-                            </svg>
-                        </span>
-                    </button>
-                </div>
 
                 <div class="continue-cta-wrap">
                     <button type="button" class="continue-btn" id="myPhotoContinueBtn" aria-label="Continue">
