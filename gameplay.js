@@ -2,7 +2,6 @@ const GRID_SIZE = 9;
 
 let activeSession = {
     gridSize: 9,
-    submode: 'rebuild',
     photoDataUrl: null,
     coins: 250
 };
@@ -94,7 +93,6 @@ export function setGameplayReturnHandler(handler) {
 export function syncAndOpenGameplay(sessionData) {
     activeSession = {
         gridSize: sessionData.gridSize,
-        submode: sessionData.submode,
         photoDataUrl: sessionData.photoDataUrl,
         coins: typeof sessionData.coins === 'number' ? sessionData.coins : activeSession.coins
     };
@@ -108,7 +106,7 @@ export function syncAndOpenGameplay(sessionData) {
     bindGameplayEvents();
     updateGameplayCoinDisplay();
 
-    if (activeSession.gridSize === 9 && activeSession.submode === 'rebuild' && activeSession.photoDataUrl) {
+    if (activeSession.gridSize === 9 && activeSession.photoDataUrl) {
         clearBoardFragments();
         populateSquareFragmentsIntoTray(activeSession.photoDataUrl);
     }
