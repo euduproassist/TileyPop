@@ -1,4 +1,4 @@
-import { syncAndOpenGameplay, setGameplayReturnHandler, setGameplayCoinsHandler } from './gameplay.js';
+import { syncAndOpenGameplay, setGameplayReturnHandler } from './gameplay.js';
 
 const STORAGE_KEY = 'tileypop_player_state_v1';
 
@@ -135,6 +135,7 @@ function syncMyPhotoSelectionUi() {
     document.querySelectorAll('.grid-option-card').forEach((card) => {
         card.classList.toggle('active', selectedGridSize !== null && Number(card.dataset.grid) === selectedGridSize);
     });
+    document.getElementById('arrangeModeBtn').classList.toggle('active', selectedPhotoSubmode === 'arrange');
     document.getElementById('rebuildModeBtn').classList.toggle('active', selectedPhotoSubmode === 'rebuild');
 }
 
@@ -235,7 +236,7 @@ function hasAllThreeMyPhotoSelections() {
     return (
         selectedGridSize !== null &&
         Boolean(uploadedPhotoDataUrl) &&
-        selectedPhotoSubmode === 'rebuild'
+        selectedPhotoSubmode !== null
     );
 }
 
@@ -244,12 +245,19 @@ function handleMyPhotoContinue() {
         return;
     }
 
-    syncAndOpenGameplay({
-        gridSize: selectedGridSize,
-        submode: 'rebuild',
-        photoDataUrl: uploadedPhotoDataUrl,
-        coins
-    });
+    // Open gameplay screen for 9x9 + uploaded photo on either rebuild or arrange
+    if (
+        selectedGridSize === 9 &&
+        uploadedPhotoDataUrl &&
+        (selectedPhotoSubmode === 'rebuild' || selectedPhotoSubmode === 'arrange')
+    ) {
+        syncAndOpenGameplay({
+            gridSize: selectedGridSize,
+            submode: selectedPhotoSubmode,
+            photoDataUrl: uploadedPhotoDataUrl,
+            coins
+        });
+    }
 }
 
 function openSettingsScreen(sourceScreen) {
@@ -361,15 +369,8 @@ function selectGameMode(mode) {
 }
 
 function bindMenuEvents() {
-    setGameplayCoinsHandler((updatedCoins) => {
-        coins = updatedCoins;
-        updateCurrencyDisplay();
-        savePlayerState();
-    });
-
     setGameplayReturnHandler(() => {
         updateCurrencyDisplay();
-        savePlayerState();
     });
 
     document.getElementById('homeCoinPlusBtn').addEventListener('click', () => handleCurrencyPlus('coins'));
@@ -407,6 +408,7 @@ function bindMenuEvents() {
     document.getElementById('uploadPhotoCard').addEventListener('click', triggerMyPhotoUpload);
     document.getElementById('uploadActionBtn').addEventListener('click', handleUploadActionBtnClick);
 
+    document.getElementById('arrangeModeBtn').addEventListener('click', () => selectPhotoSubmode('arrange'));
     document.getElementById('rebuildModeBtn').addEventListener('click', () => selectPhotoSubmode('rebuild'));
     document.getElementById('myPhotoContinueBtn').addEventListener('click', handleMyPhotoContinue);
 
