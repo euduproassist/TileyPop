@@ -135,7 +135,6 @@ function syncMyPhotoSelectionUi() {
     document.querySelectorAll('.grid-option-card').forEach((card) => {
         card.classList.toggle('active', selectedGridSize !== null && Number(card.dataset.grid) === selectedGridSize);
     });
-    document.getElementById('arrangeModeBtn').classList.toggle('active', selectedPhotoSubmode === 'arrange');
     document.getElementById('rebuildModeBtn').classList.toggle('active', selectedPhotoSubmode === 'rebuild');
 }
 
@@ -245,11 +244,10 @@ function handleMyPhotoContinue() {
         return;
     }
 
-    // Open gameplay screen for 9x9 + uploaded photo on either rebuild or arrange
     if (
         selectedGridSize === 9 &&
         uploadedPhotoDataUrl &&
-        (selectedPhotoSubmode === 'rebuild' || selectedPhotoSubmode === 'arrange')
+        selectedPhotoSubmode === 'rebuild'
     ) {
         syncAndOpenGameplay({
             gridSize: selectedGridSize,
@@ -408,7 +406,6 @@ function bindMenuEvents() {
     document.getElementById('uploadPhotoCard').addEventListener('click', triggerMyPhotoUpload);
     document.getElementById('uploadActionBtn').addEventListener('click', handleUploadActionBtnClick);
 
-    document.getElementById('arrangeModeBtn').addEventListener('click', () => selectPhotoSubmode('arrange'));
     document.getElementById('rebuildModeBtn').addEventListener('click', () => selectPhotoSubmode('rebuild'));
     document.getElementById('myPhotoContinueBtn').addEventListener('click', handleMyPhotoContinue);
 
