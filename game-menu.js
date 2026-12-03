@@ -236,16 +236,12 @@ function handleMyPhotoContinue() {
         return;
     }
 
-    if (
-        selectedGridSize === 9 &&
-        uploadedPhotoDataUrl
-    ) {
-        syncAndOpenGameplay({
-            gridSize: selectedGridSize,
-            photoDataUrl: uploadedPhotoDataUrl,
-            coins
-        });
-    }
+    syncAndOpenGameplay({
+        gridSize: selectedGridSize,
+        photoDataUrl: uploadedPhotoDataUrl,
+        shardCount: 80,
+        coins
+    });
 }
 
 function openSettingsScreen(sourceScreen) {
