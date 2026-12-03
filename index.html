@@ -192,7 +192,7 @@
             filter: brightness(0.95);
         }
 
-        /* Center Play Pill Button (matches Photo 1 exactly) */
+        /* Center Play Pill Button */
         .play-hitbox {
             position: absolute;
             top: 49.5%;
@@ -233,7 +233,7 @@
             flex-shrink: 0;
         }
 
-        /* Bottom Row: Progress, Store, Settings Cards (matches Photo 1 exactly) */
+        /* Bottom Row: Progress, Store, Settings Cards */
         .nav-icons-row {
             position: absolute;
             top: 63.5%;
@@ -304,7 +304,6 @@
             pointer-events: auto;
         }
 
-        /* Top Bar: Home & Settings Hardcoded Buttons */
         .gameplay-top-bar {
             width: 100%;
             display: flex;
@@ -336,7 +335,6 @@
             fill: #0d2b6b;
         }
 
-        /* Gameplay Banner Header (Uses gameplay.webp) */
         .gameplay-header-banner {
             margin-top: 6vh;
             margin-bottom: 4.5vh;
@@ -355,7 +353,6 @@
             filter: drop-shadow(0 6px 12px rgba(16, 78, 173, 0.18));
         }
 
-        /* Mode Cards Stack */
         .modes-list {
             width: 100%;
             max-width: 410px;
@@ -423,7 +420,6 @@
             line-height: 1.3;
         }
 
-        /* Hardcoded Blue Circular Play Button */
         .mode-play-btn {
             width: 54px;
             height: 54px;
@@ -484,13 +480,6 @@
         .my-photo-panel {
             width: 100%;
             max-width: 410px;
-            background: transparent;
-            border: none;
-            border-radius: 0;
-            padding: 0;
-            box-shadow: none;
-            backdrop-filter: none;
-            -webkit-backdrop-filter: none;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -781,7 +770,7 @@
             flex-shrink: 0;
         }
 
-        /* --- Active Gameplay Screen UI (9x9 Rebuild Layout) --- */
+        /* --- Active Gameplay Screen UI (80-Piece Multi-Shape Tessellation) --- */
         .active-gameplay-ui-layer {
             position: absolute;
             inset: 0;
@@ -840,7 +829,7 @@
             flex-shrink: 0;
         }
 
-        /* Milestone Reward Track (Aligned Coin + Number Directly Under Each Bullet) */
+        /* Milestone Reward Track */
         .gp-milestone-strip {
             width: 100%;
             max-width: 440px;
@@ -873,12 +862,13 @@
         .gp-track-line-active {
             position: absolute;
             left: calc(100% / 12);
-            width: 16%;
+            width: 0%;
             top: 13px;
             height: 5px;
             border-radius: 999px;
             background: linear-gradient(90deg, #52d83a 0%, #37b824 100%);
             z-index: 1;
+            transition: width 0.25s ease;
         }
 
         .gp-milestone-col {
@@ -940,51 +930,51 @@
             flex-shrink: 0;
         }
 
-        /* 9x9 Puzzle Board */
+        /* 80-Piece Multi-Shape Puzzle Board */
         .gp-board-frame {
+            position: relative;
             width: min(88vw, 372px);
             aspect-ratio: 1 / 1;
-            background: #ffffff;
+            background: rgba(255, 255, 255, 0.94);
             border: 2.5px solid #59a2f5;
             border-radius: 6px;
             box-shadow: 0 8px 20px rgba(16, 76, 168, 0.16);
-            display: grid;
-            grid-template-columns: repeat(9, 1fr);
-            grid-template-rows: repeat(9, 1fr);
             overflow: hidden;
             flex-shrink: 0;
         }
 
-        .gp-board-cell {
-            position: relative;
-            border-right: 1px solid #8fc2fa;
-            border-bottom: 1px solid #8fc2fa;
-            background: rgba(255, 255, 255, 0.94);
-            overflow: hidden;
-        }
-
-        .gp-board-cell:nth-child(9n) {
-            border-right: none;
-        }
-
-        .gp-board-cell:nth-last-child(-n + 9) {
-            border-bottom: none;
-        }
-
-        .gp-board-tile-piece {
+        .gp-board-svg {
+            position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
-            background-repeat: no-repeat;
-            background-size: 100% 100%;
-            background-position: center;
             display: block;
         }
 
-        /* Bottom Piece Tray Card (Rebuild mode) */
+        .gp-slot-poly {
+            fill: rgba(235, 245, 255, 0.85);
+            stroke: #79b6fa;
+            stroke-width: 3.2;
+            stroke-linejoin: miter;
+            transition: fill 0.15s ease, stroke 0.15s ease;
+        }
+
+        .gp-slot-poly.is-hovered {
+            fill: rgba(125, 190, 255, 0.45);
+            stroke: #1b74ea;
+            stroke-width: 5;
+        }
+
+        .gp-slot-poly.is-filled {
+            stroke: rgba(255, 255, 255, 0.35);
+            stroke-width: 1.2;
+        }
+
+        /* Bottom Piece Tray Card */
         .gp-tray-card {
             width: 100%;
             max-width: 440px;
-            height: 76px;
+            height: 82px;
             background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(235, 245, 255, 0.92) 100%);
             border: 2.5px solid #ffffff;
             border-radius: 22px;
@@ -1000,7 +990,7 @@
 
         .gp-tray-main-row {
             width: 100%;
-            height: 52px;
+            height: 58px;
             display: flex;
             align-items: center;
         }
@@ -1012,8 +1002,8 @@
             overflow-y: hidden;
             display: flex;
             align-items: center;
-            gap: 6px;
-            padding: 2px;
+            gap: 8px;
+            padding: 2px 4px;
             scrollbar-width: none;
             -ms-overflow-style: none;
             touch-action: pan-x;
@@ -1024,15 +1014,51 @@
         }
 
         .gp-piece-fragment {
-            width: 46px;
-            height: 46px;
-            aspect-ratio: 1 / 1;
+            width: 50px;
+            height: 50px;
             flex-shrink: 0;
-            border-radius: 6px;
-            border: 1.5px solid rgba(255, 255, 255, 0.95);
-            box-shadow: 0 2px 6px rgba(15, 62, 140, 0.2);
-            background-repeat: no-repeat;
-            background-color: #dcebff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            cursor: grab;
+            touch-action: none;
+            transition: transform 0.12s ease, opacity 0.15s ease;
+        }
+
+        .gp-piece-fragment:active {
+            cursor: grabbing;
+        }
+
+        .gp-piece-fragment.is-dragging {
+            opacity: 0.25;
+            transform: scale(0.92);
+        }
+
+        .gp-piece-fragment img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            pointer-events: none;
+            display: block;
+            filter: drop-shadow(0 2px 4px rgba(15, 62, 140, 0.28));
+        }
+
+        /* Floating Dragged Shard */
+        .gp-drag-ghost {
+            position: fixed;
+            z-index: 9999;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            filter: drop-shadow(0 10px 18px rgba(12, 54, 128, 0.38));
+            will-change: left, top;
+        }
+
+        .gp-drag-ghost img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
         }
 
         .gp-tray-scrollbar-track {
@@ -1083,7 +1109,11 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            cursor: default;
+            cursor: pointer;
+        }
+
+        .gp-action-pill:active {
+            transform: scale(0.96);
         }
 
         .gp-hint-bulb {
@@ -1494,7 +1524,7 @@
             </div>
         </div>
 
-        <!-- 3rd Screen: Home / Play Screen Background (Uses loading.webp) & Hardcoded Buttons -->
+        <!-- 3rd Screen: Home / Play Screen Background & Hardcoded Buttons -->
         <img src="./assets/loading.webp" alt="Home Background" class="game-canvas" id="screenMenuBg">
 
         <div class="menu-ui-layer" id="menuUi">
@@ -1618,9 +1648,8 @@
             </div>
         </div>
 
-        <!-- My Photo Grid Mode Screen UI (Uses background.webp) -->
+        <!-- My Photo Grid Mode Screen UI -->
         <div class="my-photo-ui-layer" id="myPhotoUi">
-            <!-- Top Bar: Top-Left Coins Pill & Top-Right Home Button -->
             <div class="my-photo-top-bar">
                 <div class="currency-bar currency-bar--inline" aria-label="Currencies">
                     <div class="currency-pill">
@@ -1637,7 +1666,6 @@
                 </button>
             </div>
 
-            <!-- Center Panel: Select Grid Mode, Upload a Photo, Continue -->
             <div class="my-photo-panel">
                 <div class="grid-mode-heading-wrap">
                     <span class="grid-mode-heading-line"></span>
@@ -1743,7 +1771,7 @@
             </div>
         </div>
 
-        <!-- Active Gameplay Screen UI (Uses background.webp) -->
+        <!-- Active Gameplay Screen UI (80-Piece Multi-Shape Puzzle) -->
         <div class="active-gameplay-ui-layer" id="activeGameplayUi">
             <!-- Top Bar: Top-Left Coins Pill & Top-Right Wallet + Divider + Home Button -->
             <div class="my-photo-top-bar">
@@ -1774,7 +1802,7 @@
             <div class="gp-milestone-strip">
                 <div class="gp-track-box">
                     <div class="gp-track-line-bg"></div>
-                    <div class="gp-track-line-active"></div>
+                    <div class="gp-track-line-active" id="gpTrackLineActive"></div>
 
                     <div class="gp-milestone-col">
                         <span class="gp-node completed">
@@ -1789,7 +1817,7 @@
                     </div>
 
                     <div class="gp-milestone-col">
-                        <span class="gp-node"></span>
+                        <span class="gp-node" data-milestone="1"></span>
                         <span class="gp-milestone-label">
                             <img src="./assets/coin.webp" alt="">
                             <span>20</span>
@@ -1797,7 +1825,7 @@
                     </div>
 
                     <div class="gp-milestone-col">
-                        <span class="gp-node"></span>
+                        <span class="gp-node" data-milestone="2"></span>
                         <span class="gp-milestone-label">
                             <img src="./assets/coin.webp" alt="">
                             <span>30</span>
@@ -1805,7 +1833,7 @@
                     </div>
 
                     <div class="gp-milestone-col">
-                        <span class="gp-node"></span>
+                        <span class="gp-node" data-milestone="3"></span>
                         <span class="gp-milestone-label">
                             <img src="./assets/coin.webp" alt="">
                             <span>50</span>
@@ -1813,7 +1841,7 @@
                     </div>
 
                     <div class="gp-milestone-col">
-                        <span class="gp-node"></span>
+                        <span class="gp-node" data-milestone="4"></span>
                         <span class="gp-milestone-label">
                             <img src="./assets/coin.webp" alt="">
                             <span>75</span>
@@ -1821,7 +1849,7 @@
                     </div>
 
                     <div class="gp-milestone-col">
-                        <span class="gp-node"></span>
+                        <span class="gp-node" data-milestone="5"></span>
                         <span class="gp-milestone-label">
                             <img src="./assets/coin.webp" alt="">
                             <span>150</span>
@@ -1830,16 +1858,13 @@
                 </div>
             </div>
 
-            <div class="gp-board-frame" id="gpBoardFrame" aria-label="9x9 Puzzle Board">
-                <div class="gp-board-cell" data-cell="0"></div><div class="gp-board-cell" data-cell="1"></div><div class="gp-board-cell" data-cell="2"></div><div class="gp-board-cell" data-cell="3"></div><div class="gp-board-cell" data-cell="4"></div><div class="gp-board-cell" data-cell="5"></div><div class="gp-board-cell" data-cell="6"></div><div class="gp-board-cell" data-cell="7"></div><div class="gp-board-cell" data-cell="8"></div>
-                <div class="gp-board-cell" data-cell="9"></div><div class="gp-board-cell" data-cell="10"></div><div class="gp-board-cell" data-cell="11"></div><div class="gp-board-cell" data-cell="12"></div><div class="gp-board-cell" data-cell="13"></div><div class="gp-board-cell" data-cell="14"></div><div class="gp-board-cell" data-cell="15"></div><div class="gp-board-cell" data-cell="16"></div><div class="gp-board-cell" data-cell="17"></div>
-                <div class="gp-board-cell" data-cell="18"></div><div class="gp-board-cell" data-cell="19"></div><div class="gp-board-cell" data-cell="20"></div><div class="gp-board-cell" data-cell="21"></div><div class="gp-board-cell" data-cell="22"></div><div class="gp-board-cell" data-cell="23"></div><div class="gp-board-cell" data-cell="24"></div><div class="gp-board-cell" data-cell="25"></div><div class="gp-board-cell" data-cell="26"></div>
-                <div class="gp-board-cell" data-cell="27"></div><div class="gp-board-cell" data-cell="28"></div><div class="gp-board-cell" data-cell="29"></div><div class="gp-board-cell" data-cell="30"></div><div class="gp-board-cell" data-cell="31"></div><div class="gp-board-cell" data-cell="32"></div><div class="gp-board-cell" data-cell="33"></div><div class="gp-board-cell" data-cell="34"></div><div class="gp-board-cell" data-cell="35"></div>
-                <div class="gp-board-cell" data-cell="36"></div><div class="gp-board-cell" data-cell="37"></div><div class="gp-board-cell" data-cell="38"></div><div class="gp-board-cell" data-cell="39"></div><div class="gp-board-cell" data-cell="40"></div><div class="gp-board-cell" data-cell="41"></div><div class="gp-board-cell" data-cell="42"></div><div class="gp-board-cell" data-cell="43"></div><div class="gp-board-cell" data-cell="44"></div>
-                <div class="gp-board-cell" data-cell="45"></div><div class="gp-board-cell" data-cell="46"></div><div class="gp-board-cell" data-cell="47"></div><div class="gp-board-cell" data-cell="48"></div><div class="gp-board-cell" data-cell="49"></div><div class="gp-board-cell" data-cell="50"></div><div class="gp-board-cell" data-cell="51"></div><div class="gp-board-cell" data-cell="52"></div><div class="gp-board-cell" data-cell="53"></div>
-                <div class="gp-board-cell" data-cell="54"></div><div class="gp-board-cell" data-cell="55"></div><div class="gp-board-cell" data-cell="56"></div><div class="gp-board-cell" data-cell="57"></div><div class="gp-board-cell" data-cell="58"></div><div class="gp-board-cell" data-cell="59"></div><div class="gp-board-cell" data-cell="60"></div><div class="gp-board-cell" data-cell="61"></div><div class="gp-board-cell" data-cell="62"></div>
-                <div class="gp-board-cell" data-cell="63"></div><div class="gp-board-cell" data-cell="64"></div><div class="gp-board-cell" data-cell="65"></div><div class="gp-board-cell" data-cell="66"></div><div class="gp-board-cell" data-cell="67"></div><div class="gp-board-cell" data-cell="68"></div><div class="gp-board-cell" data-cell="69"></div><div class="gp-board-cell" data-cell="70"></div><div class="gp-board-cell" data-cell="71"></div>
-                <div class="gp-board-cell" data-cell="72"></div><div class="gp-board-cell" data-cell="73"></div><div class="gp-board-cell" data-cell="74"></div><div class="gp-board-cell" data-cell="75"></div><div class="gp-board-cell" data-cell="76"></div><div class="gp-board-cell" data-cell="77"></div><div class="gp-board-cell" data-cell="78"></div><div class="gp-board-cell" data-cell="79"></div><div class="gp-board-cell" data-cell="80"></div>
+            <!-- 80-Piece Multi-Shape Tessellation Board -->
+            <div class="gp-board-frame" id="gpBoardFrame" aria-label="80-Piece Multi-Shape Puzzle Board">
+                <svg class="gp-board-svg" id="gpBoardSvg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+                    <defs id="gpBoardDefs"></defs>
+                    <g id="gpBoardSlotsLayer"></g>
+                    <g id="gpBoardPlacedLayer"></g>
+                </svg>
             </div>
 
             <div class="gp-tray-card" id="gpTrayCard">
@@ -1873,9 +1898,8 @@
             </div>
         </div>
 
-        <!-- Settings Screen UI (Uses background.webp) -->
+        <!-- Settings Screen UI -->
         <div class="settings-ui-layer" id="settingsUi">
-            <!-- Top Row: Close (X) Button -->
             <div class="settings-top-row">
                 <button type="button" class="settings-close-btn" id="settingsCloseBtn" aria-label="Close Settings">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1885,7 +1909,6 @@
                 </button>
             </div>
 
-            <!-- Center Group: Heading, Music & Sound Orbs, Language & Help Cards -->
             <div class="settings-center-group">
                 <div class="settings-heading">SETTINGS</div>
 
@@ -1912,7 +1935,6 @@
                 </div>
 
                 <div class="settings-cards-stack">
-                    <!-- Language Card -->
                     <div class="settings-row-card" id="settingsLanguageCard" data-option="language">
                         <svg class="settings-card-icon" viewBox="0 0 24 24" aria-hidden="true">
                             <circle cx="12" cy="12" r="9.2" fill="none" stroke="#1549b8" stroke-width="2.1"/>
@@ -1930,7 +1952,6 @@
                         </svg>
                     </div>
 
-                    <!-- Help Card -->
                     <div class="settings-row-card" id="settingsHelpCard" data-option="help">
                         <svg class="settings-card-icon" viewBox="0 0 24 24" aria-hidden="true">
                             <circle cx="12" cy="12" r="9.5"/>
@@ -1948,7 +1969,6 @@
                 </div>
             </div>
 
-            <!-- Footer Links & Version -->
             <div class="settings-footer">
                 <div class="settings-footer-links">
                     <button type="button" class="settings-footer-btn" data-footer="delete-account">Delete Account</button>
